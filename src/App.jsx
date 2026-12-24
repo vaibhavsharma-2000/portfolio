@@ -1,9 +1,30 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 import Home from './pages/Home';
 import NotFoundPage from './pages/NotFoundPage';
+import ErrorBoundary from './components/ErrorBoundary';
+import ScrollManager from './components/ScrollManager';
+
+function AppRoutes() {
+  const location = useLocation();
+
+  return (
+    <ErrorBoundary resetKey={location.key}>
+      <Suspense fallback={routeFallback}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/work/brewquest" element={<BrewQuestPage />} />
+          <Route path="/work/animind" element={<AnimindPage />} />
+          <Route path="/work/verity" element={<VerityPage />} />
+          <Route path="/work/teamviewer" element={<TeamViewerPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
+  );
+}
 
 const BrewQuestPage = lazy(() => import('./pages/BrewQuestPage'));
 const AnimindPage = lazy(() => import('./pages/AnimindPage'));
@@ -31,16 +52,8 @@ function App() {
             },
           }}
         />
-        <Suspense fallback={routeFallback}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/work/brewquest" element={<BrewQuestPage />} />
-            <Route path="/work/animind" element={<AnimindPage />} />
-            <Route path="/work/verity" element={<VerityPage />} />
-            <Route path="/work/teamviewer" element={<TeamViewerPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
+        <ScrollManager />
+        <AppRoutes />
       </Router>
     </MotionConfig>
   );

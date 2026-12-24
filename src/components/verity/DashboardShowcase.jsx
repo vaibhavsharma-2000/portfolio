@@ -1,10 +1,36 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus } from 'lucide-react';
+import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus, CreditCard, Mail, Truck, X } from 'lucide-react';
 import { toast } from 'sonner';
 
 // ── Overview View: Net Profit Waterfall ──────────────────────
 function OverviewView() {
+    const [showFeeInsight, setShowFeeInsight] = useState(false);
+    const insightContainerRef = useRef(null);
+
+    useEffect(() => {
+        if (!showFeeInsight) return undefined;
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setShowFeeInsight(false);
+            }
+        };
+
+        const handlePointerDown = (event) => {
+            if (!insightContainerRef.current?.contains(event.target)) {
+                setShowFeeInsight(false);
+            }
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+        document.addEventListener('mousedown', handlePointerDown);
+        return () => {
+            document.removeEventListener('keydown', handleKeyDown);
+            document.removeEventListener('mousedown', handlePointerDown);
+        };
+    }, [showFeeInsight]);
+
     const bars = [
         { label: 'Gross Sales', amount: '$100k', pct: 100, color: '#27F59F', type: 'pos' },
         { label: 'Returns', amount: '-$20k', pct: 64, color: '#FF4D4D', type: 'neg' },
@@ -55,14 +81,53 @@ function OverviewView() {
                         <span className="text-white/30 text-[9px] text-center leading-tight">{bar.label}</span>
                     </div>
                 ))}
-                {/* AI sparkle annotation */}
-                <div className="absolute top-0 right-8 group cursor-help">
-                    <div className="relative">
-                        <div className="absolute -inset-1.5 bg-[#7B61FF]/20 rounded-full blur-sm animate-pulse" />
-                        <div className="relative bg-[#1E1E1E] border border-[#7B61FF] p-1 rounded-full">
-                            <Sparkles size={10} className="text-[#7B61FF]" />
-                        </div>
-                    </div>
+                {/* AI sparkle annotation button + toggleable tooltip */}
+                <div ref={insightContainerRef} className="absolute top-0 right-4 z-20">
+                    <button
+                        type="button"
+                        onClick={() => setShowFeeInsight((prev) => !prev)}
+                        aria-expanded={showFeeInsight}
+                        aria-controls="overview-fee-spike-tooltip"
+                        aria-label="Inspect AI marketplace fee spike insight"
+                        className="relative flex items-center justify-center w-8 h-8 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF]"
+                    >
+                        <span className="absolute inset-0.5 bg-[#7B61FF]/20 rounded-full blur-sm animate-pulse" aria-hidden="true" />
+                        <span className="relative bg-[#1E1E1E] border border-[#7B61FF] p-1.5 rounded-full flex items-center justify-center hover:bg-[#7B61FF]/20 transition-colors">
+                            <Sparkles size={11} className="text-[#7B61FF]" aria-hidden="true" />
+                        </span>
+                    </button>
+
+                    <AnimatePresence>
+                        {showFeeInsight && (
+                            <motion.div
+                                id="overview-fee-spike-tooltip"
+                                role="tooltip"
+                                initial={{ opacity: 0, y: -4, scale: 0.96 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                exit={{ opacity: 0, y: -4, scale: 0.96 }}
+                                transition={{ duration: 0.15 }}
+                                className="absolute right-0 top-full mt-2 w-60 p-3 rounded-xl bg-[#141418]/95 border border-[#7B61FF]/40 shadow-2xl backdrop-blur-xl text-left"
+                            >
+                                <div className="flex items-center justify-between gap-2 mb-1.5">
+                                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#7B61FF] flex items-center gap-1">
+                                        <Sparkles size={10} aria-hidden="true" />
+                                        Marketplace Fee Spike
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowFeeInsight(false)}
+                                        aria-label="Close marketplace fee insight"
+                                        className="text-white/40 hover:text-white transition-colors p-0.5 rounded"
+                                    >
+                                        <X size={11} aria-hidden="true" />
+                                    </button>
+                                </div>
+                                <p className="text-[11px] text-white/75 leading-relaxed">
+                                    Zalando commission fees jumped <span className="text-[#FF4D4D] font-mono font-bold">+3.4%</span> this week, cutting net payout by <span className="text-white font-mono font-semibold">$4.2k</span>.
+                                </p>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                 </div>
             </div>
         </div>
@@ -268,9 +333,14 @@ function RelationsView() {
         { name: 'Maria Garcia', date: 'Oct 28', initials: 'MG' },
     ];
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const [sentOffers, setSentOffers] = useState([]);
+    const [lastDispatched, setLastDispatched] = useState(null);
     const selectedUser = users[selectedIndex];
+    const isSelectedSent = sentOffers.includes(selectedUser.name);
 
     const handleSendOffer = () => {
+        setSentOffers((prev) => (prev.includes(selectedUser.name) ? prev : [...prev, selectedUser.name]));
+        setLastDispatched(selectedUser.name);
         toast('Birthday offer scheduled', {
             description: `Personalized VIP offer queued for ${selectedUser.name}.`,
             duration: 3000,
@@ -279,16 +349,22 @@ function RelationsView() {
 
     return (
         <div className="p-6 h-full flex flex-col">
-            <div className="flex items-center gap-2 mb-5">
-                <div className="p-1.5 rounded-lg bg-[#7B61FF]/15">
-                    <Gift size={14} className="text-[#7B61FF]" aria-hidden="true" />
+            <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2">
+                    <div className="p-1.5 rounded-lg bg-[#7B61FF]/15">
+                        <Gift size={14} className="text-[#7B61FF]" aria-hidden="true" />
+                    </div>
+                    <h4 className="text-white font-medium text-sm">Upcoming Birthdays</h4>
                 </div>
-                <h4 className="text-white font-medium text-sm">Upcoming Birthdays</h4>
+                <span className="text-[10px] font-mono text-white/40">
+                    Selected: <span className="text-white/80">{selectedUser.name}</span>
+                </span>
             </div>
 
-            <div className="flex-1 space-y-2 overflow-y-auto scrollbar-hide">
+            <div className="flex-1 min-h-0 space-y-2 overflow-y-auto scrollbar-hide">
                 {users.map((user, i) => {
                     const isSelected = selectedIndex === i;
+                    const hasSentOffer = sentOffers.includes(user.name);
                     return (
                         <button
                             key={user.name}
@@ -299,36 +375,58 @@ function RelationsView() {
                                 isSelected ? 'bg-white/10 border border-[#7B61FF]/30' : 'hover:bg-white/5 border border-transparent'
                             }`}
                         >
-                            <span className="flex items-center gap-3">
+                            <span className="flex items-center gap-3 min-w-0">
                                 <span
                                     aria-hidden="true"
                                     className="w-7 h-7 rounded-full bg-gradient-to-br from-[#27F59F] to-[#7B61FF] flex items-center justify-center text-[9px] font-bold text-white shrink-0"
                                 >
                                     {user.initials}
                                 </span>
-                                <span className="text-white/80 text-sm">{user.name}</span>
+                                <span className="text-white/80 text-sm truncate">{user.name}</span>
                             </span>
-                            <span className={`text-xs font-mono ${i === 0 ? 'text-[#27F59F]' : 'text-white/30'}`}>{user.date}</span>
+                            <span className="flex items-center gap-2 shrink-0">
+                                {hasSentOffer && (
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#27F59F]/15 border border-[#27F59F]/30 text-[9px] font-mono text-[#27F59F]">
+                                        <CheckCircle size={9} aria-hidden="true" />
+                                        Sent
+                                    </span>
+                                )}
+                                <span className={`text-xs font-mono ${i === 0 ? 'text-[#27F59F]' : 'text-white/30'}`}>{user.date}</span>
+                            </span>
                         </button>
                     );
                 })}
             </div>
 
-            <div className="mt-4 pt-4 border-t border-white/8">
+            <div className="mt-3 pt-3 border-t border-white/8 space-y-2">
+                {lastDispatched && (
+                    <p
+                        role="status"
+                        aria-live="polite"
+                        className="text-[11px] font-mono text-[#27F59F] flex items-center justify-center gap-1.5"
+                    >
+                        <CheckCircle size={11} aria-hidden="true" />
+                        Offer queued for {lastDispatched}
+                    </p>
+                )}
                 <button
                     type="button"
                     onClick={handleSendOffer}
-                    className="w-full py-2.5 rounded-xl bg-[#7B61FF] text-white text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#6848FF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]"
+                    className={`w-full py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212] ${
+                        isSelectedSent
+                            ? 'bg-[#27F59F]/20 border border-[#27F59F]/40 text-[#27F59F] hover:bg-[#27F59F]/30'
+                            : 'bg-[#7B61FF] hover:bg-[#6848FF]'
+                    }`}
                 >
-                    <Sparkles size={12} aria-hidden="true" />
-                    Send Birthday Offer
+                    {isSelectedSent ? <CheckCircle size={12} aria-hidden="true" /> : <Sparkles size={12} aria-hidden="true" />}
+                    {isSelectedSent ? `Send Birthday Offer Again (${selectedUser.initials})` : 'Send Birthday Offer'}
                 </button>
             </div>
         </div>
     );
 }
 
-import { MapContainer, TileLayer, Marker } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -350,6 +448,7 @@ function createPulseIcon(color, accessibleLabel) {
     `,
         iconSize: [44, 44],
         iconAnchor: [22, 22],
+        popupAnchor: [0, -14],
     });
 
     if (accessibleLabel) {
@@ -364,7 +463,7 @@ function createPulseIcon(color, accessibleLabel) {
     return icon;
 }
 
-function AccessibleHubMarker({ loc, icon, accessibleLabel, onHoverStart, onHoverEnd, onFocusHub, onBlurHub, onEscape }) {
+function AccessibleHubMarker({ loc, icon, accessibleLabel }) {
     const markerRef = useRef(null);
 
     const attachAccessibility = useCallback(
@@ -372,31 +471,32 @@ function AccessibleHubMarker({ loc, icon, accessibleLabel, onHoverStart, onHover
             const el = marker?.getElement();
             if (!el) return null;
             el.setAttribute('aria-label', accessibleLabel);
-            el.setAttribute('aria-describedby', `fulfillment-tooltip-${loc.id}`);
+            el.setAttribute('data-hub-id', loc.id);
 
-            const handleFocus = () => onFocusHub(loc.id);
-            const handleBlur = () => onBlurHub(loc.id);
+            const handleFocus = () => {
+                if (el.matches(':focus-visible')) {
+                    marker.openPopup();
+                }
+            };
             const handleKeyDown = (event) => {
                 if (event.key === 'Escape') {
                     event.preventDefault();
-                    onEscape();
+                    marker.closePopup();
                 } else if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    onFocusHub(loc.id);
+                    marker.openPopup();
                 }
             };
 
             el.addEventListener('focus', handleFocus);
-            el.addEventListener('blur', handleBlur);
             el.addEventListener('keydown', handleKeyDown);
 
             return () => {
                 el.removeEventListener('focus', handleFocus);
-                el.removeEventListener('blur', handleBlur);
                 el.removeEventListener('keydown', handleKeyDown);
             };
         },
-        [accessibleLabel, loc.id, onBlurHub, onEscape, onFocusHub]
+        [accessibleLabel, loc.id]
     );
 
     useEffect(() => {
@@ -416,14 +516,60 @@ function AccessibleHubMarker({ loc, icon, accessibleLabel, onHoverStart, onHover
                     const el = e.target.getElement();
                     if (el) {
                         el.setAttribute('aria-label', accessibleLabel);
-                        el.setAttribute('aria-describedby', `fulfillment-tooltip-${loc.id}`);
+                        el.setAttribute('data-hub-id', loc.id);
                     }
                 },
-                mouseover: () => onHoverStart(loc.id),
-                mouseout: () => onHoverEnd(loc.id),
-                click: () => onFocusHub(loc.id),
             }}
-        />
+        >
+            <Popup
+                className="verity-leaflet-popup"
+                autoPan={true}
+                autoPanPaddingTopLeft={[16, 36]}
+                autoPanPaddingBottomRight={[16, 16]}
+                closeButton={true}
+            >
+                <div className="p-3.5" data-popup-hub-id={loc.id}>
+                    <div className="flex items-center justify-between gap-2 mb-2.5 border-b border-white/10 pb-2 pr-4">
+                        <span className="font-display font-medium text-[11px] text-white">
+                            {loc.name}
+                        </span>
+                        <span
+                            className={`px-1.5 py-0.5 rounded text-[8px] font-mono border ${loc.status === 'critical'
+                                ? 'bg-[#FF4D4D]/20 text-[#FF4D4D] border-[#FF4D4D]/20'
+                                : 'bg-[#27F59F]/20 text-[#27F59F] border-[#27F59F]/20'
+                                }`}
+                        >
+                            {loc.badge}
+                        </span>
+                    </div>
+                    <div className="space-y-1.5 text-[10px] font-mono">
+                        <div className="flex justify-between">
+                            <span className="text-white/40">Carrier:</span>
+                            <span className="text-white">{loc.carrier}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-white/40">Status:</span>
+                            <span
+                                className={`flex items-center gap-1 ${loc.status === 'critical' ? 'text-[#FF4D4D]' : 'text-[#27F59F]'
+                                    }`}
+                            >
+                                {loc.status === 'critical' ? <AlertTriangle size={8} aria-hidden="true" /> : <CheckCircle size={8} aria-hidden="true" />}
+                                {loc.statusLabel}
+                            </span>
+                        </div>
+                        <div className="flex justify-between items-center mt-2 pt-2 border-t border-white/10">
+                            <span className="text-white/40">{loc.metric}:</span>
+                            <span
+                                className={`text-sm font-bold ${loc.status === 'critical' ? 'text-[#FF4D4D]' : 'text-[#27F59F]'
+                                    }`}
+                            >
+                                {loc.metricValue}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </Popup>
+        </Marker>
     );
 }
 
@@ -439,7 +585,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '99.2%',
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
-        tooltipPos: 'left-[26%] top-[38%]',
         color: '#27F59F',
     },
     {
@@ -453,7 +598,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '18%',
         statusLabel: 'High Damage',
         badge: 'CRITICAL',
-        tooltipPos: 'left-[53%] top-[30%]',
         color: '#FF4D4D',
     },
     {
@@ -467,7 +611,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '97.8%',
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
-        tooltipPos: 'left-[46%] top-[28%]',
         color: '#27F59F',
     },
     {
@@ -481,7 +624,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '96.5%',
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
-        tooltipPos: 'left-[62%] top-[48%]',
         color: '#27F59F',
     },
     {
@@ -495,7 +637,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '99.8%',
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
-        tooltipPos: 'left-[78%] top-[38%]',
         color: '#27F59F',
     },
     {
@@ -509,7 +650,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '24%',
         statusLabel: 'Customs Hold',
         badge: 'DELAYED',
-        tooltipPos: 'left-[32%] top-[65%]',
         color: '#FF4D4D',
     },
 ];
@@ -522,79 +662,7 @@ const LOCATION_ICONS = Object.fromEntries(
 );
 
 function FulfillmentView() {
-    const [activeRegion, setActiveRegion] = useState(null);
-    const focusedRegionRef = useRef(null);
-    const closeTimerRef = useRef(null);
     const theme = 'dark'; // Hardcoded for Verity case study's dark aesthetic
-
-    const cancelPendingClose = useCallback(() => {
-        if (closeTimerRef.current) {
-            clearTimeout(closeTimerRef.current);
-            closeTimerRef.current = null;
-        }
-    }, []);
-
-    const handleHoverStart = useCallback(
-        (id) => {
-            cancelPendingClose();
-            setActiveRegion(id);
-        },
-        [cancelPendingClose]
-    );
-
-    const handleHoverEnd = useCallback(
-        (id) => {
-            cancelPendingClose();
-            closeTimerRef.current = setTimeout(() => {
-                if (focusedRegionRef.current !== id) {
-                    setActiveRegion((prev) => (prev === id ? null : prev));
-                }
-            }, 220);
-        },
-        [cancelPendingClose]
-    );
-
-    const handleFocusHub = useCallback(
-        (id) => {
-            cancelPendingClose();
-            focusedRegionRef.current = id;
-            setActiveRegion(id);
-        },
-        [cancelPendingClose]
-    );
-
-    const handleBlurHub = useCallback(
-        (id) => {
-            if (focusedRegionRef.current === id) {
-                focusedRegionRef.current = null;
-            }
-            setActiveRegion((prev) => (prev === id ? null : prev));
-        },
-        []
-    );
-
-    const handleDismissTooltip = useCallback(() => {
-        cancelPendingClose();
-        focusedRegionRef.current = null;
-        setActiveRegion(null);
-    }, [cancelPendingClose]);
-
-    useEffect(() => {
-        if (!activeRegion) return undefined;
-
-        const handleKeyDown = (event) => {
-            if (event.key === 'Escape') {
-                handleDismissTooltip();
-            }
-        };
-
-        document.addEventListener('keydown', handleKeyDown, true);
-        return () => document.removeEventListener('keydown', handleKeyDown, true);
-    }, [activeRegion, handleDismissTooltip]);
-
-    useEffect(() => {
-        return () => cancelPendingClose();
-    }, [cancelPendingClose]);
 
     return (
         <div className="h-full flex flex-col relative group">
@@ -620,11 +688,6 @@ function FulfillmentView() {
                             loc={loc}
                             icon={LOCATION_ICONS[loc.id].icon}
                             accessibleLabel={LOCATION_ICONS[loc.id].label}
-                            onHoverStart={handleHoverStart}
-                            onHoverEnd={handleHoverEnd}
-                            onFocusHub={handleFocusHub}
-                            onBlurHub={handleBlurHub}
-                            onEscape={handleDismissTooltip}
                         />
                     ))}
                 </MapContainer>
@@ -643,65 +706,6 @@ function FulfillmentView() {
                         </div>
                     </div>
                 </div>
-
-                {/* Tooltips (Hoverable, focus-accessible, and Escape-dismissible) */}
-                <AnimatePresence>
-                    {FULFILLMENT_LOCATIONS.map((loc) => (
-                        activeRegion === loc.id && (
-                            <motion.div
-                                key={loc.id}
-                                id={`fulfillment-tooltip-${loc.id}`}
-                                role="tooltip"
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.15 }}
-                                onMouseEnter={cancelPendingClose}
-                                onMouseLeave={() => handleHoverEnd(loc.id)}
-                                className={`absolute w-56 p-4 rounded-xl backdrop-blur-xl shadow-2xl z-[500] pointer-events-auto bg-black/90 border border-white/10 ${loc.tooltipPos}`}
-                            >
-                                <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
-                                    <span className="font-display font-medium text-[11px] text-white">
-                                        {loc.name}
-                                    </span>
-                                    <span
-                                        className={`px-1.5 py-0.5 rounded text-[8px] font-mono border ${loc.status === 'critical'
-                                            ? 'bg-[#FF4D4D]/20 text-[#FF4D4D] border-[#FF4D4D]/20'
-                                            : 'bg-[#27F59F]/20 text-[#27F59F] border-[#27F59F]/20'
-                                            }`}
-                                    >
-                                        {loc.badge}
-                                    </span>
-                                </div>
-                                <div className="space-y-2 text-[10px] font-mono">
-                                    <div className="flex justify-between">
-                                        <span className="text-white/40">Carrier:</span>
-                                        <span className="text-white">{loc.carrier}</span>
-                                    </div>
-                                    <div className="flex justify-between">
-                                        <span className="text-white/40">Status:</span>
-                                        <span
-                                            className={`flex items-center gap-1 ${loc.status === 'critical' ? 'text-[#FF4D4D]' : 'text-[#27F59F]'
-                                                }`}
-                                        >
-                                            {loc.status === 'critical' ? <AlertTriangle size={8} aria-hidden="true" /> : <CheckCircle size={8} aria-hidden="true" />}
-                                            {loc.statusLabel}
-                                        </span>
-                                    </div>
-                                    <div className="flex justify-between items-center mt-2 pt-2 border-t border-white/10">
-                                        <span className="text-white/40">{loc.metric}:</span>
-                                        <span
-                                            className={`text-sm font-bold ${loc.status === 'critical' ? 'text-[#FF4D4D]' : 'text-[#27F59F]'
-                                                }`}
-                                        >
-                                            {loc.metricValue}
-                                        </span>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        )
-                    ))}
-                </AnimatePresence>
 
                 {/* AI Alert Banner (Mimicking LogisticsAIInternal component) */}
                 <div className="absolute bottom-4 left-4 z-20 pointer-events-none">
@@ -745,49 +749,138 @@ function FulfillmentView() {
     );
 }
 
+const INITIAL_INTEGRATIONS = [
+    { id: 'shopify', name: 'Shopify', status: 'connected', color: '#96BF48', icon: <ShoppingBag size={14} aria-hidden="true" /> },
+    { id: 'google-ads', name: 'Google Ads', status: 'connected', color: '#4285F4', icon: <Globe size={14} aria-hidden="true" /> },
+    { id: 'meta-ads', name: 'Meta Ads', status: 'connected', color: '#1877F2', icon: <span className="font-bold text-[10px]" aria-hidden="true">f</span> },
+    { id: 'dhl', name: 'DHL', status: 'warning', color: '#FFCC00', icon: <Package size={14} aria-hidden="true" /> },
+];
+
+const SAMPLE_SERVICES = [
+    { id: 'klaviyo', name: 'Klaviyo', category: 'CRM & Email', color: '#27F59F', icon: <Mail size={14} aria-hidden="true" /> },
+    { id: 'stripe', name: 'Stripe', category: 'Payments', color: '#7B61FF', icon: <CreditCard size={14} aria-hidden="true" /> },
+    { id: 'shipbob', name: 'ShipBob', category: '3PL Logistics', color: '#3B82F6', icon: <Truck size={14} aria-hidden="true" /> },
+];
+
 // ── Integrations View: Ecosystem Grid ─────────────────────────
 function IntegrationsView() {
-    const integrations = [
-        { name: 'Shopify', status: 'connected', color: '#96BF48', icon: <ShoppingBag size={14} /> },
-        { name: 'Google Ads', status: 'connected', color: '#4285F4', icon: <Globe size={14} /> },
-        { name: 'Meta Ads', status: 'connected', color: '#1877F2', icon: <div className="font-bold text-[10px]">f</div> },
-        { name: 'DHL', status: 'warning', color: '#FFCC00', icon: <Package size={14} /> },
-    ];
+    const [integrations, setIntegrations] = useState(INITIAL_INTEGRATIONS);
+    const [pickerOpen, setPickerOpen] = useState(false);
+
+    const availableServices = SAMPLE_SERVICES.filter(
+        (service) => !integrations.some((connected) => connected.id === service.id)
+    );
+
+    const handleConnectService = (service) => {
+        setIntegrations((prev) => [
+            ...prev,
+            {
+                id: service.id,
+                name: service.name,
+                status: 'connected',
+                color: service.color,
+                icon: service.icon,
+            },
+        ]);
+        setPickerOpen(false);
+        toast('Service connected', {
+            description: `${service.name} is now syncing live metrics into Verity.`,
+            duration: 3000,
+        });
+    };
 
     return (
         <div className="p-6 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center justify-between mb-4">
                 <h4 className="text-white font-medium text-sm">Active Integrations</h4>
                 <div className="px-2 py-1 rounded bg-[#27F59F]/10 border border-[#27F59F]/20 text-[#27F59F] text-[9px] font-mono">
-                    All Systems Operational
+                    {integrations.length} Connected
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-                {integrations.map((app, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group">
-                        <div className="flex justify-between items-start mb-2">
-                            <div className={`p-1.5 rounded-lg bg-black/50 text-white`} style={{ color: app.color }}>
-                                {app.icon}
+            <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide pr-0.5">
+                <div className="grid grid-cols-2 gap-2.5">
+                    {integrations.map((app) => (
+                        <div key={app.id} className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group">
+                            <div className="flex justify-between items-start mb-1.5">
+                                <div className="p-1.5 rounded-lg bg-black/50 text-white" style={{ color: app.color }}>
+                                    {app.icon}
+                                </div>
+                                {app.status === 'connected' ? (
+                                    <div className="w-1.5 h-1.5 rounded-full bg-[#27F59F] shadow-[0_0_4px_#27F59F]" />
+                                ) : (
+                                    <div className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] shadow-[0_0_4px_#F59E0B] animate-pulse" />
+                                )}
                             </div>
-                            {app.status === 'connected' ? (
-                                <div className="w-1.5 h-1.5 rounded-full bg-[#27F59F] shadow-[0_0_4px_#27F59F]" />
-                            ) : (
-                                <div className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] shadow-[0_0_4px_#F59E0B] animate-pulse" />
-                            )}
+                            <p className="text-white text-xs font-medium leading-tight">{app.name}</p>
+                            <p className="text-white/30 text-[9px] mt-0.5 font-mono">
+                                {app.status === 'connected' ? 'Synced' : 'Action Req.'}
+                            </p>
                         </div>
-                        <p className="text-white text-xs font-medium">{app.name}</p>
-                        <p className="text-white/30 text-[9px] mt-0.5 font-mono">
-                            {app.status === 'connected' ? 'Synced' : 'Action Req.'}
-                        </p>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
 
-            {/* Add New Button */}
-            <div className="mt-3 pt-3 border-t border-white/5">
-                <button type="button" className="w-full min-h-11 py-2.5 rounded-lg border border-dashed border-white/10 text-white/40 text-[10px] hover:bg-white/5 hover:text-white transition-colors flex items-center justify-center gap-2">
-                    <Plus size={10} /> Connect New Service
+            {/* Inline Service Picker & Add New Button */}
+            <div className="mt-3 pt-3 border-t border-white/5 space-y-2.5">
+                <AnimatePresence>
+                    {pickerOpen && (
+                        <motion.div
+                            id="verity-service-picker"
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 6 }}
+                            transition={{ duration: 0.15 }}
+                            className="p-2.5 rounded-xl bg-[#16161a] border border-white/10 space-y-2"
+                        >
+                            <div className="flex items-center justify-between px-1">
+                                <span className="text-[10px] font-mono uppercase tracking-wider text-white/50">
+                                    Select a service to connect
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => setPickerOpen(false)}
+                                    aria-label="Close service picker"
+                                    className="text-white/40 hover:text-white p-0.5 rounded"
+                                >
+                                    <X size={11} aria-hidden="true" />
+                                </button>
+                            </div>
+                            {availableServices.length > 0 ? (
+                                <div className="grid grid-cols-3 gap-2">
+                                    {availableServices.map((service) => (
+                                        <button
+                                            key={service.id}
+                                            type="button"
+                                            onClick={() => handleConnectService(service)}
+                                            className="p-2 rounded-lg bg-white/[0.04] hover:bg-white/10 border border-white/10 hover:border-[#7B61FF]/50 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF]"
+                                        >
+                                            <div className="flex items-center gap-1.5 mb-1" style={{ color: service.color }}>
+                                                {service.icon}
+                                                <span className="text-[11px] font-medium text-white truncate">{service.name}</span>
+                                            </div>
+                                            <p className="text-[9px] font-mono text-white/40 truncate">{service.category}</p>
+                                        </button>
+                                    ))}
+                                </div>
+                            ) : (
+                                <p className="text-[11px] font-mono text-[#27F59F] px-1 py-1">
+                                    All sample integrations are connected.
+                                </p>
+                            )}
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
+                <button
+                    type="button"
+                    onClick={() => setPickerOpen((prev) => !prev)}
+                    aria-expanded={pickerOpen}
+                    aria-controls="verity-service-picker"
+                    className="w-full min-h-11 py-2.5 rounded-lg border border-dashed border-white/15 text-white/60 text-[11px] hover:bg-white/5 hover:text-white hover:border-[#7B61FF]/50 transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF]"
+                >
+                    <Plus size={11} aria-hidden="true" />
+                    {pickerOpen ? 'Close Service Picker' : 'Connect New Service'}
                 </button>
             </div>
         </div>
@@ -835,7 +928,7 @@ export function DashboardShowcase() {
                     transition={{ delay: 0.2 }}
                     className="text-white/40 text-lg mb-20 max-w-2xl leading-relaxed"
                 >
-                    Three modular views, each solving one specific Job To Be Done uncovered in research. Every metric shown was deliberately chosen because merchants told us they were drowning in gross numbers that masked whether they were actually profitable.
+                    Six modular views, each solving one specific Job To Be Done uncovered in research. Every metric shown was deliberately chosen because merchants told us they were drowning in gross numbers that masked whether they were actually profitable.
                 </motion.p>
 
                 {/* View cards */}
