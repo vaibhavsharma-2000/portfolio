@@ -1,13 +1,24 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
+import CaseStudyLayout from '../components/CaseStudyLayout';
 import UserFlow from '../components/UserFlow';
 import sketch1 from '../assets/Sketch-BrewQuest 1.png';
 import sketch2 from '../assets/Sketch-BrewQuest 2.png';
 import hifiMockups from '../assets/BrewQuest HiFi mockups.png';
 import personaImg from '../assets/Persona-BrewQuest.png';
+
+const BREWQUEST_SECTIONS = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'problem', label: 'Problem' },
+    { id: 'research', label: 'Research' },
+    { id: 'define', label: 'Define' },
+    { id: 'color-scheme', label: 'Color Scheme' },
+    { id: 'development', label: 'User Flow' },
+    { id: 'sketching', label: 'Sketching' },
+    { id: 'mockups', label: 'Mockups' },
+];
 
 const BREWQUEST_JSON_LD = {
     "@context": "https://schema.org",
@@ -31,7 +42,11 @@ const BrewQuestPage = () => {
     const [isPrototypeLoaded, setIsPrototypeLoaded] = useState(false);
 
     return (
-        <div className="bg-[#0a0a0a] min-h-screen text-white selection:bg-[#FFC107] selection:text-black">
+        <CaseStudyLayout
+            projectSlug="brewquest"
+            sections={BREWQUEST_SECTIONS}
+            className="selection:bg-[#FFC107] selection:text-black"
+        >
             <SEOHead
                 title="BrewQuest — UX Research & Design Case Study"
                 description="A comprehensive UX Research & Design case study for BrewQuest, an app addressing Germany's fragmented homebrewing community. User interviews, personas, flows, and Figma prototypes."
@@ -40,27 +55,9 @@ const BrewQuestPage = () => {
                 ogType="article"
                 jsonLd={BREWQUEST_JSON_LD}
             />
-            {/* Navigation - Floating Back Button */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="fixed top-8 left-8 z-50"
-            >
-                <Link to="/#work">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
-                    </motion.button>
-                </Link>
-            </motion.div>
 
             {/* Hero Section */}
-            <section className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden">
+            <section id="overview" className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden scroll-mt-20">
                 <div className="max-w-7xl mx-auto w-full z-10 mt-20">
                     <motion.h1
                         initial={{ opacity: 0, y: 50 }}
@@ -164,7 +161,7 @@ const BrewQuestPage = () => {
             </section>
 
             {/* THE PROBLEM section */}
-            <section className="py-32 px-8 md:px-20 bg-[#0a0a0a] relative">
+            <section id="problem" className="py-32 px-8 md:px-20 bg-[#0a0a0a] relative scroll-mt-20">
                 <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                     <div>
                         <motion.span
@@ -210,7 +207,7 @@ const BrewQuestPage = () => {
             </section>
 
             {/* THE RESEARCH section */}
-            <section className="py-32 px-8 md:px-20 bg-[#111] relative overflow-hidden">
+            <section id="research" className="py-32 px-8 md:px-20 bg-[#111] relative overflow-hidden scroll-mt-20">
                 <div className="max-w-6xl mx-auto">
                     <div className="mb-20">
                         <motion.span className="text-[#FFC107] font-bold tracking-widest uppercase mb-4 block">The Research</motion.span>
@@ -248,7 +245,7 @@ const BrewQuestPage = () => {
                 </div>
             </section>
 
-            <section className="py-32 px-8 md:px-20 bg-[#0a0a0a]">
+            <section id="define" className="py-32 px-8 md:px-20 bg-[#0a0a0a] scroll-mt-20">
                 <div className="max-w-5xl mx-auto">
                     <div className="mb-16">
                         <motion.span
@@ -301,7 +298,7 @@ const BrewQuestPage = () => {
             </section>
 
             {/* COLOR SCHEME section */}
-            <section className="py-32 px-8 md:px-20 bg-[#111] relative overflow-hidden">
+            <section id="color-scheme" className="py-32 px-8 md:px-20 bg-[#111] relative overflow-hidden scroll-mt-20">
                 <div className="max-w-5xl mx-auto">
                     <h3 className="text-3xl md:text-4xl font-serif mb-12">Color Scheme</h3>
 
@@ -378,7 +375,7 @@ const BrewQuestPage = () => {
             </section>
 
             {/* DEVELOPMENT PHASE section */}
-            <section className="py-32 px-8 md:px-20 bg-[#0a0a0a]">
+            <section id="development" className="py-32 px-8 md:px-20 bg-[#0a0a0a] scroll-mt-20">
                 <div className="max-w-6xl mx-auto">
                     <div className="mb-16">
                         <motion.span
@@ -400,7 +397,7 @@ const BrewQuestPage = () => {
             </section>
 
             {/* SKETCHING SECTION */}
-            <section className="py-32 px-8 md:px-20 bg-[#111] relative">
+            <section id="sketching" className="py-32 px-8 md:px-20 bg-[#111] relative scroll-mt-20">
                 <div className="max-w-6xl mx-auto">
                     <div className="mb-12">
                         <h3 className="text-3xl md:text-4xl font-serif mb-8 text-white/90">Sketching</h3>
@@ -441,7 +438,7 @@ const BrewQuestPage = () => {
             </section>
 
             {/* HI-FI MOCKUPS SECTION */}
-            <section className="py-32 px-8 md:px-20 bg-[#0a0a0a]">
+            <section id="mockups" className="py-32 px-8 md:px-20 bg-[#0a0a0a] scroll-mt-20">
                 <div className="max-w-6xl mx-auto">
                     <div className="mb-12">
                         <h3 className="text-3xl md:text-4xl font-serif mb-8 text-white/90">High-Fidelity Mockups</h3>
@@ -464,9 +461,7 @@ const BrewQuestPage = () => {
                     </motion.div>
                 </div>
             </section>
-
-            <div className="h-40" />
-        </div>
+        </CaseStudyLayout>
     );
 };
 

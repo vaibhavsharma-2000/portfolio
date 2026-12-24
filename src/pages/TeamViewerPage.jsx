@@ -1,13 +1,20 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import CaseStudyLayout from '../components/CaseStudyLayout';
 import { Hero } from '../components/teamviewer/Hero';
 import { BriefSection } from '../components/teamviewer/BriefSection';
 import { ProjectShowcase } from '../components/teamviewer/ProjectShowcase';
 import { ImpactSection } from '../components/teamviewer/ImpactSection';
 import { ReflectionSection } from '../components/teamviewer/ReflectionSection';
 import '../styles/teamviewer.css';
+
+const TEAMVIEWER_SECTIONS = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'brief', label: 'The Brief' },
+    { id: 'projects', label: 'Key Projects' },
+    { id: 'impact', label: 'Impact' },
+    { id: 'reflection', label: 'Reflection' },
+];
 
 const TEAMVIEWER_JSON_LD = {
     "@context": "https://schema.org",
@@ -52,11 +59,10 @@ const TEAMVIEWER_JSON_LD = {
 
 export default function TeamViewerPage() {
     return (
-        <motion.main
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="teamviewer-page bg-[#0a0a0a] min-h-screen text-white"
+        <CaseStudyLayout
+            projectSlug="teamviewer"
+            sections={TEAMVIEWER_SECTIONS}
+            className="teamviewer-page"
         >
             <SEOHead
                 title="TeamViewer UX Research Internship — Case Study"
@@ -68,33 +74,28 @@ export default function TeamViewerPage() {
                 ogType="article"
             />
 
-            {/* Navigation - Floating Back Button */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="fixed top-8 left-8 z-50"
-            >
-                <Link to="/#work">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
-                    </motion.button>
-                </Link>
-            </motion.div>
-
             {/* Page Sections */}
-            <article>
-                <Hero />
-                <BriefSection />
-                <ProjectShowcase />
-                <ImpactSection />
-                <ReflectionSection />
-            </article>
-        </motion.main>
+            <motion.article
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
+            >
+                <div id="overview" className="scroll-mt-20">
+                    <Hero />
+                </div>
+                <div id="brief" className="scroll-mt-20">
+                    <BriefSection />
+                </div>
+                <div id="projects" className="scroll-mt-20">
+                    <ProjectShowcase />
+                </div>
+                <div id="impact" className="scroll-mt-20">
+                    <ImpactSection />
+                </div>
+                <div id="reflection" className="scroll-mt-20">
+                    <ReflectionSection />
+                </div>
+            </motion.article>
+        </CaseStudyLayout>
     );
 }

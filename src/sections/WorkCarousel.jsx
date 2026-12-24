@@ -2,14 +2,11 @@ import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
-// Import local assets
-import animindImg from "../assets/Animind.png";
-import brewQuestImg from "../assets/Brew-Quest-Light.png";
+import { INTERNAL_CASE_STUDIES } from "../data/caseStudies";
+// Import local assets for external projects
 import recypeImg from "../assets/RecyPeCase-study.png";
 import bahnAssistImg from "../assets/BahnAssist-Case-study.png";
 import portfolioImg from "../assets/My Portfolio cover.png";
-import teamviewerCoverImg from "../assets/teamviewer/teamviewer-cover-new.png";
-const verityImg = "/assets/verity/verity-cover.png";
 
 const BehanceIcon = ({ className }) => (
     <svg className={className} viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -19,50 +16,7 @@ const BehanceIcon = ({ className }) => (
     </svg>
 );
 
-
-
-const projects = [
-    {
-        id: 4,
-        title: "ANIMIND",
-        description: "A social sanctuary to catalog, review, and curate your personal anime odyssey.",
-        image: animindImg,
-        color: "#ba0000",
-        link: "/work/animind",
-        tags: ['UX Design', 'Front-end', 'UX Research'],
-        category: "UX & Engineering",
-    },
-    {
-        id: 7,
-        title: "TEAMVIEWER",
-        description: "Bridging qualitative research with scalable AI operations as a UX Research Intern.",
-        badge: "Internship Report",
-        image: teamviewerCoverImg,
-        color: "#4361EE",
-        link: "/work/teamviewer",
-        tags: ['UX Research', 'AI Prompt Engineering', 'Heuristic Evaluation'],
-        category: "UX Research",
-    },
-    {
-        id: 6,
-        title: "VERITY",
-        description: "The Dashboard for Quiet Luxury. An AI-driven decision engine for high-end fashion merchants.",
-        image: verityImg,
-        color: "#7B61FF",
-        link: "/work/verity",
-        tags: ['UX Design', 'SaaS Dashboard', 'AI'],
-        category: "Full-Stack Design",
-    },
-    {
-        id: 1,
-        title: "BREWQUEST",
-        description: "25+ Interviews bridging the homebrewing community.",
-        image: brewQuestImg,
-        color: "#FFC107",
-        link: "/work/brewquest",
-        tags: ['UX Research', 'UX Design', 'Figma'],
-        category: "UX Research",
-    },
+const externalProjects = [
     {
         id: 2,
         title: "RECY-PE",
@@ -102,6 +56,8 @@ const projects = [
         category: "UX Research",
     },
 ];
+
+const projects = [...INTERNAL_CASE_STUDIES, ...externalProjects];
 
 /* ─── Single Rolodex Card ─── */
 const RolodexCard = ({ project, index, scrollYProgress, total }) => {

@@ -1,7 +1,5 @@
-import { motion } from "motion/react";
-import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
 import SEOHead from "../components/SEOHead";
+import CaseStudyLayout from "../components/CaseStudyLayout";
 
 // Import all section components
 import { Hero } from "../components/animind/Hero";
@@ -17,6 +15,18 @@ import { Footer } from "../components/animind/Footer";
 
 // Import Animind-specific styles
 import "../styles/animind.css";
+
+const ANIMIND_SECTIONS = [
+    { id: "overview", label: "Overview" },
+    { id: "problem", label: "Problem" },
+    { id: "research", label: "Research" },
+    { id: "process", label: "Process" },
+    { id: "design-system", label: "Design System" },
+    { id: "wireframing", label: "Wireframing" },
+    { id: "solutions", label: "Solutions" },
+    { id: "high-fidelity", label: "High-Fidelity" },
+    { id: "outcome", label: "Outcome" },
+];
 
 const ANIMIND_JSON_LD = {
     "@context": "https://schema.org",
@@ -38,7 +48,13 @@ const ANIMIND_JSON_LD = {
 
 export default function AnimindPage() {
     return (
-        <main className="animind-page min-h-screen bg-[#050505] text-white font-sans">
+        <CaseStudyLayout
+            projectSlug="animind"
+            sections={ANIMIND_SECTIONS}
+            bgClassName="bg-[#050505]"
+            className="animind-page font-sans"
+            beforeFooter={<Footer />}
+        >
             <SEOHead
                 title="AniMind — Anime Discovery UX Case Study"
                 description="UX case study for AniMind, a social platform to catalog, review, and curate your personal anime journey. Featuring user research, design systems, and React front-end development."
@@ -47,38 +63,36 @@ export default function AnimindPage() {
                 jsonLd={ANIMIND_JSON_LD}
             />
 
-            {/* Navigation - Floating Back Button */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="fixed top-8 left-8 z-50"
-            >
-                <Link to="/#work">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
-                    </motion.button>
-                </Link>
-            </motion.div>
-
             {/* Page Content */}
             <article>
-                <Hero />
-                <ProblemSpace />
-                <Research />
-                <Process />
-                <DesignSystem />
-                <Wireframing />
-                <Solutions />
-                <HighFidelity />
-                <Outcome />
+                <div id="overview" className="scroll-mt-20">
+                    <Hero />
+                </div>
+                <div id="problem" className="scroll-mt-20">
+                    <ProblemSpace />
+                </div>
+                <div id="research" className="scroll-mt-20">
+                    <Research />
+                </div>
+                <div id="process" className="scroll-mt-20">
+                    <Process />
+                </div>
+                <div id="design-system" className="scroll-mt-20">
+                    <DesignSystem />
+                </div>
+                <div id="wireframing" className="scroll-mt-20">
+                    <Wireframing />
+                </div>
+                <div id="solutions" className="scroll-mt-20">
+                    <Solutions />
+                </div>
+                <div id="high-fidelity" className="scroll-mt-20">
+                    <HighFidelity />
+                </div>
+                <div id="outcome" className="scroll-mt-20">
+                    <Outcome />
+                </div>
             </article>
-            <Footer />
-        </main>
+        </CaseStudyLayout>
     );
 }

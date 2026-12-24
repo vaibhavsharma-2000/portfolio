@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { Toaster } from 'sonner';
 import SEOHead from '../components/SEOHead';
+import CaseStudyLayout from '../components/CaseStudyLayout';
 import { Hero } from '../components/verity/Hero';
 import { ProblemSection } from '../components/verity/ProblemSection';
 import { DefineSection } from '../components/verity/DefineSection';
@@ -13,6 +12,17 @@ import { HighFidelitySection } from '../components/verity/HighFidelitySection';
 import { ReflectionSection } from '../components/verity/ReflectionSection';
 import { motion } from 'framer-motion';
 import '../styles/verity.css';
+
+const VERITY_SECTIONS = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'problem', label: 'Problem' },
+    { id: 'define', label: 'Define' },
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'ai-search', label: 'AI Search' },
+    { id: 'design-system', label: 'Design System' },
+    { id: 'outcome', label: 'Outcome' },
+    { id: 'reflection', label: 'Reflection' },
+];
 
 const VERITY_JSON_LD = {
     "@context": "https://schema.org",
@@ -34,11 +44,10 @@ const VERITY_JSON_LD = {
 
 export default function VerityPage() {
     return (
-        <motion.main
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="verity-page bg-[#0a0a0a] min-h-screen text-white"
+        <CaseStudyLayout
+            projectSlug="verity"
+            sections={VERITY_SECTIONS}
+            className="verity-page"
         >
             <SEOHead
                 title="Verity — AI-Driven SaaS Dashboard UX Case Study"
@@ -52,6 +61,7 @@ export default function VerityPage() {
             <Toaster
                 theme="dark"
                 position="top-right"
+                offset="68px"
                 toastOptions={{
                     style: {
                         background: '#1E1E1E',
@@ -62,32 +72,24 @@ export default function VerityPage() {
                 }}
             />
 
-            {/* Back button */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="fixed top-8 left-8 z-50"
-            >
-                <Link to="/#work">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
-                    </motion.button>
-                </Link>
-            </motion.div>
-
             {/* Page Sections */}
-            <article>
-                <Hero />
-                <ProblemSection />
-                <DefineSection />
+            <motion.article
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
+            >
+                <div id="overview" className="scroll-mt-20">
+                    <Hero />
+                </div>
+                <div id="problem" className="scroll-mt-20">
+                    <ProblemSection />
+                </div>
+                <div id="define" className="scroll-mt-20">
+                    <DefineSection />
+                </div>
+
                 {/* Phase 03: Consolidated Solutions Wrapper */}
-                <section className="bg-[#0a0a0a] pt-32 pb-0 relative">
+                <section id="dashboard" className="bg-[#0a0a0a] pt-32 pb-0 relative scroll-mt-20">
                     <div className="max-w-7xl mx-auto px-8 md:px-20 mb-12 flex flex-col items-center text-center">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
@@ -121,25 +123,26 @@ export default function VerityPage() {
                     <DashboardShowcase />
 
                     {/* 4. Intelligence */}
-                    <AISearch />
+                    <div id="ai-search" className="scroll-mt-20">
+                        <AISearch />
+                    </div>
 
                     {/* 5. System */}
-                    <DesignSystemSection />
+                    <div id="design-system" className="scroll-mt-20">
+                        <DesignSystemSection />
+                    </div>
                 </section>
 
                 {/* Outcomes & Review */}
-                <OutcomeSection />
-                <HighFidelitySection />
-                <ReflectionSection />
-            </article>
-
-            {/* Footer strip */}
-            <div className="border-t border-white/5 py-12 px-8 md:px-20 text-center">
-                <p className="text-white/20 text-xs font-mono uppercase tracking-widest">
-                    VERITY — Designed by Vaibhav Sharma · 2026
-                </p>
-            </div>
-        </motion.main>
+                <div id="outcome" className="scroll-mt-20">
+                    <OutcomeSection />
+                    <HighFidelitySection />
+                </div>
+                <div id="reflection" className="scroll-mt-20">
+                    <ReflectionSection />
+                </div>
+            </motion.article>
+        </CaseStudyLayout>
     );
 }
 
