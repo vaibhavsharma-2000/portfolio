@@ -624,7 +624,7 @@ export function ProjectShowcase() {
                         </h2>
                         <img
                             src={lightboxImage.src}
-                            alt={lightboxImage.alt || 'Expanded view'}
+                            alt={lightboxImage.alt}
                             width={lightboxImage.width}
                             height={lightboxImage.height}
                             decoding="async"
