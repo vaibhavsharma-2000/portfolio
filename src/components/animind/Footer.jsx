@@ -10,7 +10,7 @@ export function Footer() {
 
                     <div className="text-center md:text-left">
                         <h2 className="text-2xl font-black text-white tracking-tighter mb-2">ANIMIND</h2>
-                        <p className="text-[#555] text-sm">© 2026. Designed & Built by Vaibhav Sharma.</p>
+                        <p className="text-neutral-400 text-sm">© 2026. Designed & Built by Vaibhav Sharma.</p>
                     </div>
 
                     <div className="flex flex-col md:flex-row gap-6 items-center">

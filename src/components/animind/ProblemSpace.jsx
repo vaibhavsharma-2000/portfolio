@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { Section } from "./Section";
 import { Globe, Eye, Instagram, HelpCircle } from "lucide-react";
 

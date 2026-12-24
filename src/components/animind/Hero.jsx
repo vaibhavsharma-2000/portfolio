@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { Github, ArrowLeft } from "lucide-react";
 import { ActionPill } from "../ui";
 import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.webp";
@@ -102,7 +102,7 @@ export function Hero() {
    ORIGINAL CENTERED VERSION (for easy revert - copy this back)
    =============================================================================
 
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { Section } from "./Section";
 import { Github, ExternalLink } from "lucide-react";
 import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.png";
