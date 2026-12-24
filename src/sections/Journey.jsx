@@ -225,7 +225,7 @@ const Journey = () => {
     };
 
     return (
-        <section id="experience" ref={containerRef} className="relative bg-[#0a0a0a] pt-8 md:pt-12">
+        <section ref={containerRef} className="relative bg-[#0a0a0a] pt-8 md:pt-12">
             <div className="max-w-6xl mx-auto px-6 pb-32 relative z-10">
                 <div className="flex flex-col md:flex-row gap-12 md:gap-24">
 

@@ -1,31 +1,20 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { INTERNAL_CASE_STUDIES } from '../data/caseStudies';
 
 const CV_DOWNLOAD_URL =
     'https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt';
 
-const FEATURED_CASE_STUDIES = [
-    {
-        title: 'ANIMIND',
-        summary: 'UX & Engineering · Social anime cataloging platform',
-        to: '/work/animind',
-    },
-    {
-        title: 'TEAMVIEWER',
-        summary: 'UX Research · Scalable AI operations internship report',
-        to: '/work/teamviewer',
-    },
-    {
-        title: 'VERITY',
-        summary: 'Full-Stack Design · AI decision engine for fashion merchants',
-        to: '/work/verity',
-    },
-    {
-        title: 'BREWQUEST',
-        summary: 'UX Research · 25+ interviews bridging homebrewers',
-        to: '/work/brewquest',
-    },
+const NAV_LINKS = [
+    { label: 'Home', to: '/#home' },
+    { label: 'About', to: '/#about' },
+    { label: 'Experience', to: '/#experience' },
+    { label: 'Work', to: '/#work' },
+    { label: 'Skills', to: '/#skills' },
+    { label: 'AI', to: '/#ai-process' },
+    { label: 'Articles', to: '/#articles' },
+    { label: 'Contact', to: '/#contact' },
 ];
 
 export default function NotFoundPage() {
@@ -33,7 +22,7 @@ export default function NotFoundPage() {
     const requestedPath = location.pathname || '/';
 
     return (
-        <div className="min-h-screen bg-dark text-white font-sans antialiased flex flex-col selection:bg-brand/30 selection:text-brand">
+        <div className="min-h-screen bg-[#131314] text-[#e5e2e3] font-sans antialiased flex flex-col justify-between selection:bg-brand selection:text-dark">
             <SEOHead
                 title="404 — Page Not Found"
                 description="The page you requested could not be found on Vaibhav Sharma's UX design portfolio. Return to the homepage or explore featured case studies."
@@ -41,123 +30,137 @@ export default function NotFoundPage() {
                 robots="noindex, nofollow"
             />
 
-            {/* Minimal Top Navigation Bar */}
-            <header className="sticky top-0 z-50 w-full bg-[#131315]/80 backdrop-blur-md border-b border-white/10">
-                <nav
-                    aria-label="Recovery navigation"
-                    className="flex items-center justify-between w-full max-w-7xl mx-auto px-6 md:px-12 py-4"
+            {/* Floating Glass Top Navigation Pill */}
+            <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-5 sm:px-6 py-2.5 w-[calc(100%-2rem)] sm:w-auto max-w-5xl gap-4 lg:gap-6 bg-[#201f20]/80 backdrop-blur-md rounded-full border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+                <Link
+                    to="/"
+                    className="font-serif text-lg sm:text-[22px] leading-tight text-white hover:text-brand whitespace-nowrap tracking-tight font-bold transition-colors duration-200"
                 >
-                    <Link
-                        to="/"
-                        className="text-lg font-medium tracking-tight text-white hover:text-brand transition-colors duration-200"
-                    >
-                        Vaibhav Sharma
-                    </Link>
+                    Vaibhav Sharma
+                </Link>
 
-                    <div className="flex items-center gap-6">
+                <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5">
+                    {NAV_LINKS.map((item) => (
                         <Link
-                            to="/"
-                            className="text-xs sm:text-sm font-medium tracking-wide text-neutral-300 hover:text-white transition-colors duration-200 active:scale-95"
+                            key={item.label}
+                            to={item.to}
+                            className="text-xs font-medium uppercase tracking-[0.1em] text-[#d8c3ad]/80 hover:text-white transition-colors duration-200 whitespace-nowrap"
                         >
-                            Back to Home
+                            {item.label}
                         </Link>
-                        <a
-                            href={CV_DOWNLOAD_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Download CV as PDF"
-                            title="Download CV"
-                            className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-brand text-dark text-xs sm:text-sm font-semibold hover:bg-amber-300 transition-all duration-200 active:scale-95"
-                        >
-                            CV
-                        </a>
-                    </div>
+                    ))}
                 </nav>
+
+                <div className="flex items-center gap-3 shrink-0">
+                    <a
+                        href={CV_DOWNLOAD_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Download CV as PDF"
+                        title="Download CV"
+                        className="inline-flex items-center justify-center bg-brand hover:bg-amber-300 text-dark text-xs uppercase tracking-[0.1em] font-bold px-4 py-1.5 rounded-full transition-all duration-200 active:scale-95 whitespace-nowrap"
+                    >
+                        CV
+                    </a>
+                </div>
             </header>
 
             {/* Main Recovery Content */}
-            <main className="flex-1 w-full max-w-5xl mx-auto px-6 md:px-12 py-16 md:py-24 flex flex-col items-center">
-                {/* Hero Recovery Section */}
-                <section className="w-full max-w-2xl mx-auto text-center flex flex-col items-center">
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand mb-5">
-                        404 · PAGE NOT FOUND
-                    </span>
-
-                    <h1 className="font-serif text-4xl sm:text-5xl md:text-[56px] md:leading-[64px] tracking-[-0.02em] text-white mb-6">
-                        This page moved or does not exist.
-                    </h1>
-
-                    <p className="text-base md:text-lg leading-relaxed text-neutral-400 max-w-xl mb-8">
-                        The link you followed may be outdated or mistyped. Jump straight back into the portfolio or open a case study below.
+            <main
+                id="main-content"
+                tabIndex={-1}
+                className="flex-1 flex flex-col justify-center items-center w-full max-w-7xl mx-auto px-6 sm:px-8 pt-32 sm:pt-36 pb-16 sm:pb-20 outline-none"
+            >
+                {/* Editorial Recovery Block */}
+                <section className="w-full max-w-2xl mx-auto text-center space-y-6 py-8 sm:py-12">
+                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-brand">
+                        404 ERROR
                     </p>
 
-                    {/* Requested Path Pill */}
-                    <div className="inline-flex items-center max-w-full px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-10">
-                        <code
-                            className="block max-w-full truncate font-mono text-sm text-neutral-300"
-                            title={requestedPath}
-                        >
-                            {requestedPath}
-                        </code>
-                    </div>
+                    <h1 className="font-serif text-4xl sm:text-5xl md:text-[56px] md:leading-[64px] font-medium tracking-[-0.02em] text-white">
+                        Page not found.
+                    </h1>
 
-                    {/* Action Row */}
-                    <div className="flex flex-wrap items-center justify-center gap-4">
+                    <p className="text-base sm:text-lg leading-relaxed text-[#d8c3ad]/85 max-w-xl mx-auto">
+                        The link you followed may be broken or the case study may have moved. Jump back to the portfolio or explore a featured project below.
+                    </p>
+
+                    <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
                         <Link
                             to="/"
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand text-dark text-sm font-semibold hover:bg-amber-300 transition-all duration-200 active:scale-95"
+                            className="inline-flex items-center justify-center gap-2 bg-brand hover:bg-amber-300 text-dark text-sm font-bold tracking-[0.04em] px-6 py-3 rounded-full transition-all duration-200 active:scale-95"
                         >
                             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                             <span>Back to Home</span>
                         </Link>
 
                         <Link
-                            to="/#contact"
-                            className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-white/[0.03] backdrop-blur-md border border-white/15 text-white text-sm font-medium hover:bg-white/[0.08] hover:border-white/25 transition-all duration-200 active:scale-95"
+                            to="/#work"
+                            className="inline-flex items-center justify-center bg-[#201f20]/70 hover:bg-[#2a2a2b] text-white border border-white/15 hover:border-white/30 text-sm font-medium tracking-[0.04em] px-6 py-3 rounded-full backdrop-blur-md transition-all duration-200 active:scale-95"
                         >
-                            Contact Vaibhav
+                            <span>Explore Work</span>
                         </Link>
                     </div>
                 </section>
 
-                {/* Subtle Divider */}
-                <div className="w-full h-px bg-white/[0.08] my-14 md:my-20" />
-
-                {/* Featured Case Studies Recovery Section */}
-                <section aria-labelledby="featured-case-studies-heading" className="w-full">
+                {/* Featured Case Studies */}
+                <section
+                    aria-labelledby="featured-case-studies-heading"
+                    className="w-full mt-10 sm:mt-12 pt-10 sm:pt-12 border-t border-white/10"
+                >
                     <div className="mb-8">
                         <h2
                             id="featured-case-studies-heading"
-                            className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400"
+                            className="text-xs font-medium uppercase tracking-[0.12em] text-[#d8c3ad]/80"
                         >
                             FEATURED CASE STUDIES
                         </h2>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        {FEATURED_CASE_STUDIES.map((study) => (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {INTERNAL_CASE_STUDIES.map((study) => (
                             <Link
-                                key={study.to}
-                                to={study.to}
-                                className="group relative flex flex-col justify-between p-6 rounded-xl bg-white/[0.03] backdrop-blur-md border border-white/[0.08] hover:bg-white/[0.05] hover:border-brand/40 transition-all duration-200"
+                                key={study.slug}
+                                to={study.link}
+                                className="group bg-[#1c1b1c] hover:bg-[#242325] border border-white/10 hover:border-brand/40 rounded-xl p-6 flex flex-col justify-between min-h-[140px] transition-all duration-200"
                             >
-                                <div className="flex items-start justify-between gap-4 mb-3">
-                                    <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-brand">
-                                        {study.title}
-                                    </span>
+                                <div className="flex items-start justify-between gap-4">
+                                    <h3 className="font-serif text-xl font-semibold text-white group-hover:text-brand transition-colors duration-200">
+                                        {study.displayTitle}
+                                    </h3>
                                     <ArrowUpRight
-                                        className="w-4 h-4 text-neutral-400 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0"
+                                        className="w-4 h-4 text-[#d8c3ad]/75 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 shrink-0 mt-1"
                                         aria-hidden="true"
                                     />
                                 </div>
-                                <p className="text-[15px] leading-relaxed text-neutral-200">
-                                    {study.summary}
+                                <p className="text-sm text-[#d8c3ad]/75 mt-4">
+                                    {study.category}
                                 </p>
                             </Link>
                         ))}
                     </div>
                 </section>
             </main>
+
+            {/* Footer */}
+            <footer className="bg-[#131314] border-t border-white/10 w-full">
+                <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p className="text-sm text-[#d8c3ad]/75">
+                        © 2026 Vaibhav Sharma. All rights reserved.
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
+                        {NAV_LINKS.map((item) => (
+                            <Link
+                                key={`footer-${item.label}`}
+                                to={item.to}
+                                className="text-xs text-[#d8c3ad]/75 hover:text-white transition-colors duration-200"
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            </footer>
         </div>
     );
 }
