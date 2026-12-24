@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import CaseStudyLayout from '../components/CaseStudyLayout';
+import CaseStudySummary, { CaseStudySubtitle } from '../components/CaseStudySummary';
 import UserFlow from '../components/UserFlow';
 import { ActionPill, OverflowSafeSection } from '../components/ui';
 import sketch1 from '../assets/Sketch-BrewQuest 1.webp';
@@ -58,22 +59,24 @@ const BrewQuestPage = () => {
             />
 
             {/* Hero Section */}
-            <section id="overview" className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden scroll-mt-20">
-                <div className="max-w-7xl mx-auto w-full z-10 mt-20">
+            <section id="overview" className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative overflow-hidden scroll-mt-20">
+                <div className="max-w-7xl mx-auto w-full z-10">
                     <motion.h1
                         initial={{ y: 16 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-serif text-6xl md:text-8xl lg:text-9xl mb-8"
+                        className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] mb-3.5"
                     >
                         BrewQuest
                     </motion.h1>
+
+                    <CaseStudySubtitle slug="brewquest" className="mb-6" />
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, duration: 0.8 }}
-                        className="mb-12"
+                        className="mb-8"
                     >
                         <ActionPill
                             href="https://www.behance.net/gallery/224541349/BrewQuest-UX-Design-Project"
@@ -86,11 +89,13 @@ const BrewQuestPage = () => {
                         </ActionPill>
                     </motion.div>
 
+                    <CaseStudySummary slug="brewquest" className="mb-6" />
+
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3, duration: 0.8 }}
-                        className="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm tracking-widest uppercase text-white/60 border-t border-white/10 pt-8"
+                        className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-xs sm:text-sm tracking-widest uppercase text-white/60 border-t border-white/10 pt-6"
                     >
                         <div>
                             <h3 className="text-white mb-2">Role</h3>
