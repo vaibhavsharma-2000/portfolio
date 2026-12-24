@@ -1,8 +1,8 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { Section } from "./Section";
 import { Layout, Palette } from "lucide-react";
-import imgStitch from "../../assets/animind/be5cb8f5470717d0a58ea9e22499f7ed8868546e.png";
-import imgFigma from "../../assets/animind/3243a4c00fea99ea662a044198bb309715cfe842.png";
+import imgStitch from "../../assets/animind/be5cb8f5470717d0a58ea9e22499f7ed8868546e.webp";
+import imgFigma from "../../assets/animind/3243a4c00fea99ea662a044198bb309715cfe842.webp";
 
 export function Wireframing() {
     return (
@@ -55,7 +55,7 @@ export function Wireframing() {
 
                     <div className="mt-auto w-full">
                         <div className="rounded-lg overflow-hidden border border-border-hairline shadow-elevation-md relative group w-full">
-                            <img src={imgStitch} alt="Google Stitch Wireframes" loading="lazy" className="w-full h-auto opacity-90 group-hover:opacity-100 transition-opacity" />
+                            <img src={imgStitch} alt="Google Stitch Wireframes" width={1917} height={1047} loading="lazy" decoding="async" className="w-full h-auto opacity-90 group-hover:opacity-100 transition-opacity" />
                             <div className="absolute inset-0 bg-gradient-to-t from-canvas/50 to-transparent pointer-events-none" />
                         </div>
                     </div>
@@ -96,7 +96,7 @@ export function Wireframing() {
 
                     <div className="mt-auto">
                         <div className="rounded-lg overflow-hidden border border-border-hairline shadow-elevation-md relative group w-full">
-                            <img src={imgFigma} alt="Figma Design System" loading="lazy" className="w-full h-auto opacity-90 group-hover:opacity-100 transition-opacity" />
+                            <img src={imgFigma} alt="Figma Design System" width={1912} height={1128} loading="lazy" decoding="async" className="w-full h-auto opacity-90 group-hover:opacity-100 transition-opacity" />
                             <div className="absolute inset-0 bg-gradient-to-t from-canvas/50 to-transparent pointer-events-none" />
                         </div>
                     </div>

@@ -4,6 +4,7 @@ export default function IPhoneFrame(props) {
             viewBox="0 0 460 996"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
             {...props}
             className={`w-full h-full pointer-events-none ${props.className || ""}`}
         >

@@ -1,5 +1,6 @@
 import { Section } from "./Section";
 import { Search, Bell, ScanEye } from "lucide-react";
+import { IconButton } from "../a11y/IconButton";
 
 export function DesignSystem() {
     return (
@@ -69,13 +70,13 @@ export function DesignSystem() {
                         <div className="w-full">
                             <div className="mb-2 text-xs text-text-muted">Default</div>
                             <div className="bg-surface-elevated border border-border-hairline rounded-full px-4 py-2 flex items-center text-text-secondary text-sm">
-                                <Search className="w-4 h-4 mr-2" /> Search for anime...
+                                <Search className="w-4 h-4 mr-2" aria-hidden="true" /> Search for anime...
                             </div>
                         </div>
                         <div className="w-full">
                             <div className="mb-2 text-xs text-text-muted">Active</div>
                             <div className="bg-canvas border border-accent-border shadow-elevation-sm rounded-full px-4 py-2 flex items-center text-text-primary text-sm">
-                                <Search className="w-4 h-4 mr-2 text-accent-text" /> Cyberpunk|
+                                <Search className="w-4 h-4 mr-2 text-accent-text" aria-hidden="true" /> Cyberpunk|
                             </div>
                         </div>
                     </div>
@@ -83,32 +84,41 @@ export function DesignSystem() {
                     {/* Notification Bell */}
                     <div className="bg-surface p-8 rounded-xl border border-border-hairline flex flex-col justify-center items-center gap-6">
                         <span className="text-text-muted text-xs uppercase tracking-widest self-start">Notification Bell</span>
-                        <div className="flex gap-12 items-start justify-center w-full">
+                        <div className="flex gap-8 items-start justify-center w-full">
                             {/* Idle State */}
                             <div className="flex flex-col items-center gap-2">
                                 <div className="text-xs text-text-muted">Idle</div>
-                                <button className="p-2.5 rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-all duration-300 hover:scale-110 relative group">
+                                <IconButton
+                                    label="Notifications, idle state"
+                                    className="w-11 h-11 min-w-11 min-h-11 flex items-center justify-center rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-all duration-300 hover:scale-110 relative group"
+                                >
                                     <Bell className="w-5 h-5 transform transition-transform group-hover:rotate-12" strokeWidth={2} />
-                                </button>
+                                </IconButton>
                             </div>
 
                             {/* Hover State (Simulated) */}
                             <div className="flex flex-col items-center gap-2">
                                 <div className="text-xs text-text-muted">Hover</div>
-                                <button className="p-2.5 rounded-full text-text-primary bg-surface-hover scale-110 relative group cursor-default">
+                                <IconButton
+                                    label="Notifications, hover state"
+                                    className="w-11 h-11 min-w-11 min-h-11 flex items-center justify-center rounded-full text-text-primary bg-surface-hover scale-110 relative group cursor-default"
+                                >
                                     <Bell className="w-5 h-5 rotate-12" strokeWidth={2} />
-                                </button>
+                                </IconButton>
                             </div>
 
                             {/* Active State */}
                             <div className="flex flex-col items-center gap-2">
                                 <div className="text-xs text-text-muted">Active</div>
-                                <button className="p-2.5 rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-all duration-300 hover:scale-110 relative group">
+                                <IconButton
+                                    label="Notifications, 2 unread"
+                                    className="w-11 h-11 min-w-11 min-h-11 flex items-center justify-center rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-all duration-300 hover:scale-110 relative group"
+                                >
                                     <Bell className="w-5 h-5 transform transition-transform group-hover:rotate-12" strokeWidth={2} />
                                     <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-accent-fill text-accent-on-fill text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-canvas">
                                         2
                                     </span>
-                                </button>
+                                </IconButton>
                             </div>
                         </div>
                     </div>
@@ -116,30 +126,30 @@ export function DesignSystem() {
                     {/* Vision Button */}
                     <div className="bg-surface p-8 rounded-xl border border-border-hairline flex flex-col justify-center items-center gap-6">
                         <span className="text-text-muted text-xs uppercase tracking-widest self-start">Vision Button</span>
-                        <div className="flex flex-col gap-6 w-full items-center">
+                        <div className="flex flex-col gap-4 w-full items-center">
                             {/* Idle State */}
-                            <div className="flex items-center gap-4 w-full justify-between px-8 border-b border-border-hairline pb-4">
+                            <div className="flex items-center gap-4 w-full justify-between px-4 border-b border-border-hairline pb-3">
                                 <div className="text-xs text-text-muted w-12">Idle</div>
-                                <button className="text-sm font-medium transition-all duration-300 hover:scale-110 active:scale-95 text-text-secondary hover:text-text-primary flex items-center gap-2">
-                                    <ScanEye className="w-[18px] h-[18px]" strokeWidth={2} />
+                                <button type="button" className="min-h-11 px-3 rounded-lg text-sm font-medium transition-all duration-300 hover:scale-110 active:scale-95 text-text-secondary hover:text-text-primary flex items-center gap-2">
+                                    <ScanEye className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
                                     Vision
                                 </button>
                             </div>
 
                             {/* Hover State (Simulated) */}
-                            <div className="flex items-center gap-4 w-full justify-between px-8 border-b border-border-hairline pb-4">
+                            <div className="flex items-center gap-4 w-full justify-between px-4 border-b border-border-hairline pb-3">
                                 <div className="text-xs text-text-muted w-12">Hover</div>
-                                <button className="text-sm font-medium transition-all duration-300 scale-110 text-text-primary flex items-center gap-2 cursor-default">
-                                    <ScanEye className="w-[18px] h-[18px]" strokeWidth={2} />
+                                <button type="button" className="min-h-11 px-3 rounded-lg text-sm font-medium transition-all duration-300 scale-110 text-text-primary flex items-center gap-2 cursor-default">
+                                    <ScanEye className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
                                     Vision
                                 </button>
                             </div>
 
                             {/* Active State */}
-                            <div className="flex items-center gap-4 w-full justify-between px-8">
+                            <div className="flex items-center gap-4 w-full justify-between px-4">
                                 <div className="text-xs text-text-muted w-12">Active</div>
-                                <button className="text-sm transition-all duration-300 text-accent-text font-bold flex items-center gap-2 cursor-default">
-                                    <ScanEye className="w-[18px] h-[18px]" strokeWidth={2} />
+                                <button type="button" className="min-h-11 px-3 rounded-lg text-sm transition-all duration-300 text-accent-text font-bold flex items-center gap-2 cursor-default">
+                                    <ScanEye className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
                                     Vision
                                 </button>
                             </div>

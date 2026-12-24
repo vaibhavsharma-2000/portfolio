@@ -69,13 +69,13 @@ function startPreviewServer() {
 
 async function scrollThroughPage(page) {
   const totalHeight = await page.evaluate(() => document.body.scrollHeight);
-  const step = 1000;
+  const step = 800;
   for (let y = 0; y <= totalHeight; y += step) {
     await page.evaluate((pos) => window.scrollTo(0, pos), y);
-    await page.waitForTimeout(40);
+    await page.waitForTimeout(80);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(1000);
 }
 
 async function auditRouteContrast(page) {

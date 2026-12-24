@@ -1,75 +1,29 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Github } from "lucide-react";
+import { useRef, useState, useCallback } from "react";
+import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { ArrowUpRight, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
-// Import local assets
-import animindImg from "../assets/Animind.png";
-import brewQuestImg from "../assets/Brew-Quest-Light.png";
-import recypeImg from "../assets/RecyPeCase-study.png";
-import bahnAssistImg from "../assets/BahnAssist-Case-study.png";
-import portfolioImg from "../assets/My Portfolio cover.png";
-import teamviewerCoverImg from "../assets/teamviewer/teamviewer-cover-new.png";
-const verityImg = "/assets/verity/verity-cover.png";
+import { INTERNAL_CASE_STUDIES } from "../data/caseStudies";
+// Import local assets for external projects
+import recypeImg from "../assets/RecyPeCase-study.webp";
+import bahnAssistImg from "../assets/BahnAssist-Case-study.webp";
+import portfolioImg from "../assets/My Portfolio cover.webp";
 
 const BehanceIcon = ({ className }) => (
-    <svg className={className} viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg className={className} viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path fillRule="evenodd" clipRule="evenodd" d="M5.5 12V6H8.5C10.1569 6 11.5 7.34315 11.5 9C11.5 10.6569 10.1569 12 8.5 12C10.1569 12 11.5 13.3431 11.5 15C11.5 16.6569 10.1569 18 8.5 18H5.5V12Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         <path fillRule="evenodd" clipRule="evenodd" d="M19.5 15C19.5 13.3431 18.1569 12 16.5 12C14.8431 12 13.5 13.3431 13.5 15H19.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M5.5 11.25C5.08579 11.25 4.75 11.5858 4.75 12C4.75 12.4142 5.08579 12.75 5.5 12.75V11.25ZM8.5 12.75C8.91421 12.75 9.25 12.4142 9.25 12C9.25 11.5858 8.91421 11.25 8.5 11.25V12.75ZM14.25 15C14.25 14.5858 13.9142 14.25 13.5 14.25C13.0858 14.25 12.75 14.5858 12.75 15L14.25 15ZM15.4295 17.8024L15.1619 18.5031L15.4295 17.8024ZM19.295 17.5C19.5712 17.1913 19.5447 16.7172 19.236 16.441C18.9273 16.1648 18.4532 16.1913 18.177 16.5L19.295 17.5ZM18.5 10.75C18.9142 10.75 19.25 10.4142 19.25 10C19.25 9.58579 18.9142 9.25 18.5 9.25V10.75ZM14.5 9.25C14.0858 9.25 13.75 9.58579 13.75 10C13.75 10.4142 14.0858 10.75 14.5 10.75V9.25ZM5.5 12.75H8.5V11.25H5.5V12.75ZM12.75 15C12.75 16.5548 13.7095 17.9483 15.1619 18.5031L15.6971 17.1018C14.8257 16.7689 14.25 15.9328 14.25 15L12.75 15ZM15.1619 18.5031C16.6143 19.0578 18.2584 18.6588 19.295 17.5L18.177 16.5C17.5551 17.1953 16.5686 17.4347 15.6971 17.1018L15.1619 18.5031ZM18.5 9.25H14.5V10.75H18.5V9.25Z" fill="currentColor" />
     </svg>
 );
 
-const projects = [
-    {
-        id: 4,
-        title: "ANIMIND",
-        description: "A social sanctuary to catalog, review, and curate your personal anime odyssey.",
-        image: animindImg,
-        dotClass: "bg-status-danger",
-        tagClass: "border-status-danger/40 text-status-danger",
-        link: "/work/animind",
-        tags: ['UX Design', 'Front-end', 'UX Research'],
-        category: "UX & Engineering",
-    },
-    {
-        id: 7,
-        title: "TEAMVIEWER",
-        description: "Bridging qualitative research with scalable AI operations as a UX Research Intern.",
-        badge: "Internship Report",
-        image: teamviewerCoverImg,
-        dotClass: "bg-status-info",
-        tagClass: "border-status-info/40 text-status-info",
-        link: "/work/teamviewer",
-        tags: ['UX Research', 'AI Prompt Engineering', 'Heuristic Evaluation'],
-        category: "UX Research",
-    },
-    {
-        id: 6,
-        title: "VERITY",
-        description: "The Dashboard for Quiet Luxury. An AI-driven decision engine for high-end fashion merchants.",
-        image: verityImg,
-        dotClass: "bg-status-info",
-        tagClass: "border-status-info/40 text-status-info",
-        link: "/work/verity",
-        tags: ['UX Design', 'SaaS Dashboard', 'AI'],
-        category: "Full-Stack Design",
-    },
-    {
-        id: 1,
-        title: "BREWQUEST",
-        description: "25+ Interviews bridging the homebrewing community.",
-        image: brewQuestImg,
-        dotClass: "bg-accent-fill",
-        tagClass: "border-accent-border text-accent-text",
-        link: "/work/brewquest",
-        tags: ['UX Research', 'UX Design', 'Figma'],
-        category: "UX Research",
-    },
+const externalProjects = [
     {
         id: 2,
         title: "RECY-PE",
         description: "AI algorithms optimizing recycled material sourcing.",
         image: recypeImg,
+        imageWidth: 1600,
+        imageHeight: 1019,
         dotClass: "bg-status-success",
         tagClass: "border-status-success/40 text-status-success",
         customButtons: [
@@ -84,6 +38,8 @@ const projects = [
         title: "MY WEBSITE",
         description: "A personal portfolio website that brings all my work together.",
         image: portfolioImg,
+        imageWidth: 1600,
+        imageHeight: 878,
         dotClass: "bg-accent-fill",
         tagClass: "border-accent-border text-accent-text",
         customButtons: [
@@ -97,6 +53,8 @@ const projects = [
         title: "BAHN ASSIST",
         description: "Predictive delay alerts for DB station operators.",
         image: bahnAssistImg,
+        imageWidth: 1008,
+        imageHeight: 704,
         dotClass: "bg-status-danger",
         tagClass: "border-status-danger/40 text-status-danger",
         customButtons: [
@@ -108,13 +66,16 @@ const projects = [
     },
 ];
 
+const projects = [...INTERNAL_CASE_STUDIES, ...externalProjects];
+
+const GAP_FRACTION = 0.03;
+
 /* ─── Single Rolodex Card ─── */
-const RolodexCard = ({ project, index, scrollYProgress, total }) => {
+const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
     // Each card gets a segment with dead space (gap) between cards
     // Layout: [enter flip][hold][exit flip][gap][next card...]
-    const gapFraction = 0.03; // blank gap between cards
-    const usablePerCard = (1 - gapFraction * (total - 1)) / total;
-    const start = index * (usablePerCard + gapFraction);
+    const usablePerCard = (1 - GAP_FRACTION * (total - 1)) / total;
+    const start = index * (usablePerCard + GAP_FRACTION);
     const end = start + usablePerCard;
 
     const enterEnd = start + usablePerCard * 0.2;    // 20% of card time for enter flip
@@ -148,9 +109,16 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
 
     return (
         <motion.div
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${total}: ${project.title}`}
+            aria-hidden={!isActive}
+            inert={!isActive}
             style={{
                 rotateX,
                 opacity: visibility,
+                visibility: isActive ? "visible" : "hidden",
+                pointerEvents: isActive ? "auto" : "none",
                 transformOrigin: "center center",
             }}
             className="absolute inset-0 flex flex-col justify-end overflow-hidden rounded-3xl border border-border-hairline bg-surface shadow-elevation-lg"
@@ -160,9 +128,12 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
                 <img
                     src={project.image}
                     alt={project.title}
+                    width={project.imageWidth}
+                    height={project.imageHeight}
                     loading="lazy"
+                    decoding="async"
                     draggable={false}
-                    className="max-w-full max-h-full object-contain rounded-xl shadow-elevation-md"
+                    className="max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-elevation-md"
                 />
             </div>
 
@@ -219,70 +190,89 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
                 {/* CTA Button */}
                 <a
                     href={getLink()}
+                    tabIndex={isActive ? 0 : -1}
                     {...linkProps}
-                    className="group/btn flex items-center gap-3 rounded-full bg-text-primary px-6 md:px-8 py-3 md:py-4 text-sm font-bold text-canvas uppercase tracking-wider transition-all hover:bg-accent-fill hover:text-accent-on-fill hover:scale-105 shadow-elevation-md shrink-0"
+                    className="group/btn flex items-center gap-3 rounded-full bg-text-primary px-6 md:px-8 py-3 md:py-4 text-sm font-bold text-canvas uppercase tracking-wider transition-all hover:bg-accent-fill hover:text-accent-on-fill hover:scale-105 shadow-elevation-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     aria-label={`${project.customButtons ? project.customButtons[0].label : "Explore Case Study"} — ${project.title}`}
                 >
                     {project.customButtons ? project.customButtons[0].label : "Explore Case Study"}
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" aria-hidden="true" />
                 </a>
             </div>
         </motion.div>
     );
 };
 
-/* ─── Progress Indicator Dot ─── */
-const ProgressDot = ({ index, total, scrollYProgress }) => {
-    const gapFraction = 0.03;
-    const usablePerCard = (1 - gapFraction * (total - 1)) / total;
-    const start = index * (usablePerCard + gapFraction);
-    const end = start + usablePerCard;
-
-    const opacity = useTransform(
-        scrollYProgress,
-        [start - 0.01, start + 0.02, end - 0.02, end + 0.01],
-        [0.2, 1, 1, 0.2]
-    );
-    const scale = useTransform(
-        scrollYProgress,
-        [start - 0.01, start + 0.02, end - 0.02, end + 0.01],
-        [0.5, 1, 1, 0.5]
-    );
-
-    return (
-        <motion.div
-            style={{ opacity, scale }}
-            className="w-2 h-2 rounded-full bg-accent-fill"
-        />
-    );
-};
-
 /* ─── Main Section ─── */
 export default function WorkCarousel() {
     const containerRef = useRef(null);
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    const total = projects.length;
+    const usablePerCard = (1 - GAP_FRACTION * (total - 1)) / total;
+    const step = usablePerCard + GAP_FRACTION;
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end end"],
     });
 
+    useMotionValueEvent(scrollYProgress, "change", (latest) => {
+        const nextIndex = Math.min(
+            total - 1,
+            Math.max(0, Math.floor((latest + GAP_FRACTION / 2) / step))
+        );
+        setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
+    });
+
+    const scrollToProject = useCallback(
+        (targetIndex) => {
+            const clamped = Math.min(total - 1, Math.max(0, targetIndex));
+            setActiveIndex(clamped);
+
+            const container = containerRef.current;
+            if (!container) return;
+
+            const rect = container.getBoundingClientRect();
+            const containerTop = window.scrollY + rect.top;
+            const scrollableDistance = Math.max(0, container.offsetHeight - window.innerHeight);
+            const targetProgress = clamped * step + usablePerCard * 0.5;
+            const targetY = containerTop + targetProgress * scrollableDistance;
+
+            window.scrollTo({
+                top: targetY,
+                behavior: "smooth",
+            });
+        },
+        [step, total, usablePerCard]
+    );
+
+    const activeProject = projects[activeIndex] || projects[0];
+
     return (
         <section
             ref={containerRef}
             id="work"
+            aria-roledescription="carousel"
+            aria-label="Work and Projects"
             className="relative bg-canvas"
             style={{ height: `${(projects.length + 1) * 100}vh` }}
         >
             {/* The Sticky Viewport — locks to screen while user scrolls */}
-            <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+            <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden">
                 {/* Section Header */}
                 <div className="absolute top-0 w-full z-30 pointer-events-none">
                     <SectionHeader title="Work & Projects" />
                 </div>
 
+                {/* Live announcement for assistive technology */}
+                <div className="sr-only" aria-live="polite" aria-atomic="true">
+                    {`Showing project ${activeIndex + 1} of ${total}: ${activeProject.title}`}
+                </div>
+
                 {/* Layer 2: The 3D Card Stack */}
                 <div
-                    className="relative z-10 w-[92vw] md:w-[85vw] lg:w-full lg:max-w-5xl aspect-[3/4] md:aspect-video mt-32 md:mt-40"
+                    className="relative z-10 w-[92vw] md:w-[85vw] lg:w-full lg:max-w-5xl aspect-[3/4] md:aspect-video mt-28 md:mt-32"
                     style={{ perspective: '1200px' }}
                 >
                     {projects.map((project, index) => (
@@ -291,21 +281,67 @@ export default function WorkCarousel() {
                             project={project}
                             index={index}
                             scrollYProgress={scrollYProgress}
-                            total={projects.length}
+                            total={total}
+                            isActive={activeIndex === index}
                         />
                     ))}
                 </div>
 
-                {/* Progress Indicator */}
-                <div className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 flex flex-col gap-2.5 z-30">
-                    {projects.map((project, index) => (
-                        <ProgressDot
-                            key={project.id}
-                            index={index}
-                            total={projects.length}
-                            scrollYProgress={scrollYProgress}
-                        />
-                    ))}
+                {/* Keyboard-accessible Carousel Controls */}
+                <div className="relative z-30 mt-5 flex items-center gap-4 px-4 py-2 rounded-full bg-surface-elevated/90 backdrop-blur-md border border-border-hairline shadow-elevation-sm">
+                    <button
+                        type="button"
+                        onClick={() => scrollToProject(activeIndex - 1)}
+                        disabled={activeIndex === 0}
+                        aria-label="Previous project"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-text-secondary hover:text-text-primary hover:bg-surface-hover disabled:text-text-muted disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    >
+                        <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                        <span className="hidden sm:inline">Prev</span>
+                    </button>
+
+                    <span className="text-xs font-mono text-text-muted tabular-nums" aria-hidden="true">
+                        {activeIndex + 1} / {total}
+                    </span>
+
+                    <button
+                        type="button"
+                        onClick={() => scrollToProject(activeIndex + 1)}
+                        disabled={activeIndex === total - 1}
+                        aria-label="Next project"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-text-secondary hover:text-text-primary hover:bg-surface-hover disabled:text-text-muted disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    >
+                        <span className="hidden sm:inline">Next</span>
+                        <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                </div>
+
+                {/* Slide Indicator Buttons */}
+                <div
+                    role="group"
+                    aria-label="Choose a project slide"
+                    className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 flex flex-col gap-2.5 z-30"
+                >
+                    {projects.map((project, index) => {
+                        const isCurrent = activeIndex === index;
+                        return (
+                            <button
+                                key={project.id}
+                                type="button"
+                                onClick={() => scrollToProject(index)}
+                                aria-label={`Show project ${index + 1}: ${project.title}`}
+                                aria-current={isCurrent ? "true" : undefined}
+                                className="p-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className={`block w-2 h-2 rounded-full bg-accent-fill transition-all duration-300 ${
+                                        isCurrent ? "opacity-100 scale-125" : "opacity-25 scale-75 hover:opacity-60"
+                                    }`}
+                                />
+                            </button>
+                        );
+                    })}
                 </div>
             </div>
         </section>

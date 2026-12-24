@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { useRef, useMemo } from 'react';
 import SectionHeader from '../components/SectionHeader';
 
@@ -16,7 +16,7 @@ const HIGHLIGHT_WORDS = [
     "trial", "error"
 ];
 
-const Word = ({ children, progress, range, isHighlight }) => {
+const Word = ({ children, progress, range, isHighlight, shouldReduceMotion }) => {
     // Keep minimum opacity at 0.62 so every word passes WCAG AA (>= 4.5:1) at every scroll position
     const opacity = useTransform(progress, range, [0.62, 1]);
     const scale = useTransform(progress, range, [0.97, 1]);
@@ -24,7 +24,7 @@ const Word = ({ children, progress, range, isHighlight }) => {
     return (
         <span className="relative inline-block mx-[0.15em] my-[0.1em]">
             <motion.span
-                style={{ opacity, scale }}
+                style={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity, scale }}
                 className={`inline-block font-sans ${isHighlight ? 'text-accent-text font-bold' : 'text-text-primary font-medium'}`}
             >
                 {children}
@@ -35,6 +35,7 @@ const Word = ({ children, progress, range, isHighlight }) => {
 
 const Bridge = () => {
     const containerRef = useRef(null);
+    const shouldReduceMotion = useReducedMotion();
 
     // Total scroll progress for the section
     const { scrollYProgress } = useScroll({
@@ -59,7 +60,7 @@ const Bridge = () => {
         >
             {/* Scrollytelling Text Container */}
             <motion.div
-                style={{ opacity: contentOpacity }}
+                style={shouldReduceMotion ? { opacity: 1 } : { opacity: contentOpacity }}
                 className="sticky top-0 h-screen w-full flex flex-col items-center z-10"
             >
                 <div className="w-full z-20">
@@ -88,6 +89,7 @@ const Bridge = () => {
                                                 progress={scrollYProgress}
                                                 range={[start, end]}
                                                 isHighlight={isHighlight}
+                                                shouldReduceMotion={shouldReduceMotion}
                                             >
                                                 {word}
                                             </Word>

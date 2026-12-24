@@ -41,9 +41,9 @@ export function Hero() {
 
                 {/* Eyebrow */}
                 <motion.p
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5 }}
+                    initial={{ x: -12 }}
+                    animate={{ x: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     className="text-accent-text font-bold tracking-[0.35em] uppercase text-xs md:text-sm mb-6 flex items-center gap-3"
                 >
                     <span className="inline-block w-8 h-[1px] bg-accent-text" aria-hidden="true" />
@@ -52,9 +52,9 @@ export function Hero() {
 
                 {/* Title */}
                 <motion.h1
-                    initial={{ opacity: 0, y: 60 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+                    initial={{ y: 16 }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     className="font-serif text-[clamp(3.5rem,10vw,9rem)] leading-[0.9] tracking-tight mb-10 text-text-primary"
                 >
                     Team<span className="text-accent-text">Viewer</span>

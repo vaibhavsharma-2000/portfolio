@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { Section } from "./Section";
 import { ImageWithFallback } from "./ImageWithFallback";
 
@@ -81,6 +81,9 @@ function PersonaCard({ name, title, archetype, avatar, goal, frustrations }) {
                     <ImageWithFallback
                         src={avatar}
                         alt={name}
+                        width={64}
+                        height={64}
+                        loading="lazy"
                         className="w-full h-full object-cover"
                     />
                 </div>

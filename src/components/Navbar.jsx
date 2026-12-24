@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Home } from 'lucide-react';
+import { ActionPill, IconButton } from './ui';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -46,11 +47,12 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Mobile Menu Click Outside
+    // Mobile Menu Click Outside & Escape Key
     useEffect(() => {
+        if (!isOpen) return;
+
         const handleClickOutside = (event) => {
             if (
-                isOpen &&
                 menuRef.current &&
                 !menuRef.current.contains(event.target) &&
                 buttonRef.current &&
@@ -60,9 +62,19 @@ const Navbar = () => {
             }
         };
 
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                setIsOpen(false);
+                buttonRef.current?.focus();
+            }
+        };
+
         document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleKeyDown);
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKeyDown);
         };
     }, [isOpen]);
 
@@ -83,15 +95,17 @@ const Navbar = () => {
             <motion.nav
                 initial={{ y: -100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-2 py-2 bg-surface-elevated/95 backdrop-blur-xl border border-border-hairline rounded-full shadow-elevation-md w-[90%] max-w-fit"
+                aria-label="Primary Navigation"
+                className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-3 py-2 md:px-2 bg-surface-elevated/95 backdrop-blur-xl border border-border-hairline rounded-full shadow-elevation-md w-fit max-w-[92%]"
             >
                 {/* Desktop Menu */}
                 <div className="hidden md:flex items-center gap-1 relative">
                     {navItems.map((item) => (
                         <button
                             key={item.id}
+                            type="button"
                             onClick={() => scrollToSection(item.id)}
-                            className={`relative px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 z-10 ${activeTab === item.id ? 'text-accent-text' : 'text-text-muted hover:text-text-primary'}`}
+                            className={`relative px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full transition-colors duration-300 z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${activeTab === item.id ? 'text-accent-text' : 'text-text-muted hover:text-text-primary'}`}
                         >
                             {activeTab === item.id && (
                                 <motion.div
@@ -109,7 +123,7 @@ const Navbar = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.03 }}
-                        className="ml-2 px-5 py-2 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill text-sm font-sans font-bold rounded-full transition-colors"
+                        className="ml-2 px-5 py-2 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill text-sm font-sans font-bold rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                         aria-label="Download CV as PDF"
                         title="Download CV"
                     >
@@ -117,38 +131,41 @@ const Navbar = () => {
                     </motion.a>
                 </div>
 
-                {/* Mobile Header (Home Icon + Toggle) */}
-                <div className="flex md:hidden items-center justify-between w-full gap-4 px-2">
-                    <button
+                {/* Mobile Header (44x44px Home + 44px CV Pill + 44x44px Menu Toggle) */}
+                <div className="flex md:hidden items-center justify-center gap-3.5">
+                    <IconButton
                         onClick={() => scrollToSection('home')}
-                        className="text-text-primary hover:text-accent-text transition-colors"
+                        variant="glass"
                         aria-label="Go to home section"
+                        className="text-text-primary hover:text-accent-text transition-colors"
                     >
-                        <Home size={20} />
-                    </button>
+                        <Home size={20} aria-hidden="true" />
+                    </IconButton>
 
-                    <div className="flex items-center gap-3">
-                        <motion.a
-                            href="https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            whileHover={{ scale: 1.03 }}
-                            className="px-4 py-1.5 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill text-xs font-sans font-bold rounded-full transition-colors"
-                            aria-label="Download CV as PDF"
-                            title="Download CV"
-                        >
-                            CV
-                        </motion.a>
-                        <button
-                            ref={buttonRef}
-                            onClick={() => setIsOpen(!isOpen)}
-                            className="p-2 text-text-secondary hover:text-text-primary transition-colors"
-                            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                            aria-expanded={isOpen}
-                        >
-                            {isOpen ? <X size={24} /> : <Menu size={24} />}
-                        </button>
-                    </div>
+                    <ActionPill
+                        href="https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="primary"
+                        size="lg"
+                        motionProps={{ whileHover: { scale: 1.03 }, whileTap: { scale: 0.97 } }}
+                        className="px-6 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill text-sm font-sans font-bold tracking-wide"
+                        aria-label="Download CV as PDF"
+                        title="Download CV"
+                    >
+                        CV
+                    </ActionPill>
+
+                    <IconButton
+                        ref={buttonRef}
+                        onClick={() => setIsOpen(!isOpen)}
+                        variant="glass"
+                        aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                        aria-expanded={isOpen}
+                        aria-controls="mobile-navigation-menu"
+                    >
+                        {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+                    </IconButton>
                 </div>
             </motion.nav>
 
@@ -156,6 +173,7 @@ const Navbar = () => {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
+                        id="mobile-navigation-menu"
                         ref={menuRef}
                         initial={{ opacity: 0, y: -20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -166,8 +184,9 @@ const Navbar = () => {
                             {navItems.map((item) => (
                                 <button
                                     key={item.id}
+                                    type="button"
                                     onClick={() => scrollToSection(item.id)}
-                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all ${activeTab === item.id ? 'text-accent-text bg-accent-surface border border-accent-border' : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'}`}
+                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${activeTab === item.id ? 'text-accent-text bg-accent-surface border border-accent-border' : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'}`}
                                 >
                                     {item.label}
                                 </button>

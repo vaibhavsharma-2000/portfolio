@@ -45,3 +45,33 @@
     background-position: 200% 0;
   }
 }
+/* Accessible Leaflet zoom controls & marker focus indicator */
+.verity-page .leaflet-control-zoom {
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-elevation-md) !important;
+}
+
+.verity-page .leaflet-control-zoom a {
+  background: var(--color-surface-elevated) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border-hairline) !important;
+  width: 28px !important;
+  height: 28px !important;
+  line-height: 28px !important;
+}
+
+.verity-page .leaflet-control-zoom a:hover,
+.verity-page .leaflet-control-zoom a:focus-visible {
+  background: var(--color-accent-surface) !important;
+  color: var(--color-text-primary) !important;
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: -2px;
+}
+
+.verity-page .verity-pulse-marker:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 4px;
+  border-radius: 9999px;
+}

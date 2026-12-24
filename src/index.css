@@ -42,6 +42,12 @@
   /* Legacy aliases mapped to semantic tokens */
   --color-brand: #FFD147;
   --color-dark: #0C0D10;
+
+  /* Global keyboard focus ring tokens */
+  --focus-ring-color: #FFD147;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-offset-color: #0C0D10;
 }
 
 /* Route-scoped theme overrides */
@@ -90,9 +96,49 @@
   --color-accent-border: rgba(252, 211, 77, 0.32);
 }
 
+@layer base {
+  :is(a, button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
 html {
-  scroll-behavior: smooth;
   scroll-snap-type: y proximity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.8;
+    }
+    70% {
+      transform: scale(1.1);
+      opacity: 0.3;
+    }
+    100% {
+      transform: scale(0.95);
+      opacity: 0.8;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+  }
 }
 
 body {
@@ -100,13 +146,19 @@ body {
   font-feature-settings: "cv11", "ss01";
 }
 
-/* Ensure React Flow attribution link meets WCAG AA contrast on dark canvas */
+/* Ensure React Flow attribution link meets 44x44px touch target & WCAG AA contrast */
 .react-flow__attribution {
   background-color: var(--color-surface-elevated) !important;
   border-top-left-radius: 6px;
 }
 
 .react-flow__attribution a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
   color: var(--color-text-secondary) !important;
 }
 
@@ -116,19 +168,4 @@ body {
   }
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.8;
-  }
-  70% {
-    transform: scale(1.1);
-    opacity: 0.3;
-  }
-  100% {
-    transform: scale(0.95);
-    opacity: 0.8;
-  }
 }

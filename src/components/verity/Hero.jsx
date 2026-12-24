@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Play } from 'lucide-react';
+import { ActionPill } from '../ui';
 
 const FIGMA_SITE = 'https://yang-dull-27767610.figma.site/';
 
@@ -16,9 +17,9 @@ export function Hero() {
                     {/* Eyebrow Pill */}
                     <div className="mb-7">
                         <motion.span
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5 }}
+                            initial={{ y: 12 }}
+                            animate={{ y: 0 }}
+                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                             className="inline-block px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.18em] uppercase text-accent-text bg-accent-surface border border-accent-border"
                         >
                             SaaS Dashboard Design
@@ -27,9 +28,9 @@ export function Hero() {
 
                     {/* Main Editorial Title */}
                     <motion.h1
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
+                        initial={{ y: 16 }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif font-medium text-text-primary text-6xl sm:text-7xl md:text-[88px] leading-[0.95] tracking-[0.02em] uppercase mb-9"
                     >
                         VERITY
@@ -42,30 +43,30 @@ export function Hero() {
                         transition={{ delay: 0.2, duration: 0.7 }}
                         className="mb-16 flex items-center gap-4 flex-wrap"
                     >
-                        <motion.button
+                        <ActionPill
                             onClick={() => {
                                 setProtoOpen(true);
                                 setTimeout(() => protoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
                             }}
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            className="inline-flex items-center gap-2.5 px-6 py-3 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill text-[11px] font-semibold uppercase tracking-[0.12em] rounded-full transition-colors duration-150 cursor-pointer"
+                            variant="primary"
+                            motionProps={{ whileHover: { scale: 1.02 }, whileTap: { scale: 0.98 } }}
+                            className="bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors duration-150"
                         >
-                            <Play className="w-3 h-3 fill-current" />
+                            <Play className="w-3 h-3 fill-current" aria-hidden="true" />
                             Try Interactive Prototype
-                        </motion.button>
+                        </ActionPill>
 
-                        <motion.a
+                        <ActionPill
                             href={FIGMA_SITE}
                             target="_blank"
                             rel="noopener noreferrer"
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            className="inline-flex items-center gap-2.5 px-6 py-3 bg-surface-elevated hover:bg-surface-hover border border-border-strong text-text-primary text-[11px] font-semibold uppercase tracking-[0.12em] rounded-full transition-colors duration-150"
+                            variant="secondary"
+                            motionProps={{ whileHover: { scale: 1.02 }, whileTap: { scale: 0.98 } }}
+                            className="bg-surface-elevated hover:bg-surface-hover border-border-strong text-text-primary text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors duration-150"
                         >
-                            <ExternalLink className="w-3.5 h-3.5 text-text-primary" />
+                            <ExternalLink className="w-3.5 h-3.5 text-text-primary" aria-hidden="true" />
                             Visit Live Website
-                        </motion.a>
+                        </ActionPill>
                     </motion.div>
 
                     {/* Metadata Panel */}
@@ -117,25 +118,27 @@ export function Hero() {
                     {/* Browser chrome */}
                     <div className="rounded-[20px] overflow-hidden border border-border-hairline shadow-elevation-lg">
                         {/* Top bar */}
-                        <div className="flex items-center gap-2 px-5 py-3.5 bg-surface-elevated border-b border-border-hairline">
-                            <div className="flex gap-1.5" aria-hidden="true">
+                        <div className="flex items-center gap-2 px-3 sm:px-5 py-2.5 bg-surface-elevated border-b border-border-hairline">
+                            <div className="flex gap-1.5 shrink-0" aria-hidden="true">
                                 <div className="w-3 h-3 rounded-full bg-status-danger/80" />
                                 <div className="w-3 h-3 rounded-full bg-status-warning/80" />
                                 <div className="w-3 h-3 rounded-full bg-status-success/80" />
                             </div>
-                            <div className="flex-1 mx-4 bg-canvas rounded-lg px-4 py-1.5 flex items-center gap-2 border border-border-hairline">
-                                <div className="w-2 h-2 rounded-full bg-status-success" aria-hidden="true" />
-                                <span className="text-text-muted text-xs">yang-dull-27767610.figma.site</span>
+                            <div className="flex-1 min-w-0 mx-2 sm:mx-4 bg-canvas rounded-lg px-3 sm:px-4 py-1.5 flex items-center gap-2 border border-border-hairline">
+                                <div className="w-2 h-2 rounded-full bg-status-success shrink-0" aria-hidden="true" />
+                                <span className="text-text-muted text-xs truncate">yang-dull-27767610.figma.site</span>
                             </div>
-                            <a
+                            <ActionPill
                                 href={FIGMA_SITE}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 text-text-muted hover:text-text-primary transition-colors text-xs"
+                                variant="ghost"
+                                size="sm"
+                                className="px-3 text-text-muted hover:text-text-primary font-medium shrink-0"
                             >
-                                <ExternalLink size={12} />
+                                <ExternalLink size={12} aria-hidden="true" />
                                 Open
-                            </a>
+                            </ActionPill>
                         </div>
 
                         {/* Content area — gated behind a launch button */}
@@ -177,18 +180,22 @@ export function Hero() {
                                             title="VERITY — Live Figma Site"
                                             className="w-full h-full border-0"
                                             allow="fullscreen"
+                                            sandbox="allow-scripts allow-same-origin allow-presentation"
+                                            referrerPolicy="no-referrer"
                                         />
                                         {/* Close / dismiss button */}
-                                        <button
+                                        <ActionPill
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 setProtoOpen(false);
                                             }}
-                                            className="absolute top-3 right-3 z-50 flex items-center gap-1.5 px-3 py-1.5 bg-surface-elevated border border-border-strong rounded-full text-text-secondary hover:text-text-primary hover:bg-surface-hover text-xs font-bold uppercase tracking-wider transition-colors"
+                                            variant="secondary"
+                                            size="sm"
+                                            className="absolute top-3 right-3 z-50 bg-surface-elevated border-border-strong text-text-secondary hover:text-text-primary hover:bg-surface-hover uppercase tracking-wider"
                                         >
-                                            <X size={12} />
+                                            <X size={12} aria-hidden="true" />
                                             Close
-                                        </button>
+                                        </ActionPill>
                                     </motion.div>
                                 </AnimatePresence>
                             )}

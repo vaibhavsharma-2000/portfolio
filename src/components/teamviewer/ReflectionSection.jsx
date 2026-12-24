@@ -51,13 +51,6 @@ export function ReflectionSection() {
                     </motion.div>
                 </div>
             </section>
-
-            {/* Footer strip */}
-            <div className="border-t border-border-hairline py-12 px-6 md:px-20 text-center bg-canvas">
-                <p className="text-text-muted text-xs font-mono uppercase tracking-widest">
-                    TeamViewer · UX Research Intern · Vaibhav Sharma · 2025–2026
-                </p>
-            </div>
         </>
     );
 }

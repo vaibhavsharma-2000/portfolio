@@ -53,7 +53,7 @@ export function ExpandingGenreGrid() {
                     </div>
 
                     <div className="mt-auto pt-4 flex justify-end">
-                        <a className="text-sm font-bold text-text-secondary hover:text-text-primary uppercase tracking-widest flex items-center gap-1 transition-colors cursor-pointer">
+                        <a className="min-h-11 px-2 rounded-lg text-sm font-bold text-text-secondary hover:text-text-primary uppercase tracking-widest inline-flex items-center gap-1 transition-colors cursor-pointer">
                             View All Action <ChevronRight className="w-3 h-3" />
                         </a>
                     </div>
@@ -67,7 +67,7 @@ function AnimeCard({ title, img }) {
     return (
         <div className="group relative rounded-lg overflow-hidden bg-surface cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-elevation-md border border-border-hairline hover:border-accent-border">
             <div className="aspect-[2/3] w-full relative">
-                <img alt={title} loading="lazy" className="w-full h-full object-cover" src={img} />
+                <img alt={title} width={230} height={345} loading="lazy" decoding="async" className="w-full h-full object-cover" src={img} />
             </div>
             <div className="absolute bottom-0 w-full bg-gradient-to-t from-canvas via-canvas/70 to-transparent p-4">
                 <h3 className="text-text-primary font-bold truncate text-xs md:text-sm">{title}</h3>
