@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { Section } from "./Section";
 import { ExpandingGenreGrid } from "./ExpandingGenreGrid";
 import IPhoneFrame from "./IPhoneFrame";
-import imgVisualSearch from "../../assets/animind/96ed4535bfc2208e5cd5cf3617686b6da2df4481.png";
-import imgSmartSearch from "../../assets/animind/e86714f821974b21b1a98526c354f47c10bec777.png";
-import imgDataDossier from "../../assets/animind/cdd112d27107c992e8dcc003af8fba039a159d4c.png";
+import imgVisualSearch from "../../assets/animind/96ed4535bfc2208e5cd5cf3617686b6da2df4481.webp";
+import imgSmartSearch from "../../assets/animind/e86714f821974b21b1a98526c354f47c10bec777.webp";
+import imgDataDossier from "../../assets/animind/cdd112d27107c992e8dcc003af8fba039a159d4c.webp";
 
 export function Solutions() {
     return (
@@ -34,7 +34,7 @@ export function Solutions() {
                                 <div className="relative aspect-[460/996] w-full">
                                     {/* Screen content inside the frame */}
                                     <div className="absolute inset-[3%] rounded-[44px] overflow-hidden bg-black z-0">
-                                        <img src={imgVisualSearch} alt="Visual Search UI" loading="lazy" className="w-full h-full object-cover" />
+                                        <img src={imgVisualSearch} alt="Visual Search UI" width={442} height={982} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                     </div>
                                     {/* iPhone frame overlay */}
                                     <div className="absolute inset-0 z-10 pointer-events-none">
@@ -98,7 +98,7 @@ export function Solutions() {
                     visual={
                         <div className="flex justify-center w-full">
                             <div className="relative w-full max-w-[663px]">
-                                <img src={imgSmartSearch} alt="Smart Search Mockup" loading="lazy" className="w-full h-auto rounded-2xl shadow-2xl border border-white/10" />
+                                <img src={imgSmartSearch} alt="Smart Search Mockup" width={946} height={936} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-2xl border border-white/10" />
                             </div>
                         </div>
                     }
@@ -114,7 +114,7 @@ export function Solutions() {
                     visual={
                         <div className="flex justify-center w-full">
                             <div className="relative w-full max-w-[800px]">
-                                <img src={imgDataDossier} alt="Data Dossier Mockup" loading="lazy" className="w-full h-auto rounded-2xl shadow-2xl border border-white/10" />
+                                <img src={imgDataDossier} alt="Data Dossier Mockup" width={1568} height={1075} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-2xl border border-white/10" />
                             </div>
                         </div>
                     }

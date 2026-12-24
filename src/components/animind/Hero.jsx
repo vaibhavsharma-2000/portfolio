@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Github, ExternalLink, ArrowLeft } from "lucide-react";
-import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.png";
+import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.webp";
 
 export function Hero() {
     return (
@@ -9,9 +9,9 @@ export function Hero() {
             <section className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden">
                 <div className="max-w-7xl mx-auto w-full z-10 mt-20">
                     <motion.h1
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        initial={{ y: 16 }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-6xl md:text-8xl lg:text-9xl mb-8"
                     >
                         AniMind
@@ -78,6 +78,10 @@ export function Hero() {
                     <img
                         src={imgHeroDevices}
                         alt="AniMind Devices Mockup"
+                        width={1859}
+                        height={1263}
+                        decoding="async"
+                        fetchPriority="high"
                         className="max-w-5xl w-full h-auto object-contain drop-shadow-2xl"
                     />
                 </motion.div>
