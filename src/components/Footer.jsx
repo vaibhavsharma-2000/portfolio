@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Mail, Linkedin, Github, MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
-import siteLogo from '../assets/Vaibhav Portfolio Logo.png';
+import siteLogo from '../assets/Vaibhav Portfolio Logo.webp';
 import { IconLink } from './a11y/IconLink';
 
 const Footer = () => {
@@ -98,6 +98,10 @@ const Footer = () => {
                                     whileInView={{ opacity: 1, scale: 1 }}
                                     src={siteLogo}
                                     alt="Vaibhav Sharma Logo"
+                                    width={128}
+                                    height={128}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="w-16 h-16 rounded-[4px] object-cover border border-white/10 transition-colors duration-300 group-hover:border-white/20 group-focus:border-white/20"
                                 />
 
