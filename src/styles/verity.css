@@ -60,3 +60,34 @@
 .verity-glow {
   box-shadow: 0 0 40px rgba(123, 97, 255, 0.2), 0 0 80px rgba(123, 97, 255, 0.08);
 }
+
+/* Accessible Leaflet zoom controls & marker focus indicator */
+.verity-page .leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+.verity-page .leaflet-control-zoom a {
+  background: rgba(16, 16, 16, 0.9) !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  width: 28px !important;
+  height: 28px !important;
+  line-height: 28px !important;
+}
+
+.verity-page .leaflet-control-zoom a:hover,
+.verity-page .leaflet-control-zoom a:focus-visible {
+  background: rgba(123, 97, 255, 0.35) !important;
+  color: #ffffff !important;
+  outline: 2px solid #7B61FF;
+  outline-offset: -2px;
+}
+
+.verity-page .verity-pulse-marker:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 9999px;
+}

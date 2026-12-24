@@ -46,11 +46,12 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Mobile Menu Click Outside
+    // Mobile Menu Click Outside & Escape Key
     useEffect(() => {
+        if (!isOpen) return;
+
         const handleClickOutside = (event) => {
             if (
-                isOpen &&
                 menuRef.current &&
                 !menuRef.current.contains(event.target) &&
                 buttonRef.current &&
@@ -60,9 +61,19 @@ const Navbar = () => {
             }
         };
 
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                setIsOpen(false);
+                buttonRef.current?.focus();
+            }
+        };
+
         document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleKeyDown);
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKeyDown);
         };
     }, [isOpen]);
 
@@ -90,8 +101,9 @@ const Navbar = () => {
                     {navItems.map((item) => (
                         <button
                             key={item.id}
+                            type="button"
                             onClick={() => scrollToSection(item.id)}
-                            className={`relative px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 z-10 ${activeTab === item.id ? 'text-brand' : 'text-neutral-400 hover:text-white'}`}
+                            className={`relative px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-300 z-10 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${activeTab === item.id ? 'text-brand' : 'text-neutral-400 hover:text-white'}`}
                         >
                             {activeTab === item.id && (
                                 <motion.div
@@ -120,11 +132,12 @@ const Navbar = () => {
                 {/* Mobile Header (Home Icon + Toggle) */}
                 <div className="flex md:hidden items-center justify-between w-full gap-4 px-2">
                     <button
+                        type="button"
                         onClick={() => scrollToSection('home')}
-                        className="text-white hover:text-brand transition-colors"
+                        className="text-white hover:text-brand transition-colors rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         aria-label="Go to home section"
                     >
-                        <Home size={20} />
+                        <Home size={20} aria-hidden="true" />
                     </button>
 
                     <div className="flex items-center gap-3">
@@ -133,7 +146,7 @@ const Navbar = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.05 }}
-                            className="px-4 py-1.5 bg-brand text-dark text-xs font-sans font-bold rounded-full"
+                            className="px-4 py-1.5 bg-brand text-dark text-xs font-sans font-bold rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             aria-label="Download CV as PDF"
                             title="Download CV"
                         >
@@ -141,12 +154,14 @@ const Navbar = () => {
                         </motion.a>
                         <button
                             ref={buttonRef}
+                            type="button"
                             onClick={() => setIsOpen(!isOpen)}
-                            className="p-2 text-white/80 hover:text-white transition-colors"
+                            className="p-2 text-white/80 hover:text-white transition-colors rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                             aria-expanded={isOpen}
+                            aria-controls="mobile-navigation-menu"
                         >
-                            {isOpen ? <X size={24} /> : <Menu size={24} />}
+                            {isOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
                         </button>
                     </div>
                 </div>
@@ -156,6 +171,7 @@ const Navbar = () => {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
+                        id="mobile-navigation-menu"
                         ref={menuRef}
                         initial={{ opacity: 0, y: -20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -163,11 +179,12 @@ const Navbar = () => {
                         className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-40 bg-[#0a0a0a]/90 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden md:hidden"
                     >
                         <div className="flex flex-col gap-2">
-                            {navItems.map((item, i) => (
+                            {navItems.map((item) => (
                                 <button
                                     key={item.id}
+                                    type="button"
                                     onClick={() => scrollToSection(item.id)}
-                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all ${activeTab === item.id ? 'text-brand bg-white/5' : 'text-white/80 hover:text-white hover:bg-white/5'}`}
+                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${activeTab === item.id ? 'text-brand bg-white/5' : 'text-white/80 hover:text-white hover:bg-white/5'}`}
                                 >
                                     {item.label}
                                 </button>

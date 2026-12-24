@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import BackToWorkLink from '../components/a11y/BackToWorkLink';
 import SEOHead from '../components/SEOHead';
 import UserFlow from '../components/UserFlow';
 import sketch1 from '../assets/Sketch-BrewQuest 1.png';
@@ -41,23 +41,7 @@ const BrewQuestPage = () => {
                 jsonLd={BREWQUEST_JSON_LD}
             />
             {/* Navigation - Floating Back Button */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="fixed top-8 left-8 z-50"
-            >
-                <Link to="/#work">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
-                    </motion.button>
-                </Link>
-            </motion.div>
+            <BackToWorkLink />
 
             {/* Hero Section */}
             <section className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden">

@@ -87,25 +87,37 @@ export function DesignSystem() {
                             {/* Idle State */}
                             <div className="flex flex-col items-center gap-2">
                                 <div className="text-xs text-[#555]">Idle</div>
-                                <button className="p-2.5 rounded-full text-[#b0b0b0] hover:text-white hover:bg-white/10 transition-all duration-300 hover:scale-110 relative group">
-                                    <Bell className="w-5 h-5 transform transition-transform group-hover:rotate-12" strokeWidth={2} />
+                                <button
+                                    type="button"
+                                    aria-label="Notification bell idle state preview"
+                                    className="p-2.5 rounded-full text-[#b0b0b0] hover:text-white hover:bg-white/10 transition-all duration-300 hover:scale-110 relative group"
+                                >
+                                    <Bell className="w-5 h-5 transform transition-transform group-hover:rotate-12" strokeWidth={2} aria-hidden="true" />
                                 </button>
                             </div>
 
                             {/* Hover State (Simulated) */}
                             <div className="flex flex-col items-center gap-2">
                                 <div className="text-xs text-[#555]">Hover</div>
-                                <button className="p-2.5 rounded-full text-white bg-white/10 scale-110 relative group cursor-default">
-                                    <Bell className="w-5 h-5 rotate-12" strokeWidth={2} />
+                                <button
+                                    type="button"
+                                    aria-label="Notification bell hover state preview"
+                                    className="p-2.5 rounded-full text-white bg-white/10 scale-110 relative group cursor-default"
+                                >
+                                    <Bell className="w-5 h-5 rotate-12" strokeWidth={2} aria-hidden="true" />
                                 </button>
                             </div>
 
                             {/* Active State */}
                             <div className="flex flex-col items-center gap-2">
                                 <div className="text-xs text-[#555]">Active</div>
-                                <button className="p-2.5 rounded-full text-[#b0b0b0] hover:text-white hover:bg-white/10 transition-all duration-300 hover:scale-110 relative group">
-                                    <Bell className="w-5 h-5 transform transition-transform group-hover:rotate-12" strokeWidth={2} />
-                                    <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-[#e63946] text-white text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-[#050505]">
+                                <button
+                                    type="button"
+                                    aria-label="Notification bell active state preview, 2 unread notifications"
+                                    className="p-2.5 rounded-full text-[#b0b0b0] hover:text-white hover:bg-white/10 transition-all duration-300 hover:scale-110 relative group"
+                                >
+                                    <Bell className="w-5 h-5 transform transition-transform group-hover:rotate-12" strokeWidth={2} aria-hidden="true" />
+                                    <span aria-hidden="true" className="absolute top-1.5 right-1.5 w-4 h-4 bg-[#e63946] text-white text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-[#050505]">
                                         2
                                     </span>
                                 </button>

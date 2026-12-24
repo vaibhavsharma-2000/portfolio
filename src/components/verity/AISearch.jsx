@@ -1,7 +1,8 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, DollarSign, TrendingUp, Users, BarChart3, Package, Target, Sparkles, Layers } from 'lucide-react';
 import { toast } from 'sonner';
+import { useComboboxKeyboard } from '../a11y/useComboboxKeyboard';
 
 const suggestions = [
     { icon: DollarSign, label: "What's my true profit this week?", color: '#27F59F' },
@@ -16,28 +17,75 @@ export function AISearch() {
     const [isFocused, setIsFocused] = useState(false);
     const [value, setValue] = useState('');
     const inputRef = useRef(null);
+    const containerRef = useRef(null);
+    const suppressNextFocusOpenRef = useRef(false);
 
-    const handleSuggestionClick = (label) => {
+    const showSuggestions = isFocused && !value;
+
+    const focusInputSilently = useCallback(() => {
+        if (document.activeElement !== inputRef.current) {
+            suppressNextFocusOpenRef.current = true;
+            inputRef.current?.focus();
+        }
+    }, []);
+
+    const handleSuggestionClick = useCallback((label) => {
         setValue('');
         setIsFocused(false);
-        inputRef.current?.blur();
+        focusInputSilently();
         toast('Verity AI is thinking...', {
             description: `Analyzing: "${label}"`,
             duration: 3000,
         });
-    };
+    }, [focusInputSilently]);
 
-    const handleKeyDown = (e) => {
-        if (e.key === 'Enter' && value.trim()) {
+    const handleSubmitFreeText = useCallback(() => {
+        if (value.trim()) {
             toast('Verity AI is thinking...', {
                 description: `Analyzing: "${value}"`,
                 duration: 3000,
             });
             setValue('');
-        }
-        if (e.key === 'Escape') {
             setIsFocused(false);
-            inputRef.current?.blur();
+        }
+    }, [value]);
+
+    const { activeIndex, setActiveIndex, resetActiveIndex, handleKeyDown } = useComboboxKeyboard({
+        itemCount: suggestions.length,
+        isOpen: showSuggestions,
+        onOpen: () => setIsFocused(true),
+        onClose: () => {
+            setIsFocused(false);
+            focusInputSilently();
+        },
+        onSelect: (index) => {
+            const selected = suggestions[index];
+            if (selected) {
+                handleSuggestionClick(selected.label);
+            }
+        },
+        onSubmit: handleSubmitFreeText,
+    });
+
+    // Global Cmd+K / Ctrl+K shortcut to focus the AI search bar
+    useEffect(() => {
+        const handleGlobalKeyDown = (event) => {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                inputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                inputRef.current?.focus();
+                setIsFocused(true);
+            }
+        };
+
+        window.addEventListener('keydown', handleGlobalKeyDown);
+        return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+    }, []);
+
+    const handleContainerBlur = (event) => {
+        if (!containerRef.current?.contains(event.relatedTarget)) {
+            setIsFocused(false);
+            resetActiveIndex();
         }
     };
 
@@ -79,6 +127,8 @@ export function AISearch() {
 
                 {/* Interactive Search Demo */}
                 <motion.div
+                    ref={containerRef}
+                    onBlur={handleContainerBlur}
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -87,8 +137,13 @@ export function AISearch() {
                 >
                     {/* Context label */}
                     <div className="flex items-center justify-between mb-4">
-                        <p className="text-white/30 text-xs uppercase tracking-widest font-bold">↓ Try it: click the search bar</p>
-                        <div className="flex items-center gap-1.5 text-white/20 text-xs font-mono">
+                        <label
+                            htmlFor="verity-ai-search"
+                            className="text-white/50 text-xs uppercase tracking-widest font-bold cursor-pointer"
+                        >
+                            ↓ Try it: ask Verity AI
+                        </label>
+                        <div className="flex items-center gap-1.5 text-white/30 text-xs font-mono">
                             <kbd className="px-2 py-0.5 rounded bg-white/5 border border-white/10">⌘K</kbd>
                             <span>to focus</span>
                         </div>
@@ -99,27 +154,46 @@ export function AISearch() {
                         <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none">
                             <Search
                                 size={18}
+                                aria-hidden="true"
                                 className="transition-colors duration-300"
                                 style={{ color: isFocused ? '#7B61FF' : 'rgba(255,255,255,0.3)' }}
                             />
                         </div>
 
                         <input
+                            id="verity-ai-search"
                             ref={inputRef}
                             type="text"
+                            role="combobox"
+                            aria-expanded={showSuggestions}
+                            aria-controls="verity-ai-suggestions"
+                            aria-autocomplete="list"
+                            aria-activedescendant={
+                                showSuggestions && activeIndex >= 0
+                                    ? `verity-suggestion-${activeIndex}`
+                                    : undefined
+                            }
                             value={value}
-                            onChange={(e) => setValue(e.target.value)}
-                            onFocus={() => setIsFocused(true)}
-                            onBlur={() => setIsFocused(false)}
+                            onChange={(e) => {
+                                setValue(e.target.value);
+                                resetActiveIndex();
+                            }}
+                            onFocus={() => {
+                                if (suppressNextFocusOpenRef.current) {
+                                    suppressNextFocusOpenRef.current = false;
+                                    return;
+                                }
+                                setIsFocused(true);
+                            }}
                             onKeyDown={handleKeyDown}
                             placeholder="Ask Verity to analyze..."
-                            className={`w-full h-14 md:h-16 bg-[#1A1A1A] border pl-14 pr-20 text-white placeholder:text-white/25 focus:outline-none transition-all duration-300 font-mono text-base ${isFocused
+                            className={`w-full h-14 md:h-16 bg-[#1A1A1A] border pl-14 pr-20 text-white placeholder:text-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF] transition-all duration-300 font-mono text-base ${showSuggestions
                                 ? 'rounded-t-2xl rounded-b-none border-[#7B61FF]/50 border-b-transparent bg-[#1E1E1E]'
                                 : 'rounded-2xl border-white/8 hover:border-white/15'
                                 }`}
                         />
 
-                        <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+                        <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none" aria-hidden="true">
                             <div className="px-2 py-1 rounded-lg bg-white/5 border border-white/8 text-[10px] text-white/30 font-mono">
                                 {isFocused ? 'ESC' : '⌘K'}
                             </div>
@@ -128,7 +202,7 @@ export function AISearch() {
 
                     {/* Dropdown */}
                     <AnimatePresence>
-                        {isFocused && !value && (
+                        {showSuggestions && (
                             <motion.div
                                 initial={{ opacity: 0, y: -4 }}
                                 animate={{ opacity: 1, y: 0 }}
@@ -138,38 +212,71 @@ export function AISearch() {
                             >
                                 {/* Dropdown header */}
                                 <div className="px-5 pt-4 pb-2 flex items-center gap-2">
-                                    <Sparkles size={12} className="text-[#7B61FF]" />
+                                    <Sparkles size={12} className="text-[#7B61FF]" aria-hidden="true" />
                                     <span className="text-[10px] text-white/30 uppercase tracking-[0.2em] font-bold">
                                         Try asking Verity AI
                                     </span>
                                 </div>
 
                                 {/* Suggestions */}
-                                <div className="px-2 pb-2 space-y-0.5">
-                                    {suggestions.map((suggestion, i) => (
-                                        <button
-                                            key={i}
-                                            /* *** Race condition fix: onMouseDown + e.preventDefault() *** */
-                                            onMouseDown={(e) => {
-                                                e.preventDefault();
-                                                handleSuggestionClick(suggestion.label);
-                                            }}
-                                            className="flex items-center gap-3 w-full px-3 py-3 rounded-xl text-left transition-all duration-150 hover:bg-white/5 group/item"
-                                        >
-                                            <div
-                                                className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 group-hover/item:scale-110"
-                                                style={{ backgroundColor: `${suggestion.color}15`, color: suggestion.color }}
+                                <div
+                                    id="verity-ai-suggestions"
+                                    role="listbox"
+                                    aria-label="Suggested Verity AI queries"
+                                    className="px-2 pb-2 space-y-0.5"
+                                >
+                                    {suggestions.map((suggestion, i) => {
+                                        const isActive = activeIndex === i;
+                                        return (
+                                            <button
+                                                key={suggestion.label}
+                                                id={`verity-suggestion-${i}`}
+                                                type="button"
+                                                role="option"
+                                                aria-selected={isActive}
+                                                onClick={() => handleSuggestionClick(suggestion.label)}
+                                                onFocus={() => setActiveIndex(i)}
+                                                onMouseEnter={() => setActiveIndex(i)}
+                                                onKeyDown={(e) => {
+                                                    if (e.key === 'Escape') {
+                                                        e.preventDefault();
+                                                        setIsFocused(false);
+                                                        resetActiveIndex();
+                                                        focusInputSilently();
+                                                    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+                                                        handleKeyDown(e);
+                                                        inputRef.current?.focus();
+                                                    }
+                                                }}
+                                                className={`flex items-center gap-3 w-full px-3 py-3 rounded-xl text-left transition-all duration-150 group/item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF] ${
+                                                    isActive ? 'bg-white/10' : 'hover:bg-white/5'
+                                                }`}
                                             >
-                                                <suggestion.icon size={15} />
-                                            </div>
-                                            <span className="text-sm text-white/50 group-hover/item:text-white transition-colors font-mono">
-                                                {suggestion.label}
-                                            </span>
-                                            <span className="ml-auto text-[10px] text-white/20 font-mono opacity-0 group-hover/item:opacity-100 transition-opacity">
-                                                Enter
-                                            </span>
-                                        </button>
-                                    ))}
+                                                <span
+                                                    aria-hidden="true"
+                                                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                                                        isActive ? 'scale-110' : 'group-hover/item:scale-110'
+                                                    }`}
+                                                    style={{ backgroundColor: `${suggestion.color}15`, color: suggestion.color }}
+                                                >
+                                                    <suggestion.icon size={15} />
+                                                </span>
+                                                <span className={`text-sm transition-colors font-mono ${
+                                                    isActive ? 'text-white' : 'text-white/50 group-hover/item:text-white'
+                                                }`}>
+                                                    {suggestion.label}
+                                                </span>
+                                                <span
+                                                    aria-hidden="true"
+                                                    className={`ml-auto text-[10px] text-white/30 font-mono transition-opacity ${
+                                                        isActive ? 'opacity-100' : 'opacity-0 group-hover/item:opacity-100'
+                                                    }`}
+                                                >
+                                                    Enter
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
                                 </div>
 
                                 {/* Footer */}
@@ -181,8 +288,9 @@ export function AISearch() {
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-1.5">
-                                        <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] text-white/25 font-mono">Tab</kbd>
-                                        <span className="text-[9px] text-white/20">to navigate</span>
+                                        <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] text-white/30 font-mono">↑↓</kbd>
+                                        <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] text-white/30 font-mono">Tab</kbd>
+                                        <span className="text-[9px] text-white/25">to navigate</span>
                                     </div>
                                 </div>
                             </motion.div>
