@@ -63,9 +63,9 @@ const BrewQuestPage = () => {
             <section className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden">
                 <div className="max-w-7xl mx-auto w-full z-10 mt-20">
                     <motion.h1
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        initial={{ y: 16 }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-6xl md:text-8xl lg:text-9xl mb-8"
                     >
                         BrewQuest
