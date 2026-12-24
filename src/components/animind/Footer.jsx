@@ -6,14 +6,14 @@ export function Footer() {
     return (
         <footer className="bg-[#050505] border-t border-white/10 py-20">
             <Section>
-                <div className="flex flex-col md:flex-row justify-between items-center gap-12">
+                <div className="flex flex-wrap justify-between items-center gap-8">
 
-                    <div className="text-center md:text-left">
+                    <div className="text-center md:text-left min-w-0">
                         <h2 className="text-2xl font-black text-white tracking-tighter mb-2">ANIMIND</h2>
                         <p className="text-neutral-400 text-sm">© 2026. Designed & Built by Vaibhav Sharma.</p>
                     </div>
 
-                    <div className="flex flex-col md:flex-row gap-6 items-center">
+                    <div className="flex flex-wrap justify-center gap-4 items-center">
                         <a href="https://animind-v2.vercel.app" target="_blank" rel="noopener noreferrer" className="min-h-11 flex items-center gap-2 px-6 py-3 bg-[#e63946] hover:bg-[#ff4d6d] text-white font-bold uppercase tracking-widest text-sm rounded-full transition-colors">
                             View Live Project <ExternalLink className="w-4 h-4" aria-hidden="true" />
                         </a>

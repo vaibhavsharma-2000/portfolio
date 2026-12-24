@@ -294,7 +294,7 @@ export default function WorkCarousel() {
 
                 {/* Layer 2: The 3D Card Stack */}
                 <div
-                    className="relative z-10 w-[92vw] md:w-[85vw] lg:w-full lg:max-w-5xl aspect-[3/4] md:aspect-video mt-28 md:mt-32"
+                    className="relative z-10 w-[92vw] md:w-[85vw] lg:w-full lg:max-w-5xl aspect-[3/4] md:aspect-video max-h-[56vh] mt-20 md:mt-28"
                     style={{ perspective: '1200px' }}
                 >
                     {projects.map((project, index) => (

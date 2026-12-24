@@ -59,13 +59,13 @@ const BrewQuestPage = () => {
             />
 
             {/* Hero Section */}
-            <section id="overview" className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative overflow-hidden scroll-mt-20">
+            <section id="overview" className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative scroll-mt-20">
                 <div className="max-w-7xl mx-auto w-full z-10">
                     <motion.h1
                         initial={{ y: 16 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] mb-3.5"
+                        className="font-serif text-[clamp(2.5rem,4vw+1.5rem,5.5rem)] leading-[0.98] break-words mb-3.5"
                     >
                         BrewQuest
                     </motion.h1>

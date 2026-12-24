@@ -2,16 +2,16 @@ import { motion } from 'framer-motion';
 
 const SectionHeader = ({ title }) => {
     return (
-        <section className="relative py-24 flex flex-col items-center justify-center overflow-hidden">
-            <div className="relative inline-block overflow-hidden pb-4 px-4">
+        <section className="relative py-24 flex flex-col items-center justify-center overflow-x-clip">
+            <div className="relative inline-block pb-4 px-4 max-w-full">
                 {/* Text Reveal Container */}
                 <motion.div
-                    initial={{ y: "100%" }}
-                    whileInView={{ y: 0 }}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <h2 className="text-5xl md:text-7xl font-serif font-medium text-white tracking-tighter text-center">
+                    <h2 className="text-5xl md:text-7xl font-serif font-medium text-white tracking-tighter text-center break-words">
                         {title}
                     </h2>
                 </motion.div>

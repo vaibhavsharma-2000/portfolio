@@ -166,7 +166,7 @@ export function Hero() {
             </section>
 
             {/* ── Hero Visual: Browser frame with launch-to-reveal pattern ─── */}
-            <section ref={protoRef} className="relative overflow-hidden px-8 md:px-20 pb-16">
+            <section ref={protoRef} className="relative overflow-x-clip px-4 sm:px-8 md:px-20 pb-16">
                 <motion.div
                     initial={{ scale: 0.9, opacity: 0, y: 40 }}
                     whileInView={{ scale: 1, opacity: 1, y: 0 }}
@@ -177,15 +177,15 @@ export function Hero() {
                     {/* Browser chrome */}
                     <div className="rounded-[20px] overflow-hidden border border-white/10 shadow-[0_40px_100px_rgba(0,0,0,0.6)]">
                         {/* Top bar */}
-                        <div className="flex items-center gap-2 px-3 sm:px-5 py-2 bg-[#1a1a1a] border-b border-white/8">
-                            <div className="flex gap-1.5 shrink-0">
+                        <div className="flex items-center gap-2 px-3 sm:px-5 py-2 bg-[#1a1a1a] border-b border-white/8 min-w-0">
+                            <div className="flex gap-1.5 shrink-0" aria-hidden="true">
                                 <div className="w-3 h-3 rounded-full bg-[#FF4D4D]/70" />
                                 <div className="w-3 h-3 rounded-full bg-[#F59E0B]/70" />
                                 <div className="w-3 h-3 rounded-full bg-[#27F59F]/70" />
                             </div>
-                            <div className="flex-1 min-w-0 mx-2 sm:mx-4 bg-black/30 rounded-lg px-3 sm:px-4 py-1.5 flex items-center gap-2">
-                                <div className="w-2 h-2 rounded-full bg-[#27F59F] shrink-0" />
-                                <span className="text-white/30 text-xs truncate">yang-dull-27767610.figma.site</span>
+                            <div className="flex-1 min-w-0 mx-1 sm:mx-4 bg-black/30 rounded-lg px-2.5 sm:px-4 py-1.5 flex items-center gap-2">
+                                <div className="w-2 h-2 rounded-full bg-[#27F59F] shrink-0" aria-hidden="true" />
+                                <span className="text-white/30 text-xs truncate min-w-0" data-allow-truncate="true">yang-dull-27767610.figma.site</span>
                             </div>
                             <ActionPill
                                 href={FIGMA_SITE}
@@ -193,7 +193,7 @@ export function Hero() {
                                 rel="noopener noreferrer"
                                 variant="ghost"
                                 size="sm"
-                                className="px-3 text-white/50 hover:text-white font-medium shrink-0"
+                                className="px-2.5 sm:px-3 text-white/50 hover:text-white font-medium shrink-0"
                             >
                                 <ExternalLink size={12} aria-hidden="true" />
                                 Open
@@ -201,27 +201,28 @@ export function Hero() {
                         </div>
 
                         {/* Content area — gated behind a launch button */}
-                        <div className="relative bg-[#121212]" style={{ height: '70vh' }}>
+                        <div className="relative bg-[#121212] min-h-[70vh] flex flex-col">
                             {!protoOpen ? (
                                 <motion.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
-                                    className="absolute inset-0 flex flex-col items-center justify-center gap-6"
+                                    className="relative flex-1 flex flex-col items-center justify-center gap-6 p-6 text-center"
                                 >
                                     {/* Blurred preview hint */}
-                                    <div className="absolute inset-0 bg-[#7B61FF]/4" />
+                                    <div className="absolute inset-0 bg-[#7B61FF]/4 pointer-events-none" />
 
-                                    <span className="relative text-5xl">✦</span>
+                                    <span className="relative text-5xl" aria-hidden="true">✦</span>
                                     <p className="relative text-white/40 text-sm uppercase tracking-widest">
                                         Interactive Prototype
                                     </p>
                                     <motion.button
+                                        type="button"
                                         onClick={() => setProtoOpen(true)}
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="relative inline-flex items-center gap-2 px-7 py-3.5 bg-[#7B61FF] text-white font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_0_24px_rgba(123,97,255,0.4)] hover:shadow-[0_0_40px_rgba(123,97,255,0.6)] transition-shadow"
+                                        className="relative inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#7B61FF] text-white font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_0_24px_rgba(123,97,255,0.4)] hover:shadow-[0_0_40px_rgba(123,97,255,0.6)] transition-shadow"
                                     >
-                                        <Play className="w-3 h-3 fill-white" />
+                                        <Play className="w-3 h-3 fill-white shrink-0" aria-hidden="true" />
                                         Launch Site
                                     </motion.button>
                                     <p className="relative text-white/20 text-[10px] uppercase tracking-widest">
@@ -235,12 +236,12 @@ export function Hero() {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ duration: 0.6 }}
-                                        className="absolute inset-0"
+                                        className="relative flex-1 min-h-[70vh]"
                                     >
                                         <iframe
                                             src={FIGMA_SITE}
                                             title="VERITY — Live Figma Site"
-                                            className="w-full h-full border-0"
+                                            className="w-full h-[70vh] border-0"
                                             allow="fullscreen"
                                             sandbox="allow-scripts allow-same-origin allow-presentation"
                                             referrerPolicy="no-referrer"
