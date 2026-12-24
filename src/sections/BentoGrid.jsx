@@ -77,6 +77,7 @@ const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
                         className="absolute bottom-[-20px] right-[-20px] text-white opacity-[0.03] group-hover:opacity-[0.07] transition-opacity duration-300 transform -rotate-12"
                         size={200}
                         strokeWidth={1}
+                        aria-hidden="true"
                     />
 
                     {/* Content */}

@@ -317,7 +317,7 @@ function ProjectBody({ project, onImageClick }) {
                                         className="mt-6 rounded-2xl overflow-hidden border border-white/10 bg-[#e5e5e5] shadow-2xl cursor-zoom-in relative group/img"
                                         whileHover={{ scale: 1.015 }}
                                         transition={{ duration: 0.4 }}
-                                        onClick={() => onImageClick && onImageClick(step.image)}
+                                        onClick={() => onImageClick && onImageClick({ src: step.image, alt: step.imageAlt })}
                                     >
                                         <img src={step.image} alt={step.imageAlt} loading="lazy" className="w-full h-auto" />
                                         <div className="absolute inset-0 bg-black/0 group-hover/img:bg-black/10 transition-colors flex items-center justify-center pointer-events-none">
@@ -595,12 +595,15 @@ export function ProjectShowcase() {
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.9, opacity: 0 }}
                             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                            src={lightboxImage}
-                            alt="Expanded view"
+                            src={lightboxImage.src}
+                            alt={lightboxImage.alt}
                             className="max-w-full max-h-full rounded-2xl shadow-2xl border border-white/10"
                         />
                         {/* Close button */}
-                        <div className="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors pointer-events-none">
+                        <div
+                            aria-hidden="true"
+                            className="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors pointer-events-none"
+                        >
                             ✕
                         </div>
                     </motion.div>
