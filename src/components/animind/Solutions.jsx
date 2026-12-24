@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { Section } from "./Section";
 import { ExpandingGenreGrid } from "./ExpandingGenreGrid";
 import IPhoneFrame from "./IPhoneFrame";

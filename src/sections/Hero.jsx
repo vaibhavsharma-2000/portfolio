@@ -1,116 +1,53 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
-// If using Vite and image is in src/assets:
-import heroImg from '../assets/hero section image.jpg';
-
 const Hero = () => {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start start", "end start"]
-    });
-
-    const y = useTransform(scrollYProgress, [0, 0.4], ["0%", "30%"]);
-    const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
-
     return (
-        <section ref={containerRef} className="relative h-[115vh] bg-dark overflow-hidden">
-            <div className="sticky top-0 h-screen w-full flex items-center justify-center">
-
-                {/* --- BACKGROUND SWEEP ANIMATION --- */}
-                <motion.div
-                    initial={{ y: '-100%' }}
-                    animate={{ y: '0%' }}
-                    transition={{
-                        duration: 1.5,
-                        ease: [0.22, 1, 0.36, 1] // Expo out
-                    }}
-                    className="absolute inset-0 z-0 bg-gradient-to-b from-[#FFC107]/10 via-[#0a0a0a] to-[#0a0a0a]"
-                />
-
-                {/* --- OLD IMAGE BACKGROUND (Commented Out) --- */}
-                {/* 
-                <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
-                    <img
-                        src={heroImg}
-                        alt="Vaibhav Sharma"
-                        className="w-full h-full object-cover grayscale opacity-50 brightness-75 contrast-90"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-dark/20 via-transparent to-dark" />
-                </motion.div> 
-                */}
-
-                {/* --- HERO CONTENT --- */}
-                <div className="relative z-10 text-center px-6">
-                    <motion.div
-                        initial="hidden"
-                        animate="visible"
-                        variants={{
-                            hidden: { opacity: 0 },
-                            visible: {
-                                opacity: 1,
-                                transition: {
-                                    staggerChildren: 0.3,
-                                    delayChildren: 0.8
-                                }
-                            }
-                        }}
-                    >
-                        <motion.span
-                            variants={{
-                                hidden: { opacity: 0, y: 20 },
-                                visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
-                            }}
-                            className="inline-block mb-6 px-3 py-1 border border-brand/30 rounded-full text-[12px] uppercase tracking-widest text-brand font-bold bg-brand/5 backdrop-blur-sm"
-                        >
-                            UX Designer & Front-end Developer
-                        </motion.span>
-                        <h1 className="text-5xl md:text-8xl font-serif text-white tracking-tighter leading-none mb-2" aria-label="Vaibhav Sharma - UX Designer, Front-end Developer, and Product Manager">
-                            <motion.span
-                                className="block"
-                                variants={{
-                                    hidden: { opacity: 0, y: 40 },
-                                    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
-                                }}
-                            >
-                                Vaibhav
-                            </motion.span>
-                            <motion.span
-                                className="block"
-                                variants={{
-                                    hidden: { opacity: 0, y: 40 },
-                                    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
-                                }}
-                            >
-                                Sharma
-                            </motion.span>
-                        </h1>
-                        <p className="sr-only">UX Designer, Front-end Developer, and Product Manager based in Germany. Specializing in user research, Figma, React, UI/UX design, and human-centered product design.</p>
-                    </motion.div>
+        <section
+            className="relative min-h-screen flex items-center justify-center bg-dark overflow-hidden px-6 pt-28 pb-16"
+            style={{
+                backgroundImage:
+                    'radial-gradient(ellipse 65% 40% at 50% 0%, rgba(120, 92, 24, 0.16) 0%, rgba(42, 34, 14, 0.08) 45%, rgba(10, 10, 10, 0) 100%)',
+            }}
+        >
+            <div className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
+                {/* Role badge */}
+                <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#1a1608]/70 border border-brand/35 mb-7">
+                    <span className="text-brand text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase">
+                        UX Designer &amp; Front-End Developer
+                    </span>
                 </div>
 
-                {/* --- SCROLL INDICATOR --- */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.5, duration: 1 }}
-                    className="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/30 flex flex-col items-center gap-2"
+                {/* Primary serif headline */}
+                <h1
+                    className="font-serif text-white text-5xl sm:text-7xl md:text-[5.25rem] font-normal leading-[1.03] tracking-[-0.02em] mb-7"
+                    aria-label="Vaibhav Sharma - UX Designer, Front-end Developer, and Product Manager"
                 >
-                    <span className="text-[10px] uppercase tracking-[0.2em] font-light">Scroll</span>
-                    <motion.div
-                        className="w-[1px] h-12 bg-gradient-to-b from-white/0 via-white/50 to-white/0"
-                        animate={{
-                            scaleY: [1, 1.5, 1],
-                            opacity: [0.3, 1, 0.3]
-                        }}
-                        transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                        }}
-                    />
-                </motion.div>
+                    <span className="block">Vaibhav</span>
+                    <span className="block">Sharma</span>
+                </h1>
 
+                {/* Editorial subtitle */}
+                <p className="text-[#d8d8d2] text-base sm:text-lg font-normal leading-relaxed max-w-xl mx-auto mb-9">
+                    UX Designer &amp; Working Student at PwC Deutschland in Stuttgart, crafting research-led products with Figma and React.
+                </p>
+
+                <p className="sr-only">
+                    UX Designer, Front-end Developer, and Product Manager based in Germany. Specializing in user research, Figma, React, UI/UX design, and human-centered product design.
+                </p>
+
+                {/* Action buttons */}
+                <div className="flex flex-wrap items-center justify-center gap-4">
+                    <a
+                        href="#work"
+                        className="px-7 py-3.5 rounded-full bg-brand hover:bg-[#ffca28] text-dark text-sm font-semibold tracking-wide transition-colors shadow-[0_4px_20px_rgba(255,193,7,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                        Explore Selected Work
+                    </a>
+                    <a
+                        href="#about"
+                        className="px-7 py-3.5 rounded-full bg-[#161510]/80 hover:bg-[#22211a] text-white border border-white/20 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                        About Me
+                    </a>
+                </div>
             </div>
         </section>
     );
