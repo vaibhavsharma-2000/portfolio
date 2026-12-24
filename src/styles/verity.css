@@ -92,6 +92,12 @@
   border-radius: 9999px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .verity-placeholder {
+    animation: none;
+  }
+}
+
 /* Verity dark glassmorphic Leaflet Popup */
 .verity-page .verity-leaflet-popup .leaflet-popup-content-wrapper {
   background: rgba(10, 10, 12, 0.94);

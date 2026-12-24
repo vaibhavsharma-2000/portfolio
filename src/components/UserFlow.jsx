@@ -14,7 +14,7 @@ import {
     getSmoothStepPath,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 // --- Custom Node Component ---
 const CustomNode = ({ data, selected }) => {
@@ -198,6 +198,7 @@ const UserFlow = () => {
     const [nodes, , onNodesChange] = useNodesState(initialNodes);
     const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
     const [isInteractive, setIsInteractive] = React.useState(false);
+    const prefersReducedMotion = useReducedMotion();
 
     const onConnect = useCallback(
         (params) => setEdges((eds) => addEdge({ ...params, type: 'animated' }, eds)),
@@ -267,9 +268,10 @@ const UserFlow = () => {
                         >
                             <div className="w-16 h-16 bg-[#FFC107]/10 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <motion.span
-                                    animate={{ scale: [1, 1.2, 1] }}
-                                    transition={{ repeat: Infinity, duration: 2 }}
+                                    animate={prefersReducedMotion ? { scale: 1 } : { scale: [1, 1.2, 1] }}
+                                    transition={prefersReducedMotion ? { duration: 0 } : { repeat: Infinity, duration: 2 }}
                                     className="text-2xl"
+                                    aria-hidden="true"
                                 >
                                     🖱️
                                 </motion.span>

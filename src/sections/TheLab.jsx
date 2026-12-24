@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
 
 const experiments = [
@@ -43,42 +43,69 @@ const TypingEffect = ({ text }) => {
     );
 };
 
+const STATIC_BAR_HEIGHTS = [36, 68, 52, 84, 44];
+const ANIMATED_BAR_HEIGHTS = [
+    [28, 88, 46],
+    [34, 96, 54],
+    [22, 82, 42],
+    [38, 92, 50],
+    [26, 86, 48],
+];
+
 const BouncingShape = () => {
+    const prefersReducedMotion = useReducedMotion();
+
     return (
         <div className="flex items-center justify-center h-full">
             <motion.div
                 className="w-12 h-12 bg-brand rounded-xl"
-                animate={{
-                    y: [-20, 20, -20],
-                    rotate: [0, 180, 360],
-                    borderRadius: ["20%", "50%", "20%"]
-                }}
-                transition={{
-                    duration: 2,
-                    ease: "easeInOut",
-                    repeat: Infinity
-                }}
+                animate={
+                    prefersReducedMotion
+                        ? { y: 0, rotate: 0, borderRadius: "20%" }
+                        : {
+                            y: [-20, 20, -20],
+                            rotate: [0, 180, 360],
+                            borderRadius: ["20%", "50%", "20%"]
+                        }
+                }
+                transition={
+                    prefersReducedMotion
+                        ? { duration: 0 }
+                        : {
+                            duration: 2,
+                            ease: "easeInOut",
+                            repeat: Infinity
+                        }
+                }
             />
         </div>
     );
 };
 
 const LiveChart = () => {
+    const prefersReducedMotion = useReducedMotion();
+
     return (
         <div className="flex items-end justify-center gap-2 h-full pb-8 px-4">
-            {[1, 2, 3, 4, 5].map((bar) => (
+            {[1, 2, 3, 4, 5].map((bar, idx) => (
                 <motion.div
                     key={bar}
                     className="w-4 bg-brand/80 rounded-t-sm"
-                    animate={{
-                        height: [20 + Math.random() * 20, 80 + Math.random() * 20, 40 + Math.random() * 20]
-                    }}
-                    transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        repeatType: "reverse",
-                        delay: bar * 0.1
-                    }}
+                    animate={
+                        prefersReducedMotion
+                            ? { height: STATIC_BAR_HEIGHTS[idx] }
+                            : { height: ANIMATED_BAR_HEIGHTS[idx] }
+                    }
+                    transition={
+                        prefersReducedMotion
+                            ? { duration: 0 }
+                            : {
+                                duration: 1.5,
+                                repeat: Infinity,
+                                repeatType: "reverse",
+                                delay: bar * 0.1
+                            }
+                    }
                 />
             ))}
         </div>

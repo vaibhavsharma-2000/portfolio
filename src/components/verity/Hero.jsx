@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowLeft, X, ExternalLink, Play, Monitor } from 'lucide-react';
 import { ActionPill } from '../ui';
+import { getScrollBehavior } from '../../utils/motion';
 import CaseStudySummary, { CaseStudySubtitle } from '../CaseStudySummary';
 
 const verityMockupImg = '/assets/verity/overview-dark.webp';
@@ -112,7 +113,7 @@ export function Hero() {
                         <ActionPill
                             onClick={() => {
                                 setProtoOpen(true);
-                                setTimeout(() => protoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+                                setTimeout(() => protoRef.current?.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' }), 100);
                             }}
                             variant="primary"
                             motionProps={{ whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}

@@ -1,10 +1,11 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 // If using Vite and image is in src/assets:
 import heroImg from '../assets/hero section image.jpg';
 
 const Hero = () => {
     const containerRef = useRef(null);
+    const prefersReducedMotion = useReducedMotion();
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end start"]
@@ -83,15 +84,23 @@ const Hero = () => {
                     <span className="text-[10px] uppercase tracking-[0.2em] font-light">Scroll</span>
                     <motion.div
                         className="w-[1px] h-12 bg-gradient-to-b from-white/0 via-white/50 to-white/0"
-                        animate={{
-                            scaleY: [1, 1.5, 1],
-                            opacity: [0.3, 1, 0.3]
-                        }}
-                        transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                        }}
+                        animate={
+                            prefersReducedMotion
+                                ? { scaleY: 1, opacity: 0.5 }
+                                : {
+                                    scaleY: [1, 1.5, 1],
+                                    opacity: [0.3, 1, 0.3]
+                                }
+                        }
+                        transition={
+                            prefersReducedMotion
+                                ? { duration: 0 }
+                                : {
+                                    duration: 2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut"
+                                }
+                        }
                     />
                 </motion.div>
 
