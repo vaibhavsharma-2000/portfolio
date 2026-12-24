@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
+import { cn } from './ui/cn';
 
-const SectionHeader = ({ title }) => {
+const SectionHeader = ({ title, className }) => {
     return (
-        <section className="relative py-24 flex flex-col items-center justify-center overflow-hidden">
+        <section className={cn("relative py-24 flex flex-col items-center justify-center overflow-hidden", className)}>
             <div className="relative inline-block overflow-hidden pb-4 px-4">
                 {/* Text Reveal Container */}
                 <motion.div
