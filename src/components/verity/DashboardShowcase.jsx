@@ -139,8 +139,9 @@ function ReachView() {
                                 </div>
                                 {c.status === 'poor' && (
                                     <button
+                                        type="button"
                                         onClick={() => setPaused(!paused)}
-                                        className={`px-2 py-1 rounded text-[9px] font-bold flex items-center gap-1 transition-all ${paused
+                                        className={`min-h-11 min-w-11 px-2.5 py-2 rounded text-[9px] font-bold flex items-center justify-center gap-1 transition-all ${paused
                                             ? 'bg-[#27F59F]/20 border border-[#27F59F] text-[#27F59F]'
                                             : 'bg-[#FF4D4D]/20 border border-[#FF4D4D] text-[#FF4D4D]'
                                             }`}
@@ -216,10 +217,10 @@ function CapitalView() {
                         </div>
 
                         <div className="flex gap-2 mt-auto">
-                            <button onClick={() => setAiState('applied')} className="flex-1 py-2.5 rounded-xl bg-[#7B61FF] text-white text-xs font-bold hover:bg-[#6848FF] transition-colors flex items-center justify-center gap-1.5">
+                            <button type="button" onClick={() => setAiState('applied')} className="flex-1 min-h-11 py-2.5 rounded-xl bg-[#7B61FF] text-white text-xs font-bold hover:bg-[#6848FF] transition-colors flex items-center justify-center gap-1.5">
                                 <Sparkles size={12} />Apply Price Update
                             </button>
-                            <button onClick={() => setAiState('dismissed')} className="px-4 py-2.5 rounded-xl border border-white/10 text-white/40 text-xs hover:bg-white/5 transition-colors">
+                            <button type="button" onClick={() => setAiState('dismissed')} className="min-h-11 px-4 py-2.5 rounded-xl border border-white/10 text-white/40 text-xs hover:bg-white/5 transition-colors">
                                 Dismiss
                             </button>
                         </div>
@@ -246,7 +247,7 @@ function CapitalView() {
                 {aiState === 'dismissed' && (
                     <div className="flex-1 flex flex-col items-center justify-center text-center">
                         <p className="text-white/20 text-sm mb-2">Alert dismissed</p>
-                        <button onClick={() => setAiState('active')} className="text-[#7B61FF] text-xs hover:underline">
+                        <button type="button" onClick={() => setAiState('active')} className="min-h-11 min-w-11 px-4 rounded-lg text-[#7B61FF] text-xs hover:underline">
                             Undo
                         </button>
                     </div>
@@ -311,13 +312,15 @@ function createPulseIcon(color, ariaLabel) {
     const icon = L.divIcon({
         className: '',
         html: `
-      <div style="position:relative;width:14px;height:14px;" aria-hidden="true">
-        <div style="position:absolute;inset:0;background:${color};border-radius:50%;box-shadow:0 0 12px ${color};animation:pulse 2s infinite;"></div>
-        <div style="position:absolute;inset:2px;background:${color};border-radius:50%;filter:brightness(1.5);"></div>
+      <div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;" aria-hidden="true">
+        <div style="position:relative;width:14px;height:14px;">
+          <div style="position:absolute;inset:0;background:${color};border-radius:50%;box-shadow:0 0 12px ${color};animation:pulse 2s infinite;"></div>
+          <div style="position:absolute;inset:2px;background:${color};border-radius:50%;filter:brightness(1.5);"></div>
+        </div>
       </div>
     `,
-        iconSize: [14, 14],
-        iconAnchor: [7, 7],
+        iconSize: [44, 44],
+        iconAnchor: [22, 22],
     });
 
     if (ariaLabel) {
@@ -627,7 +630,7 @@ function IntegrationsView() {
 
             {/* Add New Button */}
             <div className="mt-3 pt-3 border-t border-white/5">
-                <button className="w-full py-2 rounded-lg border border-dashed border-white/10 text-white/40 text-[10px] hover:bg-white/5 hover:text-white transition-colors flex items-center justify-center gap-2">
+                <button type="button" className="w-full min-h-11 py-2.5 rounded-lg border border-dashed border-white/10 text-white/40 text-[10px] hover:bg-white/5 hover:text-white transition-colors flex items-center justify-center gap-2">
                     <Plus size={10} /> Connect New Service
                 </button>
             </div>

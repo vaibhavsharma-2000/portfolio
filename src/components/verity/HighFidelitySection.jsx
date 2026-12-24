@@ -53,17 +53,19 @@ export function HighFidelitySection() {
                             />
 
                             <button
+                                type="button"
                                 onClick={() => setIsDarkMode(true)}
-                                className={`relative z-10 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
+                                className={`relative z-10 min-h-11 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
                             >
                                 Dark Mode
                             </button>
                             <button
+                                type="button"
                                 onClick={() => {
                                     setHasLoadedLightMode(true);
                                     setIsDarkMode(false);
                                 }}
-                                className={`relative z-10 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${!isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
+                                className={`relative z-10 min-h-11 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${!isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
                             >
                                 Light Mode
                             </button>

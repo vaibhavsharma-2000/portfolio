@@ -53,7 +53,7 @@ export function ExpandingGenreGrid() {
                     </div>
 
                     <div className="mt-auto pt-4 flex justify-end">
-                        <a className="text-sm font-bold text-[#b0b0b0] hover:text-white uppercase tracking-widest flex items-center gap-1 transition-colors cursor-pointer">
+                        <a className="min-h-11 px-2 rounded-lg text-sm font-bold text-[#b0b0b0] hover:text-white uppercase tracking-widest inline-flex items-center gap-1 transition-colors cursor-pointer">
                             View All Action <ChevronRight className="w-3 h-3" />
                         </a>
                     </div>

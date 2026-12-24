@@ -240,7 +240,7 @@ const UserFlow = () => {
                 preventScrolling={false}
             >
                 <Background color="#1a1a1a" gap={20} variant="dots" />
-                <Controls className="!bg-[#1B1B1B] !border-white/10 fill-white [&_button]:!border-white/5 !shadow-none" />
+                <Controls className="!bg-[#1B1B1B] !border-white/10 fill-white [&_button]:!border-white/5 [&_button]:!w-11 [&_button]:!h-11 [&_button]:!min-w-11 [&_button]:!min-h-11 !shadow-none" />
                 <MiniMap
                     nodeColor="#333"
                     maskColor="rgba(0, 0, 0, 0.8)"
@@ -298,7 +298,7 @@ const UserFlow = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
                         onClick={() => setIsInteractive(false)}
-                        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full hover:bg-white/20 transition-colors"
+                        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 min-h-11 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full hover:bg-white/20 transition-colors"
                     >
                         Lock Scroll Focus
                     </motion.button>

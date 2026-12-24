@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
 import { Briefcase, GraduationCap } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
+import { FilterPill } from '../components/ui';
 
 const experiences = [
     {
@@ -236,30 +237,20 @@ const Journey = () => {
                                 <p className="hidden md:block text-[10px] font-mono text-neutral-600 uppercase tracking-[0.2em] mb-4">
                                     Navigation / Filters
                                 </p>
-                                <nav className="flex md:flex-col gap-2 overflow-x-auto pb-4 md:pb-0 scrollbar-hide -mx-6 px-6 md:mx-0 md:px-0">
+                                <nav className="flex md:flex-col gap-2 overflow-x-auto pt-1 pb-4 md:py-1 scrollbar-hide -mx-6 px-6 md:mx-0 md:px-1">
                                     {['all', 'current', 'work', 'education'].map((f) => (
-                                        <button
+                                        <FilterPill
                                             key={f}
+                                            active={filter === f}
+                                            layoutId="filter-pill"
                                             onClick={() => {
                                                 setFilter(f);
                                                 setActiveIndex(0);
                                             }}
-                                            className={`group relative flex items-center px-4 md:px-5 py-2.5 md:py-3 rounded-full text-left font-mono text-[10px] md:text-xs tracking-widest uppercase transition-all duration-500 whitespace-nowrap ${filter === f
-                                                ? 'text-white'
-                                                : 'text-neutral-500 hover:text-neutral-200'
-                                                }`}
+                                            className="md:justify-start text-left"
                                         >
-                                            <span className="relative z-10 transition-colors duration-500">
-                                                {f}
-                                            </span>
-                                            {filter === f && (
-                                                <motion.div
-                                                    layoutId="filter-pill"
-                                                    className="absolute inset-0 bg-white/10 rounded-full border border-white/10"
-                                                    transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                                                />
-                                            )}
-                                        </button>
+                                            {f}
+                                        </FilterPill>
                                     ))}
                                 </nav>
                             </div>
@@ -278,8 +269,9 @@ const Journey = () => {
                                     {filteredExperiences.map((exp, idx) => (
                                         <button
                                             key={`dot-${exp.id}`}
+                                            type="button"
                                             onClick={() => scrollToCard(exp.id)}
-                                            className="group relative cursor-pointer outline-none"
+                                            className="group relative cursor-pointer rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                                             aria-label={`Scroll to ${exp.role}`}
                                         >
                                             <motion.div
@@ -291,8 +283,8 @@ const Journey = () => {
                                                 }}
                                                 className={`w-3.5 h-3.5 rounded-full border-[3px] border-[#0a0a0a] shadow-xl transition-colors duration-500`}
                                             />
-                                            {/* Hover Tooltip */}
-                                            <div className="absolute left-6 top-1/2 -translate-y-1/2 px-3 py-1 bg-white/5 border border-white/10 rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                                            {/* Hover / Focus Tooltip */}
+                                            <div className="absolute left-6 top-1/2 -translate-y-1/2 px-3 py-1 bg-white/5 border border-white/10 rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                                                 <p className="text-[10px] font-mono text-neutral-300 uppercase tracking-tighter">
                                                     {exp.date}
                                                 </p>
