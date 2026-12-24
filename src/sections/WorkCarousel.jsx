@@ -2,14 +2,11 @@ import { useRef, useState, useCallback } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import { ArrowUpRight, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
-// Import local assets
-import animindImg from "../assets/Animind.webp";
-import brewQuestImg from "../assets/Brew-Quest-Light.webp";
+import { INTERNAL_CASE_STUDIES } from "../data/caseStudies";
+// Import local assets for external projects
 import recypeImg from "../assets/RecyPeCase-study.webp";
 import bahnAssistImg from "../assets/BahnAssist-Case-study.webp";
 import portfolioImg from "../assets/My Portfolio cover.webp";
-import teamviewerCoverImg from "../assets/teamviewer/teamviewer-cover-new.webp";
-const verityImg = "/assets/verity/verity-cover.webp";
 
 const BehanceIcon = ({ className }) => (
     <svg className={className} viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -19,58 +16,7 @@ const BehanceIcon = ({ className }) => (
     </svg>
 );
 
-
-
-const projects = [
-    {
-        id: 4,
-        title: "ANIMIND",
-        description: "A social sanctuary to catalog, review, and curate your personal anime odyssey.",
-        image: animindImg,
-        imageWidth: 1600,
-        imageHeight: 1037,
-        color: "#ba0000",
-        link: "/work/animind",
-        tags: ['UX Design', 'Front-end', 'UX Research'],
-        category: "UX & Engineering",
-    },
-    {
-        id: 7,
-        title: "TEAMVIEWER",
-        description: "Bridging qualitative research with scalable AI operations as a UX Research Intern.",
-        badge: "Internship Report",
-        image: teamviewerCoverImg,
-        imageWidth: 1280,
-        imageHeight: 720,
-        color: "#4361EE",
-        link: "/work/teamviewer",
-        tags: ['UX Research', 'AI Prompt Engineering', 'Heuristic Evaluation'],
-        category: "UX Research",
-    },
-    {
-        id: 6,
-        title: "VERITY",
-        description: "The Dashboard for Quiet Luxury. An AI-driven decision engine for high-end fashion merchants.",
-        image: verityImg,
-        imageWidth: 1600,
-        imageHeight: 1211,
-        color: "#7B61FF",
-        link: "/work/verity",
-        tags: ['UX Design', 'SaaS Dashboard', 'AI'],
-        category: "Full-Stack Design",
-    },
-    {
-        id: 1,
-        title: "BREWQUEST",
-        description: "25+ Interviews bridging the homebrewing community.",
-        image: brewQuestImg,
-        imageWidth: 1600,
-        imageHeight: 1166,
-        color: "#FFC107",
-        link: "/work/brewquest",
-        tags: ['UX Research', 'UX Design', 'Figma'],
-        category: "UX Research",
-    },
+const externalProjects = [
     {
         id: 2,
         title: "RECY-PE",
@@ -116,6 +62,8 @@ const projects = [
         category: "UX Research",
     },
 ];
+
+const projects = [...INTERNAL_CASE_STUDIES, ...externalProjects];
 
 const GAP_FRACTION = 0.03;
 

@@ -53,13 +53,6 @@ export function ReflectionSection() {
 
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#4361EE]/5 blur-[250px] rounded-full pointer-events-none" />
             </section>
-
-            {/* Footer strip */}
-            <div className="border-t border-white/5 py-12 px-6 md:px-20 text-center bg-[#0a0a0a]">
-                <p className="text-white/20 text-xs font-mono uppercase tracking-widest">
-                    TeamViewer · UX Research Intern · Vaibhav Sharma · 2025–2026
-                </p>
-            </div>
         </>
     );
 }

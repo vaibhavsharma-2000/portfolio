@@ -1,6 +1,6 @@
 import { Toaster } from 'sonner';
-import BackToWorkLink from '../components/a11y/BackToWorkLink';
 import SEOHead from '../components/SEOHead';
+import CaseStudyLayout from '../components/CaseStudyLayout';
 import { Hero } from '../components/verity/Hero';
 import { ProblemSection } from '../components/verity/ProblemSection';
 import { DefineSection } from '../components/verity/DefineSection';
@@ -12,6 +12,17 @@ import { HighFidelitySection } from '../components/verity/HighFidelitySection';
 import { ReflectionSection } from '../components/verity/ReflectionSection';
 import { motion } from 'framer-motion';
 import '../styles/verity.css';
+
+const VERITY_SECTIONS = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'problem', label: 'Problem' },
+    { id: 'define', label: 'Define' },
+    { id: 'dashboard', label: 'Dashboard' },
+    { id: 'ai-search', label: 'AI Search' },
+    { id: 'design-system', label: 'Design System' },
+    { id: 'outcome', label: 'Outcome' },
+    { id: 'reflection', label: 'Reflection' },
+];
 
 const VERITY_JSON_LD = {
     "@context": "https://schema.org",
@@ -33,7 +44,11 @@ const VERITY_JSON_LD = {
 
 export default function VerityPage() {
     return (
-        <main className="verity-page bg-[#0a0a0a] min-h-screen text-white">
+        <CaseStudyLayout
+            projectSlug="verity"
+            sections={VERITY_SECTIONS}
+            className="verity-page"
+        >
             <SEOHead
                 title="Verity — AI-Driven SaaS Dashboard UX Case Study"
                 description="UX case study for Verity, an AI-driven decision engine and SaaS dashboard designed for high-end fashion merchants. Featuring user research, interactive prototypes, and design system development."
@@ -46,6 +61,7 @@ export default function VerityPage() {
             <Toaster
                 theme="dark"
                 position="top-right"
+                offset="68px"
                 toastOptions={{
                     style: {
                         background: '#1E1E1E',
@@ -56,16 +72,20 @@ export default function VerityPage() {
                 }}
             />
 
-            {/* Back button */}
-            <BackToWorkLink />
-
             {/* Page Sections */}
             <article>
-                <Hero />
-                <ProblemSection />
-                <DefineSection />
+                <div id="overview" className="scroll-mt-20">
+                    <Hero />
+                </div>
+                <div id="problem" className="scroll-mt-20">
+                    <ProblemSection />
+                </div>
+                <div id="define" className="scroll-mt-20">
+                    <DefineSection />
+                </div>
+
                 {/* Phase 03: Consolidated Solutions Wrapper */}
-                <section className="bg-[#0a0a0a] pt-32 pb-0 relative">
+                <section id="dashboard" className="bg-[#0a0a0a] pt-32 pb-0 relative scroll-mt-20">
                     <div className="max-w-7xl mx-auto px-8 md:px-20 mb-12 flex flex-col items-center text-center">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
@@ -99,25 +119,26 @@ export default function VerityPage() {
                     <DashboardShowcase />
 
                     {/* 4. Intelligence */}
-                    <AISearch />
+                    <div id="ai-search" className="scroll-mt-20">
+                        <AISearch />
+                    </div>
 
                     {/* 5. System */}
-                    <DesignSystemSection />
+                    <div id="design-system" className="scroll-mt-20">
+                        <DesignSystemSection />
+                    </div>
                 </section>
 
                 {/* Outcomes & Review */}
-                <OutcomeSection />
-                <HighFidelitySection />
-                <ReflectionSection />
+                <div id="outcome" className="scroll-mt-20">
+                    <OutcomeSection />
+                    <HighFidelitySection />
+                </div>
+                <div id="reflection" className="scroll-mt-20">
+                    <ReflectionSection />
+                </div>
             </article>
-
-            {/* Footer strip */}
-            <div className="border-t border-white/5 py-12 px-8 md:px-20 text-center">
-                <p className="text-white/20 text-xs font-mono uppercase tracking-widest">
-                    VERITY — Designed by Vaibhav Sharma · 2026
-                </p>
-            </div>
-        </main>
+        </CaseStudyLayout>
     );
 }
 

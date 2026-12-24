@@ -1,12 +1,19 @@
-import { motion } from 'framer-motion';
-import BackToWorkLink from '../components/a11y/BackToWorkLink';
 import SEOHead from '../components/SEOHead';
+import CaseStudyLayout from '../components/CaseStudyLayout';
 import { Hero } from '../components/teamviewer/Hero';
 import { BriefSection } from '../components/teamviewer/BriefSection';
 import { ProjectShowcase } from '../components/teamviewer/ProjectShowcase';
 import { ImpactSection } from '../components/teamviewer/ImpactSection';
 import { ReflectionSection } from '../components/teamviewer/ReflectionSection';
 import '../styles/teamviewer.css';
+
+const TEAMVIEWER_SECTIONS = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'brief', label: 'The Brief' },
+    { id: 'projects', label: 'Key Projects' },
+    { id: 'impact', label: 'Impact' },
+    { id: 'reflection', label: 'Reflection' },
+];
 
 const TEAMVIEWER_JSON_LD = {
     "@context": "https://schema.org",
@@ -51,7 +58,11 @@ const TEAMVIEWER_JSON_LD = {
 
 export default function TeamViewerPage() {
     return (
-        <main className="teamviewer-page bg-[#0a0a0a] min-h-screen text-white">
+        <CaseStudyLayout
+            projectSlug="teamviewer"
+            sections={TEAMVIEWER_SECTIONS}
+            className="teamviewer-page"
+        >
             <SEOHead
                 title="TeamViewer UX Research Internship — Case Study"
                 description="6-month UX Research Internship at TeamViewer GmbH. AI-driven feedback pipelines, prototype validation with Nielsen's Heuristics, a knowledge retrieval AI agent, and ODI-based user research. By Vaibhav Sharma."
@@ -62,17 +73,24 @@ export default function TeamViewerPage() {
                 ogType="article"
             />
 
-            {/* Navigation - Floating Back Button */}
-            <BackToWorkLink />
-
             {/* Page Sections */}
             <article>
-                <Hero />
-                <BriefSection />
-                <ProjectShowcase />
-                <ImpactSection />
-                <ReflectionSection />
+                <div id="overview" className="scroll-mt-20">
+                    <Hero />
+                </div>
+                <div id="brief" className="scroll-mt-20">
+                    <BriefSection />
+                </div>
+                <div id="projects" className="scroll-mt-20">
+                    <ProjectShowcase />
+                </div>
+                <div id="impact" className="scroll-mt-20">
+                    <ImpactSection />
+                </div>
+                <div id="reflection" className="scroll-mt-20">
+                    <ReflectionSection />
+                </div>
             </article>
-        </main>
+        </CaseStudyLayout>
     );
 }
