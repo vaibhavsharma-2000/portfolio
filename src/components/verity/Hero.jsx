@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowLeft, X, ExternalLink, Play, Monitor } from 'lucide-react';
 
-const verityMockupImg = '/assets/verity/overview-dark.png';
+const verityMockupImg = '/assets/verity/overview-dark.webp';
 
 const FIGMA_SITE = 'https://yang-dull-27767610.figma.site/';
 
@@ -41,6 +41,10 @@ const MockupSection = () => {
                             <img
                                 src={verityMockupImg}
                                 alt="VERITY Dashboard Overview"
+                                width={1920}
+                                height={1218}
+                                decoding="async"
+                                fetchPriority="high"
                                 className="w-full h-full object-cover"
                             />
                             {/* Screen Glare */}

@@ -4,10 +4,10 @@ import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import UserFlow from '../components/UserFlow';
-import sketch1 from '../assets/Sketch-BrewQuest 1.png';
-import sketch2 from '../assets/Sketch-BrewQuest 2.png';
-import hifiMockups from '../assets/BrewQuest HiFi mockups.png';
-import personaImg from '../assets/Persona-BrewQuest.png';
+import sketch1 from '../assets/Sketch-BrewQuest 1.webp';
+import sketch2 from '../assets/Sketch-BrewQuest 2.webp';
+import hifiMockups from '../assets/BrewQuest HiFi mockups.webp';
+import personaImg from '../assets/Persona-BrewQuest.webp';
 
 const BREWQUEST_JSON_LD = {
     "@context": "https://schema.org",
@@ -273,7 +273,10 @@ const BrewQuestPage = () => {
                             <img
                                 src={personaImg}
                                 alt="Lukas Weber - User Persona"
+                                width={1073}
+                                height={1600}
                                 loading="lazy"
+                                decoding="async"
                                 className="w-full h-95% object-cover transition-transform duration-700 group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#FFC107]/20 to-transparent opacity-60" />
@@ -414,7 +417,7 @@ const BrewQuestPage = () => {
                             transition={{ duration: 0.8, ease: "easeOut" }}
                             className="bg-neutral-800 rounded-3xl overflow-hidden shadow-2xl border border-white/5"
                         >
-                            <img src={sketch1} alt="Early ideation sketch 1" loading="lazy" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
+                            <img src={sketch1} alt="Early ideation sketch 1" width={922} height={1430} loading="lazy" decoding="async" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
                         </motion.div>
 
                         <motion.div
@@ -424,7 +427,7 @@ const BrewQuestPage = () => {
                             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
                             className="bg-neutral-800 rounded-3xl overflow-hidden shadow-2xl border border-white/5"
                         >
-                            <img src={sketch2} alt="Early ideation sketch 2" loading="lazy" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
+                            <img src={sketch2} alt="Early ideation sketch 2" width={960} height={1420} loading="lazy" decoding="async" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
                         </motion.div>
                     </div>
 
@@ -458,7 +461,10 @@ const BrewQuestPage = () => {
                         <img
                             src={hifiMockups}
                             alt="BrewQuest High-Fidelity Mockups"
+                            width={1098}
+                            height={2400}
                             loading="lazy"
+                            decoding="async"
                             className="w-full h-auto contrast-85 brightness-95 transition-all duration-500"
                         />
                     </motion.div>

@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Github, ExternalLink, ArrowLeft } from "lucide-react";
-import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.png";
+import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.webp";
 
 export function Hero() {
     return (
@@ -78,6 +78,10 @@ export function Hero() {
                     <img
                         src={imgHeroDevices}
                         alt="AniMind Devices Mockup"
+                        width={1859}
+                        height={1263}
+                        decoding="async"
+                        fetchPriority="high"
                         className="max-w-5xl w-full h-auto object-contain drop-shadow-2xl"
                     />
                 </motion.div>
