@@ -271,7 +271,7 @@ const Journey = () => {
                                             key={`dot-${exp.id}`}
                                             type="button"
                                             onClick={() => scrollToCard(exp.id)}
-                                            className="group relative cursor-pointer rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                            className="group relative cursor-pointer rounded-full min-w-6 min-h-6 flex items-center justify-center p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                                             aria-label={`Scroll to ${exp.role}`}
                                         >
                                             <motion.div
@@ -284,7 +284,7 @@ const Journey = () => {
                                                 className={`w-3.5 h-3.5 rounded-full border-[3px] border-[#0a0a0a] shadow-xl transition-colors duration-500`}
                                             />
                                             {/* Hover / Focus Tooltip */}
-                                            <div className="absolute left-6 top-1/2 -translate-y-1/2 px-3 py-1 bg-white/5 border border-white/10 rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                                            <div className="absolute left-8 top-1/2 -translate-y-1/2 px-3 py-1 bg-white/5 border border-white/10 rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                                                 <p className="text-[10px] font-mono text-neutral-300 uppercase tracking-tighter">
                                                     {exp.date}
                                                 </p>
