@@ -1,12 +1,18 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 import Home from './pages/Home';
-import BrewQuestPage from './pages/BrewQuestPage';
-import AnimindPage from './pages/AnimindPage';
-import VerityPage from './pages/VerityPage';
-import TeamViewerPage from './pages/TeamViewerPage';
 import NotFoundPage from './pages/NotFoundPage';
+
+const BrewQuestPage = lazy(() => import('./pages/BrewQuestPage'));
+const AnimindPage = lazy(() => import('./pages/AnimindPage'));
+const VerityPage = lazy(() => import('./pages/VerityPage'));
+const TeamViewerPage = lazy(() => import('./pages/TeamViewerPage'));
+
+const routeFallback = (
+  <div className="min-h-screen bg-dark" role="status" aria-label="Loading page" />
+);
 
 function App() {
   return (
@@ -25,14 +31,16 @@ function App() {
             },
           }}
         />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/work/brewquest" element={<BrewQuestPage />} />
-          <Route path="/work/animind" element={<AnimindPage />} />
-          <Route path="/work/verity" element={<VerityPage />} />
-          <Route path="/work/teamviewer" element={<TeamViewerPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <Suspense fallback={routeFallback}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/work/brewquest" element={<BrewQuestPage />} />
+            <Route path="/work/animind" element={<AnimindPage />} />
+            <Route path="/work/verity" element={<VerityPage />} />
+            <Route path="/work/teamviewer" element={<TeamViewerPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </Router>
     </MotionConfig>
   );
