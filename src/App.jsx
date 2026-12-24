@@ -4,6 +4,7 @@ import BrewQuestPage from './pages/BrewQuestPage';
 import AnimindPage from './pages/AnimindPage';
 import VerityPage from './pages/VerityPage';
 import TeamViewerPage from './pages/TeamViewerPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/work/animind" element={<AnimindPage />} />
         <Route path="/work/verity" element={<VerityPage />} />
         <Route path="/work/teamviewer" element={<TeamViewerPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Router>
   );
