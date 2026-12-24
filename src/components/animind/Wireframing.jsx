@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { Section } from "./Section";
 import { Layout, Palette } from "lucide-react";
 import imgStitch from "../../assets/animind/be5cb8f5470717d0a58ea9e22499f7ed8868546e.webp";

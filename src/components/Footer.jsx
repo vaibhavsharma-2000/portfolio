@@ -51,7 +51,7 @@ const Footer = () => {
                             Let's build <br /> <span className="text-brand">something together.</span>
                         </motion.h3>
 
-                        <p className="text-white/40 text-sm md:text-base mb-8 max-w-md leading-relaxed font-sans">
+                        <p className="text-neutral-400 text-sm md:text-base mb-8 max-w-md leading-relaxed font-sans">
                             From concept to deployed website in days, not months. Whether you need a full redesign, a new product, or a rapid prototype.
                         </p>
 
@@ -181,7 +181,7 @@ const Footer = () => {
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-32 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-neutral-600 text-[10px] uppercase tracking-[0.2em] font-sans">
+                <div className="mt-32 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-neutral-400 text-[10px] uppercase tracking-[0.2em] font-sans">
                     <p>© 2026 Vaibhav Sharma — All Rights Reserved </p>
                     <p>Designed on Figma & Coded with React and Tailwind CSS</p>
                 </div>
