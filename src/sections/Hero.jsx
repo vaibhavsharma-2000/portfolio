@@ -42,25 +42,11 @@ const Hero = () => {
 
                 {/* --- HERO CONTENT --- */}
                 <div className="relative z-10 text-center px-6">
-                    <motion.div
-                        initial="hidden"
-                        animate="visible"
-                        variants={{
-                            hidden: { opacity: 0 },
-                            visible: {
-                                opacity: 1,
-                                transition: {
-                                    staggerChildren: 0.3,
-                                    delayChildren: 0.8
-                                }
-                            }
-                        }}
-                    >
+                    <div>
                         <motion.span
-                            variants={{
-                                hidden: { opacity: 0, y: 20 },
-                                visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
-                            }}
+                            initial={{ y: 12 }}
+                            animate={{ y: 0 }}
+                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                             className="inline-block mb-6 px-3 py-1 border border-brand/30 rounded-full text-[12px] uppercase tracking-widest text-brand font-bold bg-brand/5 backdrop-blur-sm"
                         >
                             UX Designer & Front-end Developer
@@ -68,25 +54,23 @@ const Hero = () => {
                         <h1 className="text-5xl md:text-8xl font-serif text-white tracking-tighter leading-none mb-2" aria-label="Vaibhav Sharma - UX Designer, Front-end Developer, and Product Manager">
                             <motion.span
                                 className="block"
-                                variants={{
-                                    hidden: { opacity: 0, y: 40 },
-                                    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
-                                }}
+                                initial={{ y: 16 }}
+                                animate={{ y: 0 }}
+                                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                             >
                                 Vaibhav
                             </motion.span>
                             <motion.span
                                 className="block"
-                                variants={{
-                                    hidden: { opacity: 0, y: 40 },
-                                    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
-                                }}
+                                initial={{ y: 16 }}
+                                animate={{ y: 0 }}
+                                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                             >
                                 Sharma
                             </motion.span>
                         </h1>
                         <p className="sr-only">UX Designer, Front-end Developer, and Product Manager based in Germany. Specializing in user research, Figma, React, UI/UX design, and human-centered product design.</p>
-                    </motion.div>
+                    </div>
                 </div>
 
                 {/* --- SCROLL INDICATOR --- */}
