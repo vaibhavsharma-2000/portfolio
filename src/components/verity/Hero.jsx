@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowLeft, X, ExternalLink, Play, Monitor } from 'lucide-react';
+import { ActionPill } from '../ui';
 
 const verityMockupImg = '/assets/verity/overview-dark.png';
 
@@ -101,30 +102,30 @@ export function Hero() {
                         transition={{ delay: 0.2, duration: 0.8 }}
                         className="mb-12 flex items-center gap-4 flex-wrap"
                     >
-                        <motion.button
+                        <ActionPill
                             onClick={() => {
                                 setProtoOpen(true);
                                 setTimeout(() => protoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
                             }}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="inline-flex items-center gap-2 px-6 py-3 bg-[#7B61FF] text-white font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_0_20px_rgba(123,97,255,0.35)] hover:shadow-[0_0_32px_rgba(123,97,255,0.55)] transition-shadow"
+                            variant="primary"
+                            motionProps={{ whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}
+                            className="bg-[#7B61FF] text-white uppercase tracking-widest shadow-[0_0_20px_rgba(123,97,255,0.35)] hover:shadow-[0_0_32px_rgba(123,97,255,0.55)] transition-shadow"
                         >
-                            <Play className="w-3 h-3 fill-white" />
+                            <Play className="w-3 h-3 fill-white" aria-hidden="true" />
                             Try Interactive Prototype
-                        </motion.button>
+                        </ActionPill>
 
-                        <motion.a
+                        <ActionPill
                             href={FIGMA_SITE}
                             target="_blank"
                             rel="noopener noreferrer"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 text-white font-bold uppercase tracking-widest text-xs rounded-full hover:bg-white/10 hover:border-white/20 transition-all"
+                            variant="secondary"
+                            motionProps={{ whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}
+                            className="uppercase tracking-widest"
                         >
-                            <ExternalLink className="w-3 h-3 text-white" />
+                            <ExternalLink className="w-3 h-3 text-white" aria-hidden="true" />
                             Visit Live Website
-                        </motion.a>
+                        </ActionPill>
                     </motion.div>
 
                     {/* Meta grid — exact BrewQuest structure */}
@@ -166,25 +167,27 @@ export function Hero() {
                     {/* Browser chrome */}
                     <div className="rounded-[20px] overflow-hidden border border-white/10 shadow-[0_40px_100px_rgba(0,0,0,0.6)]">
                         {/* Top bar */}
-                        <div className="flex items-center gap-2 px-5 py-3.5 bg-[#1a1a1a] border-b border-white/8">
-                            <div className="flex gap-1.5">
+                        <div className="flex items-center gap-2 px-3 sm:px-5 py-2 bg-[#1a1a1a] border-b border-white/8">
+                            <div className="flex gap-1.5 shrink-0">
                                 <div className="w-3 h-3 rounded-full bg-[#FF4D4D]/70" />
                                 <div className="w-3 h-3 rounded-full bg-[#F59E0B]/70" />
                                 <div className="w-3 h-3 rounded-full bg-[#27F59F]/70" />
                             </div>
-                            <div className="flex-1 mx-4 bg-black/30 rounded-lg px-4 py-1.5 flex items-center gap-2">
-                                <div className="w-2 h-2 rounded-full bg-[#27F59F]" />
-                                <span className="text-white/30 text-xs">yang-dull-27767610.figma.site</span>
+                            <div className="flex-1 min-w-0 mx-2 sm:mx-4 bg-black/30 rounded-lg px-3 sm:px-4 py-1.5 flex items-center gap-2">
+                                <div className="w-2 h-2 rounded-full bg-[#27F59F] shrink-0" />
+                                <span className="text-white/30 text-xs truncate">yang-dull-27767610.figma.site</span>
                             </div>
-                            <a
+                            <ActionPill
                                 href={FIGMA_SITE}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 text-white/30 hover:text-white/70 transition-colors text-xs"
+                                variant="ghost"
+                                size="sm"
+                                className="px-3 text-white/50 hover:text-white font-medium shrink-0"
                             >
-                                <ExternalLink size={12} />
+                                <ExternalLink size={12} aria-hidden="true" />
                                 Open
-                            </a>
+                            </ActionPill>
                         </div>
 
                         {/* Content area — gated behind a launch button */}
@@ -231,16 +234,18 @@ export function Hero() {
                                             allow="fullscreen"
                                         />
                                         {/* Close / dismiss button */}
-                                        <button
+                                        <ActionPill
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 setProtoOpen(false);
                                             }}
-                                            className="absolute top-3 right-3 z-50 flex items-center gap-1.5 px-3 py-1.5 bg-black/60 backdrop-blur-md border border-white/15 rounded-full text-white/60 hover:text-white hover:bg-black/80 text-xs font-bold uppercase tracking-wider transition-all"
+                                            variant="secondary"
+                                            size="sm"
+                                            className="absolute top-3 right-3 z-50 bg-black/60 backdrop-blur-md border-white/15 text-white/70 hover:text-white hover:bg-black/80 uppercase tracking-wider"
                                         >
-                                            <X size={12} />
+                                            <X size={12} aria-hidden="true" />
                                             Close
-                                        </button>
+                                        </ActionPill>
                                     </motion.div>
                                 </AnimatePresence>
                             )}

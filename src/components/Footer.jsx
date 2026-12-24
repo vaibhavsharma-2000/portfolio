@@ -73,7 +73,7 @@ const Footer = () => {
                         {/* Email */}
                         <a
                             href="mailto:vb.vaibhav99@gmail.com"
-                            className="text-base md:text-lg font-sans text-neutral-500 hover:text-brand transition-colors flex items-center gap-3"
+                            className="min-h-11 py-2 text-base md:text-lg font-sans text-neutral-500 hover:text-brand transition-colors inline-flex items-center gap-3 rounded-md"
                             aria-label="Send email to vb.vaibhav99@gmail.com"
                         >
                             <Mail size={18} aria-hidden="true" /> vb.vaibhav99@gmail.com
@@ -85,7 +85,8 @@ const Footer = () => {
                         {/* Logo with tooltip */}
                         <div className="mb-4 md:mb-0">
                             <button
-                                className="relative group cursor-help text-left outline-none"
+                                type="button"
+                                className="relative group cursor-help text-left rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                                 onClick={() => setTooltipOpen(!tooltipOpen)}
                                 onBlur={() => setTooltipOpen(false)}
                             >

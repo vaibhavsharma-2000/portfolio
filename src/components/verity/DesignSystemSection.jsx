@@ -65,8 +65,9 @@ export function DesignSystemSection() {
                         {/* Mode toggle */}
                         <div className="flex items-center gap-4 mb-8">
                             <button
+                                type="button"
                                 onClick={() => setIsDark(true)}
-                                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${isDark
+                                className={`min-h-11 flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${isDark
                                     ? 'bg-[#7B61FF] text-white shadow-[0_0_20px_rgba(123,97,255,0.4)]'
                                     : 'bg-white/5 text-white/40 hover:bg-white/10'
                                     }`}
@@ -75,8 +76,9 @@ export function DesignSystemSection() {
                                 Dark Mode
                             </button>
                             <button
+                                type="button"
                                 onClick={() => setIsDark(false)}
-                                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${!isDark
+                                className={`min-h-11 flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${!isDark
                                     ? 'bg-[#7B61FF] text-white shadow-[0_0_20px_rgba(123,97,255,0.4)]'
                                     : 'bg-white/5 text-white/40 hover:bg-white/10'
                                     }`}

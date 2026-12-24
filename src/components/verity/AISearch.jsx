@@ -113,7 +113,7 @@ export function AISearch() {
                             onBlur={() => setIsFocused(false)}
                             onKeyDown={handleKeyDown}
                             placeholder="Ask Verity to analyze..."
-                            className={`w-full h-14 md:h-16 bg-[#1A1A1A] border pl-14 pr-20 text-white placeholder:text-white/25 focus:outline-none transition-all duration-300 font-mono text-base ${isFocused
+                            className={`w-full h-14 md:h-16 bg-[#1A1A1A] border pl-14 pr-20 text-white placeholder:text-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7B61FF] transition-all duration-300 font-mono text-base ${isFocused
                                 ? 'rounded-t-2xl rounded-b-none border-[#7B61FF]/50 border-b-transparent bg-[#1E1E1E]'
                                 : 'rounded-2xl border-white/8 hover:border-white/15'
                                 }`}

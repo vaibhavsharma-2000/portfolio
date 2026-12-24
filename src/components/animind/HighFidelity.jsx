@@ -70,12 +70,12 @@ export function HighFidelity() {
                                 "A fully responsive, deployed application that functions exactly as designed—proving that Vibe Coding is a powerful, viable pathway for designers to build the products they envision without relying solely on developer handoffs."
                             </p>
 
-                            <div className="pt-4 border-t border-white/10">
+                            <div className="pt-2 border-t border-white/10">
                                 <a
                                     href="https://animind-v2.vercel.app"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-2 text-[#e63946] text-sm font-bold uppercase tracking-widest hover:text-[#ff4d6d] transition-colors group w-fit"
+                                    className="min-h-11 py-2.5 rounded-lg inline-flex items-center gap-2 text-[#e63946] text-sm font-bold uppercase tracking-widest hover:text-[#ff4d6d] transition-colors group w-fit"
                                 >
                                     Check out the live site
                                     <ExternalLink className="w-4 h-4 transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
