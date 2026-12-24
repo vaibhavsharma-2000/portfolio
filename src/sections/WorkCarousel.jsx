@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 // Import local assets
-import animindImg from "../assets/Animind.png";
-import brewQuestImg from "../assets/Brew-Quest-Light.png";
-import recypeImg from "../assets/RecyPeCase-study.png";
-import bahnAssistImg from "../assets/BahnAssist-Case-study.png";
-import portfolioImg from "../assets/My Portfolio cover.png";
-import teamviewerCoverImg from "../assets/teamviewer/teamviewer-cover-new.png";
-const verityImg = "/assets/verity/verity-cover.png";
+import animindImg from "../assets/Animind.webp";
+import brewQuestImg from "../assets/Brew-Quest-Light.webp";
+import recypeImg from "../assets/RecyPeCase-study.webp";
+import bahnAssistImg from "../assets/BahnAssist-Case-study.webp";
+import portfolioImg from "../assets/My Portfolio cover.webp";
+import teamviewerCoverImg from "../assets/teamviewer/teamviewer-cover-new.webp";
+const verityImg = "/assets/verity/verity-cover.webp";
 
 const BehanceIcon = ({ className }) => (
     <svg className={className} viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -25,6 +25,8 @@ const projects = [
         title: "ANIMIND",
         description: "A social sanctuary to catalog, review, and curate your personal anime odyssey.",
         image: animindImg,
+        imageWidth: 1600,
+        imageHeight: 1037,
         color: "#ba0000",
         link: "/work/animind",
         tags: ['UX Design', 'Front-end', 'UX Research'],
@@ -36,6 +38,8 @@ const projects = [
         description: "Bridging qualitative research with scalable AI operations as a UX Research Intern.",
         badge: "Internship Report",
         image: teamviewerCoverImg,
+        imageWidth: 1280,
+        imageHeight: 720,
         color: "#4361EE",
         link: "/work/teamviewer",
         tags: ['UX Research', 'AI Prompt Engineering', 'Heuristic Evaluation'],
@@ -46,6 +50,8 @@ const projects = [
         title: "VERITY",
         description: "The Dashboard for Quiet Luxury. An AI-driven decision engine for high-end fashion merchants.",
         image: verityImg,
+        imageWidth: 1600,
+        imageHeight: 1211,
         color: "#7B61FF",
         link: "/work/verity",
         tags: ['UX Design', 'SaaS Dashboard', 'AI'],
@@ -56,6 +62,8 @@ const projects = [
         title: "BREWQUEST",
         description: "25+ Interviews bridging the homebrewing community.",
         image: brewQuestImg,
+        imageWidth: 1600,
+        imageHeight: 1166,
         color: "#FFC107",
         link: "/work/brewquest",
         tags: ['UX Research', 'UX Design', 'Figma'],
@@ -66,6 +74,8 @@ const projects = [
         title: "RECY-PE",
         description: "AI algorithms optimizing recycled material sourcing.",
         image: recypeImg,
+        imageWidth: 1600,
+        imageHeight: 1019,
         color: "#8076A3",
         customButtons: [
             { label: "View Project", link: "https://www.behance.net/gallery/218546301/Recy-pe-AI-Solutions-for-Recyclers-(UX-Case-Study)", icon: ArrowUpRight }
@@ -79,6 +89,8 @@ const projects = [
         title: "MY WEBSITE",
         description: "A personal portfolio website that brings all my work together.",
         image: portfolioImg,
+        imageWidth: 1600,
+        imageHeight: 878,
         color: "#FFC107",
         customButtons: [
             { label: "View Code", link: "https://github.com/vaibhavsharma-2000/portfolio", icon: Github }
@@ -91,6 +103,8 @@ const projects = [
         title: "BAHN ASSIST",
         description: "Predictive delay alerts for DB station operators.",
         image: bahnAssistImg,
+        imageWidth: 1008,
+        imageHeight: 704,
         color: "#EF4444",
         customButtons: [
             { label: "View Project", link: "https://www.behance.net/gallery/208525545/DB-BahnAssist-(UX-Research-Wireframing-Prototyping)", icon: ArrowUpRight }
@@ -158,7 +172,10 @@ const ProjectCard = ({ project, prefersReducedMotion }) => {
                 <img
                     src={project.image}
                     alt={`${project.title} project thumbnail`}
+                    width={project.imageWidth}
+                    height={project.imageHeight}
                     loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className={`h-full w-full object-cover ${
                         prefersReducedMotion

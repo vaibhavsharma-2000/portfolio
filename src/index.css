@@ -9,6 +9,36 @@
 
   --color-brand: #ffc107;
   --color-dark: #0a0a0a;
+
+  /* Global keyboard focus ring tokens */
+  --focus-ring-color: #ffc107;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-offset-color: #0a0a0a;
+}
+
+@layer base {
+  :is(a, button, input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+/* Ensure ReactFlow attribution link meets 44x44px touch target minimum */
+.react-flow__attribution a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
 }
 
 html {

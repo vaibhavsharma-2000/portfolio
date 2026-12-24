@@ -17,31 +17,29 @@ const Hero = () => {
         }
     };
 
-    const fadeUpVariants = prefersReducedMotion
+    const entranceVariants = prefersReducedMotion
         ? {
-              hidden: { opacity: 1, y: 0 },
-              visible: { opacity: 1, y: 0 },
+              hidden: { y: 0 },
+              visible: { y: 0 },
           }
         : {
-              hidden: { opacity: 0, y: 16 },
+              hidden: { y: 14 },
               visible: {
-                  opacity: 1,
                   y: 0,
-                  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
               },
           };
 
     const containerVariants = prefersReducedMotion
         ? {
-              hidden: { opacity: 1 },
-              visible: { opacity: 1 },
+              hidden: {},
+              visible: {},
           }
         : {
-              hidden: { opacity: 0 },
+              hidden: {},
               visible: {
-                  opacity: 1,
                   transition: {
-                      staggerChildren: 0.08,
+                      staggerChildren: 0.06,
                   },
               },
           };
@@ -62,14 +60,14 @@ const Hero = () => {
                     className="flex flex-col items-center"
                 >
                     <motion.span
-                        variants={fadeUpVariants}
+                        variants={entranceVariants}
                         className="mb-5 inline-flex items-center rounded-full border border-brand/40 bg-brand/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand backdrop-blur-sm"
                     >
                         UX Designer &amp; Front-end Developer
                     </motion.span>
 
                     <motion.h1
-                        variants={fadeUpVariants}
+                        variants={entranceVariants}
                         className="font-serif text-5xl sm:text-6xl md:text-[4.25rem] font-semibold tracking-tight text-white leading-[1.05]"
                         aria-label="Vaibhav Sharma - UX Designer, Front-end Developer, and Product Manager"
                     >
@@ -77,7 +75,7 @@ const Hero = () => {
                     </motion.h1>
 
                     <motion.p
-                        variants={fadeUpVariants}
+                        variants={entranceVariants}
                         className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-stone-300 font-normal"
                     >
                         UX Designer &amp; Working Student at PwC Deutschland in Stuttgart. Designing
@@ -85,7 +83,7 @@ const Hero = () => {
                     </motion.p>
 
                     <motion.div
-                        variants={fadeUpVariants}
+                        variants={entranceVariants}
                         className="mt-7 flex flex-wrap items-center justify-center gap-3.5"
                     >
                         <a

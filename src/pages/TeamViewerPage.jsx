@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import BackToWorkLink from '../components/a11y/BackToWorkLink';
 import SEOHead from '../components/SEOHead';
 import { Hero } from '../components/teamviewer/Hero';
 import { BriefSection } from '../components/teamviewer/BriefSection';
@@ -52,12 +51,7 @@ const TEAMVIEWER_JSON_LD = {
 
 export default function TeamViewerPage() {
     return (
-        <motion.main
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="teamviewer-page bg-[#0a0a0a] min-h-screen text-white"
-        >
+        <main className="teamviewer-page bg-[#0a0a0a] min-h-screen text-white">
             <SEOHead
                 title="TeamViewer UX Research Internship — Case Study"
                 description="6-month UX Research Internship at TeamViewer GmbH. AI-driven feedback pipelines, prototype validation with Nielsen's Heuristics, a knowledge retrieval AI agent, and ODI-based user research. By Vaibhav Sharma."
@@ -69,23 +63,7 @@ export default function TeamViewerPage() {
             />
 
             {/* Navigation - Floating Back Button */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="fixed top-8 left-8 z-50"
-            >
-                <Link to="/#work">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
-                    </motion.button>
-                </Link>
-            </motion.div>
+            <BackToWorkLink />
 
             {/* Page Sections */}
             <article>
@@ -95,6 +73,6 @@ export default function TeamViewerPage() {
                 <ImpactSection />
                 <ReflectionSection />
             </article>
-        </motion.main>
+        </main>
     );
 }

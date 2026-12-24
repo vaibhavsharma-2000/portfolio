@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { Toaster } from 'sonner';
+import BackToWorkLink from '../components/a11y/BackToWorkLink';
 import SEOHead from '../components/SEOHead';
 import { Hero } from '../components/verity/Hero';
 import { ProblemSection } from '../components/verity/ProblemSection';
@@ -34,12 +33,7 @@ const VERITY_JSON_LD = {
 
 export default function VerityPage() {
     return (
-        <motion.main
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="verity-page bg-[#0a0a0a] min-h-screen text-white"
-        >
+        <main className="verity-page bg-[#0a0a0a] min-h-screen text-white">
             <SEOHead
                 title="Verity — AI-Driven SaaS Dashboard UX Case Study"
                 description="UX case study for Verity, an AI-driven decision engine and SaaS dashboard designed for high-end fashion merchants. Featuring user research, interactive prototypes, and design system development."
@@ -63,23 +57,7 @@ export default function VerityPage() {
             />
 
             {/* Back button */}
-            <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="fixed top-8 left-8 z-50"
-            >
-                <Link to="/#work">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
-                    >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
-                    </motion.button>
-                </Link>
-            </motion.div>
+            <BackToWorkLink />
 
             {/* Page Sections */}
             <article>
@@ -139,7 +117,7 @@ export default function VerityPage() {
                     VERITY — Designed by Vaibhav Sharma · 2026
                 </p>
             </div>
-        </motion.main>
+        </main>
     );
 }
 

@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { Mail, Linkedin, Github, MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
-import siteLogo from '../assets/Vaibhav Portfolio Logo.png';
+import siteLogo from '../assets/Vaibhav Portfolio Logo.webp';
+import { IconLink } from './a11y/IconLink';
 
 const Footer = () => {
     const [tooltipOpen, setTooltipOpen] = useState(false);
@@ -10,17 +11,20 @@ const Footer = () => {
         {
             icon: <Linkedin size={24} />,
             url: "https://linkedin.com/in/vaibhavsharma2000",
-            label: "LinkedIn"
+            label: "LinkedIn",
+            ariaLabel: "Visit LinkedIn profile"
         },
         {
             icon: <Github size={24} strokeWidth={2.5} />,
             url: "https://github.com/vaibhavsharma-2000",
-            label: "GitHub"
+            label: "GitHub",
+            ariaLabel: "Visit GitHub profile"
         },
         {
             icon: <span className="font-serif text-xl font-bold">Be</span>,
             url: "https://behance.net/vaibhavsharma2000",
-            label: "Behance"
+            label: "Behance",
+            ariaLabel: "Be, visit Behance profile"
         },
     ];
 
@@ -67,13 +71,13 @@ const Footer = () => {
                                 transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
                             />
                             Contact me
-                            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                         </motion.a>
 
                         {/* Email */}
                         <a
                             href="mailto:vb.vaibhav99@gmail.com"
-                            className="text-base md:text-lg font-sans text-neutral-500 hover:text-brand transition-colors flex items-center gap-3"
+                            className="min-h-11 py-2 text-base md:text-lg font-sans text-neutral-500 hover:text-brand transition-colors inline-flex items-center gap-3 rounded-md"
                             aria-label="Send email to vb.vaibhav99@gmail.com"
                         >
                             <Mail size={18} aria-hidden="true" /> vb.vaibhav99@gmail.com
@@ -85,7 +89,8 @@ const Footer = () => {
                         {/* Logo with tooltip */}
                         <div className="mb-4 md:mb-0">
                             <button
-                                className="relative group cursor-help text-left outline-none"
+                                type="button"
+                                className="relative group cursor-help text-left rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                                 onClick={() => setTooltipOpen(!tooltipOpen)}
                                 onBlur={() => setTooltipOpen(false)}
                             >
@@ -94,6 +99,10 @@ const Footer = () => {
                                     whileInView={{ opacity: 1, scale: 1 }}
                                     src={siteLogo}
                                     alt="Vaibhav Sharma Logo"
+                                    width={128}
+                                    height={128}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="w-16 h-16 rounded-[4px] object-cover border border-white/10 transition-colors duration-300 group-hover:border-white/20 group-focus:border-white/20"
                                 />
 
@@ -109,7 +118,7 @@ const Footer = () => {
                                         {/* Triangle pointer — points UP toward logo */}
                                         <div className="absolute -top-1.5 left-6 w-3 h-3 bg-[#111] border-l border-t border-brand/20 rotate-45" />
                                         <p className="text-brand text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
-                                            <Sparkles size={12} />
+                                            <Sparkles size={12} aria-hidden="true" />
                                             Logo Design Rationale
                                         </p>
                                         <p className="text-white/70 text-xs leading-relaxed font-sans">
@@ -130,7 +139,7 @@ const Footer = () => {
                                         {/* Triangle pointer — points RIGHT toward logo */}
                                         <div className="absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 bg-[#111] border-r border-t border-brand/20 rotate-45" />
                                         <p className="text-brand text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
-                                            <Sparkles size={12} />
+                                            <Sparkles size={12} aria-hidden="true" />
                                             Logo Design Rationale
                                         </p>
                                         <p className="text-white/70 text-xs leading-relaxed font-sans">
@@ -146,17 +155,18 @@ const Footer = () => {
                         <div className="flex gap-6" role="list" aria-label="Social media links">
                             {socials.map((social, i) => (
                                 <div key={i} className="flex flex-col items-center gap-2 group" role="listitem">
-                                    <motion.a
+                                    <IconLink
+                                        as={motion.a}
                                         href={social.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         whileHover={{ y: -5, scale: 1.1 }}
                                         className="w-14 h-14 rounded-full bg-white/5 border border-white/10 text-white hover:text-brand hover:border-brand/50 transition-all flex items-center justify-center p-0"
-                                        aria-label={`Visit ${social.label} profile`}
+                                        label={social.ariaLabel}
                                         title={`${social.label} profile`}
                                     >
-                                        <span aria-hidden="true">{social.icon}</span>
-                                    </motion.a>
+                                        {social.icon}
+                                    </IconLink>
                                     <span className="text-xs text-neutral-500 font-sans tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -translate-y-1 group-hover:translate-y-0" aria-hidden="true">{social.label}</span>
                                 </div>
                             ))}
@@ -164,7 +174,7 @@ const Footer = () => {
                         <div className="text-right">
                             <p className="text-neutral-500 font-sans uppercase tracking-widest text-xs mb-2">Location</p>
                             <p className="text-white font-sans font-medium flex items-center gap-2 justify-end">
-                                <MapPin size={16} className="text-brand" /> Göppingen, Germany
+                                <MapPin size={16} className="text-brand" aria-hidden="true" /> Göppingen, Germany
                             </p>
                         </div>
                     </div>
