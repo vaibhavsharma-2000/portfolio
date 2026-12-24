@@ -6,21 +6,24 @@ const businessOutcomes = [
         stat: '15%',
         label: 'Lift in Net Margins',
         description: 'By surfacing hidden marketplace commissions and gateway fees in a real-time waterfall, merchants stopped scaling unprofitable ad campaigns.',
-        color: '#27F59F', // Capital Domain
+        textClass: 'text-status-success',
+        barClass: 'bg-status-success',
         icon: TrendingUp,
     },
     {
         stat: '30%',
         label: 'Drop in Margin Leak',
         description: 'Through correlating returns with specific couriers and customer profiles, merchants flagged transit damage and serial wardrobing loops within days.',
-        color: '#FF4D4D', // Fulfillment Domain
+        textClass: 'text-status-danger',
+        barClass: 'bg-status-danger',
         icon: Shield,
     },
     {
         stat: '25%',
         label: 'Higher VIP Retention',
         description: 'Replacing generic email blasts with proactive, AI-triggered alerts for VIP milestones turned passive customer data into high-converting outreach.',
-        color: '#7B61FF', // Relations Domain
+        textClass: 'text-accent-text',
+        barClass: 'bg-accent-fill',
         icon: Star,
     },
 ];
@@ -30,21 +33,24 @@ const uxOutcomes = [
         stat: '30s',
         label: 'Decision Time Slashed',
         description: "Replacing 4 dispersed Shopify/Ad dashboards with a single 'True Profit' waterfall allowed merchants to authorize daily budgets instantly.",
-        color: '#3B82F6', // Intelligence / Blue
+        textClass: 'text-status-info',
+        barClass: 'bg-status-info',
         icon: Clock,
     },
     {
         stat: '100%',
         label: 'Zero-Click Discovery',
         description: 'The anticipatory intelligence layer surfaces anomalous return spikes automatically, eliminating the need to dig through complex filter trees.',
-        color: '#F59E0B', // Amber
+        textClass: 'text-status-warning',
+        barClass: 'bg-status-warning',
         icon: Sparkles,
     },
     {
         stat: 'Daily',
         label: 'Proactive Engagement',
         description: 'Clienteling shifted from end-of-month manual segmentation to daily automated triggers, completely transforming VIP customer interactions.',
-        color: '#ec4899', // Pink
+        textClass: 'text-accent-text',
+        barClass: 'bg-accent-fill',
         icon: Bell,
     },
 ];
@@ -57,53 +63,33 @@ const OutcomeCard = ({ outcome, delay }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay, duration: 0.7 }}
-            className="verity-card-dark p-8 group hover:scale-[1.02] transition-transform duration-500 cursor-default"
-            style={{ borderColor: `${outcome.color}12` }}
+            className="verity-card-dark p-8 group hover:border-border-strong transition-colors duration-300 cursor-default relative overflow-hidden"
         >
-            {/* Subtle top border glow on hover */}
-            <div
-                className="absolute top-0 left-0 right-0 h-[2px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{ background: `linear-gradient(90deg, ${outcome.color}, transparent)` }}
-            />
+            {/* Subtle top hairline accent on hover */}
+            <div className={`absolute top-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${outcome.barClass}`} />
 
-            {/* Dynamic SVG Icon */}
-            <div className="relative mb-8 w-12 h-12 flex items-center justify-center rounded-[14px] bg-white/[0.03] border border-white/10 group-hover:scale-110 group-hover:border-white/20 transition-all duration-500 origin-left">
-                <div
-                    className="absolute inset-0 rounded-[14px] blur-[8px] opacity-0 group-hover:opacity-30 transition-opacity duration-500"
-                    style={{ backgroundColor: outcome.color }}
-                />
-                {Icon && <Icon size={22} style={{ color: outcome.color }} className="relative z-10" />}
+            {/* Icon */}
+            <div className="relative mb-8 w-12 h-12 flex items-center justify-center rounded-xl bg-surface-elevated border border-border-hairline group-hover:border-border-strong transition-colors duration-300">
+                {Icon && <Icon size={22} className={outcome.textClass} />}
             </div>
 
             <div className="mb-4">
-                <span
-                    className="font-mono text-5xl font-bold block leading-none"
-                    style={{ color: outcome.color }}
-                >
+                <span className={`font-mono text-5xl font-bold block leading-none ${outcome.textClass}`}>
                     {outcome.stat}
                 </span>
-                <p className="text-white/90 font-bold text-base mt-2 leading-tight uppercase tracking-wide">
+                <p className="text-text-primary font-bold text-base mt-2 leading-tight uppercase tracking-wide">
                     {outcome.label}
                 </p>
             </div>
 
-            <p className="text-white/40 text-sm leading-relaxed">{outcome.description}</p>
+            <p className="text-text-secondary text-sm leading-relaxed">{outcome.description}</p>
         </motion.div>
     );
 };
 
 export function OutcomeSection() {
     return (
-        <section className="py-32 px-8 md:px-20 bg-[#0a0a0a] relative overflow-hidden">
-            {/* Background pattern */}
-            <div
-                className="absolute inset-0 opacity-[0.015]"
-                style={{
-                    backgroundImage: 'radial-gradient(circle, rgba(123,97,255,0.8) 1px, transparent 1px)',
-                    backgroundSize: '40px 40px',
-                }}
-            />
-
+        <section className="py-32 px-8 md:px-20 bg-canvas relative overflow-hidden">
             <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
                 {/* Phase 04 Label */}
                 <motion.div
@@ -112,9 +98,9 @@ export function OutcomeSection() {
                     viewport={{ once: true }}
                     className="flex items-center gap-3 mb-6 justify-center"
                 >
-                    <div className="w-8 h-[1px] bg-[#27F59F]" />
-                    <span className="text-[#27F59F] font-bold tracking-[0.3em] uppercase text-xs">Phase 04 — Deliver</span>
-                    <div className="w-8 h-[1px] bg-[#27F59F]" />
+                    <div className="w-8 h-[1px] bg-status-success" />
+                    <span className="text-status-success font-bold tracking-[0.3em] uppercase text-xs">Phase 04 — Deliver</span>
+                    <div className="w-8 h-[1px] bg-status-success" />
                 </motion.div>
 
                 {/* Heading */}
@@ -122,7 +108,7 @@ export function OutcomeSection() {
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="font-serif text-4xl md:text-6xl leading-tight mb-4 text-center"
+                    className="font-serif text-4xl md:text-6xl leading-tight mb-4 text-center text-text-primary"
                 >
                     Outcomes.
                 </motion.h2>
@@ -132,7 +118,7 @@ export function OutcomeSection() {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
-                    className="text-white/40 text-lg mb-20 max-w-2xl leading-relaxed mx-auto text-center"
+                    className="text-text-secondary text-lg mb-20 max-w-2xl leading-relaxed mx-auto text-center"
                 >
                     Measured against the three Jobs to Be Done that defined the design brief.
                 </motion.p>
@@ -145,8 +131,8 @@ export function OutcomeSection() {
                         viewport={{ once: true }}
                         className="flex items-center gap-3 mb-8 w-full justify-start md:justify-center"
                     >
-                        <span className="text-white/50 font-bold tracking-[0.2em] uppercase text-xs">Business Impact</span>
-                        <div className="h-[1px] flex-1 md:flex-none md:w-32 bg-white/10" />
+                        <span className="text-text-muted font-bold tracking-[0.2em] uppercase text-xs">Business Impact</span>
+                        <div className="h-[1px] flex-1 md:flex-none md:w-32 bg-border-hairline" />
                     </motion.div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
@@ -164,8 +150,8 @@ export function OutcomeSection() {
                         viewport={{ once: true }}
                         className="flex items-center gap-3 mb-8 w-full justify-start md:justify-center"
                     >
-                        <span className="text-white/50 font-bold tracking-[0.2em] uppercase text-xs">UX Impact</span>
-                        <div className="h-[1px] flex-1 md:flex-none md:w-32 bg-white/10" />
+                        <span className="text-text-muted font-bold tracking-[0.2em] uppercase text-xs">UX Impact</span>
+                        <div className="h-[1px] flex-1 md:flex-none md:w-32 bg-border-hairline" />
                     </motion.div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
@@ -174,7 +160,6 @@ export function OutcomeSection() {
                         ))}
                     </div>
                 </div>
-
             </div>
         </section>
     );

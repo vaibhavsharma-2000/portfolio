@@ -1,5 +1,5 @@
-import { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
 // Import local assets
@@ -19,15 +19,14 @@ const BehanceIcon = ({ className }) => (
     </svg>
 );
 
-
-
 const projects = [
     {
         id: 4,
         title: "ANIMIND",
         description: "A social sanctuary to catalog, review, and curate your personal anime odyssey.",
         image: animindImg,
-        color: "#ba0000",
+        dotClass: "bg-status-danger",
+        tagClass: "border-status-danger/40 text-status-danger",
         link: "/work/animind",
         tags: ['UX Design', 'Front-end', 'UX Research'],
         category: "UX & Engineering",
@@ -38,7 +37,8 @@ const projects = [
         description: "Bridging qualitative research with scalable AI operations as a UX Research Intern.",
         badge: "Internship Report",
         image: teamviewerCoverImg,
-        color: "#4361EE",
+        dotClass: "bg-status-info",
+        tagClass: "border-status-info/40 text-status-info",
         link: "/work/teamviewer",
         tags: ['UX Research', 'AI Prompt Engineering', 'Heuristic Evaluation'],
         category: "UX Research",
@@ -48,7 +48,8 @@ const projects = [
         title: "VERITY",
         description: "The Dashboard for Quiet Luxury. An AI-driven decision engine for high-end fashion merchants.",
         image: verityImg,
-        color: "#7B61FF",
+        dotClass: "bg-status-info",
+        tagClass: "border-status-info/40 text-status-info",
         link: "/work/verity",
         tags: ['UX Design', 'SaaS Dashboard', 'AI'],
         category: "Full-Stack Design",
@@ -58,7 +59,8 @@ const projects = [
         title: "BREWQUEST",
         description: "25+ Interviews bridging the homebrewing community.",
         image: brewQuestImg,
-        color: "#FFC107",
+        dotClass: "bg-accent-fill",
+        tagClass: "border-accent-border text-accent-text",
         link: "/work/brewquest",
         tags: ['UX Research', 'UX Design', 'Figma'],
         category: "UX Research",
@@ -68,7 +70,8 @@ const projects = [
         title: "RECY-PE",
         description: "AI algorithms optimizing recycled material sourcing.",
         image: recypeImg,
-        color: "#8076A3",
+        dotClass: "bg-status-success",
+        tagClass: "border-status-success/40 text-status-success",
         customButtons: [
             { label: "View Project", link: "https://www.behance.net/gallery/218546301/Recy-pe-AI-Solutions-for-Recyclers-(UX-Case-Study)", icon: ArrowUpRight }
         ],
@@ -81,7 +84,8 @@ const projects = [
         title: "MY WEBSITE",
         description: "A personal portfolio website that brings all my work together.",
         image: portfolioImg,
-        color: "#FFC107",
+        dotClass: "bg-accent-fill",
+        tagClass: "border-accent-border text-accent-text",
         customButtons: [
             { label: "View Code", link: "https://github.com/vaibhavsharma-2000/portfolio", icon: Github }
         ],
@@ -93,7 +97,8 @@ const projects = [
         title: "BAHN ASSIST",
         description: "Predictive delay alerts for DB station operators.",
         image: bahnAssistImg,
-        color: "#EF4444",
+        dotClass: "bg-status-danger",
+        tagClass: "border-status-danger/40 text-status-danger",
         customButtons: [
             { label: "View Project", link: "https://www.behance.net/gallery/208525545/DB-BahnAssist-(UX-Research-Wireframing-Prototyping)", icon: ArrowUpRight }
         ],
@@ -148,7 +153,7 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
                 opacity: visibility,
                 transformOrigin: "center center",
             }}
-            className="absolute inset-0 flex flex-col justify-end overflow-hidden rounded-3xl border border-white/10 bg-[#141414] shadow-2xl"
+            className="absolute inset-0 flex flex-col justify-end overflow-hidden rounded-3xl border border-border-hairline bg-surface shadow-elevation-lg"
         >
             {/* Image Wrapper - Centered and Contained */}
             <div className="absolute inset-0 p-8 md:p-12 lg:p-16 flex items-center justify-center">
@@ -157,18 +162,18 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
                     alt={project.title}
                     loading="lazy"
                     draggable={false}
-                    className="max-w-full max-h-full object-contain rounded-xl shadow-2xl"
+                    className="max-w-full max-h-full object-contain rounded-xl shadow-elevation-md"
                 />
             </div>
 
             {/* Bottom Gradient for text readability */}
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-canvas via-canvas/85 to-transparent pointer-events-none" />
 
             {/* Behance Badge */}
             {project.platform === "behance" && (
                 <div className="absolute top-5 right-5 z-20">
-                    <div className="bg-black/50 backdrop-blur-md p-2 rounded-full border border-white/20 shadow-lg">
-                        <BehanceIcon className="w-5 h-5 text-white" />
+                    <div className="bg-surface-elevated/90 backdrop-blur-md p-2 rounded-full border border-border-strong shadow-elevation-sm">
+                        <BehanceIcon className="w-5 h-5 text-text-primary" />
                     </div>
                 </div>
             )}
@@ -176,9 +181,9 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
             {/* Custom Badge */}
             {project.badge && (
                 <div className="absolute top-5 right-5 md:top-6 md:right-6 z-20">
-                    <div className="bg-black/40 backdrop-blur-md px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/10 flex items-center shadow-xl">
-                        <div className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full mr-2" style={{ backgroundColor: project.color }} />
-                        <span className="text-[8px] md:text-[9px] font-bold text-white/80 uppercase tracking-widest">
+                    <div className="bg-surface-elevated/90 backdrop-blur-md px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-border-strong flex items-center shadow-elevation-sm">
+                        <div className={`w-1 h-1 md:w-1.5 md:h-1.5 rounded-full mr-2 ${project.dotClass}`} />
+                        <span className="text-[8px] md:text-[9px] font-bold text-text-primary uppercase tracking-widest">
                             {project.badge}
                         </span>
                     </div>
@@ -188,15 +193,13 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
             {/* Card Content */}
             <div className="relative z-20 flex flex-col md:flex-row w-full items-end justify-between p-6 md:p-10 lg:p-12 gap-6">
                 <div className="flex-1">
-
-
                     {/* Title */}
-                    <h3 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-2 leading-tight">
+                    <h3 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-text-primary mb-2 leading-tight">
                         {project.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-white/60 text-sm md:text-base max-w-md leading-relaxed hidden md:block">
+                    <p className="text-text-secondary text-sm md:text-base max-w-md leading-relaxed hidden md:block">
                         {project.description}
                     </p>
 
@@ -205,8 +208,7 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
                         {project.tags.map((tag, i) => (
                             <span
                                 key={i}
-                                style={{ borderColor: `${project.color}50`, color: `${project.color}` }}
-                                className="px-3 py-1 text-[8px] md:text-[9px] font-bold uppercase tracking-widest border rounded-full bg-black/30 backdrop-blur-sm"
+                                className={`px-3 py-1 text-[8px] md:text-[9px] font-bold uppercase tracking-widest border rounded-full bg-surface-elevated/90 backdrop-blur-sm ${project.tagClass}`}
                             >
                                 {tag}
                             </span>
@@ -218,7 +220,7 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
                 <a
                     href={getLink()}
                     {...linkProps}
-                    className="group/btn flex items-center gap-3 rounded-full bg-white px-6 md:px-8 py-3 md:py-4 text-sm font-bold text-black uppercase tracking-wider transition-all hover:bg-brand hover:scale-105 hover:shadow-[0_0_25px_rgba(255,193,7,0.3)] shrink-0"
+                    className="group/btn flex items-center gap-3 rounded-full bg-text-primary px-6 md:px-8 py-3 md:py-4 text-sm font-bold text-canvas uppercase tracking-wider transition-all hover:bg-accent-fill hover:text-accent-on-fill hover:scale-105 shadow-elevation-md shrink-0"
                     aria-label={`${project.customButtons ? project.customButtons[0].label : "Explore Case Study"} — ${project.title}`}
                 >
                     {project.customButtons ? project.customButtons[0].label : "Explore Case Study"}
@@ -226,6 +228,32 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
                 </a>
             </div>
         </motion.div>
+    );
+};
+
+/* ─── Progress Indicator Dot ─── */
+const ProgressDot = ({ index, total, scrollYProgress }) => {
+    const gapFraction = 0.03;
+    const usablePerCard = (1 - gapFraction * (total - 1)) / total;
+    const start = index * (usablePerCard + gapFraction);
+    const end = start + usablePerCard;
+
+    const opacity = useTransform(
+        scrollYProgress,
+        [start - 0.01, start + 0.02, end - 0.02, end + 0.01],
+        [0.2, 1, 1, 0.2]
+    );
+    const scale = useTransform(
+        scrollYProgress,
+        [start - 0.01, start + 0.02, end - 0.02, end + 0.01],
+        [0.5, 1, 1, 0.5]
+    );
+
+    return (
+        <motion.div
+            style={{ opacity, scale }}
+            className="w-2 h-2 rounded-full bg-accent-fill"
+        />
     );
 };
 
@@ -238,20 +266,15 @@ export default function WorkCarousel() {
         offset: ["start start", "end end"],
     });
 
-
-
     return (
         <section
             ref={containerRef}
             id="work"
-            className="relative bg-[#0a0a0a]"
+            className="relative bg-canvas"
             style={{ height: `${(projects.length + 1) * 100}vh` }}
         >
             {/* The Sticky Viewport — locks to screen while user scrolls */}
             <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
-
-
-
                 {/* Section Header */}
                 <div className="absolute top-0 w-full z-30 pointer-events-none">
                     <SectionHeader title="Work & Projects" />
@@ -275,32 +298,14 @@ export default function WorkCarousel() {
 
                 {/* Progress Indicator */}
                 <div className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 flex flex-col gap-2.5 z-30">
-                    {projects.map((project, index) => {
-                        const total = projects.length;
-                        const gapFraction = 0.03;
-                        const usablePerCard = (1 - gapFraction * (total - 1)) / total;
-                        const start = index * (usablePerCard + gapFraction);
-                        const end = start + usablePerCard;
-
-                        return (
-                            <motion.div
-                                key={project.id}
-                                style={{
-                                    opacity: useTransform(
-                                        scrollYProgress,
-                                        [start - 0.01, start + 0.02, end - 0.02, end + 0.01],
-                                        [0.2, 1, 1, 0.2]
-                                    ),
-                                    scale: useTransform(
-                                        scrollYProgress,
-                                        [start - 0.01, start + 0.02, end - 0.02, end + 0.01],
-                                        [0.5, 1, 1, 0.5]
-                                    ),
-                                }}
-                                className="w-2 h-2 rounded-full bg-brand"
-                            />
-                        );
-                    })}
+                    {projects.map((project, index) => (
+                        <ProgressDot
+                            key={project.id}
+                            index={index}
+                            total={projects.length}
+                            scrollYProgress={scrollYProgress}
+                        />
+                    ))}
                 </div>
             </div>
         </section>

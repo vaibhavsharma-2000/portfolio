@@ -3,27 +3,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon } from 'lucide-react';
 
 const tokens = [
-    { label: 'Background', dark: '#121212', light: '#F5F5F7' },
-    { label: 'Card', dark: '#1E1E1E', light: '#FFFFFF' },
-    { label: 'Accent', dark: '#7B61FF', light: '#7B61FF' },
-    { label: 'Success', dark: '#27F59F', light: '#16A085' },
-    { label: 'Alert', dark: '#FF4D4D', light: '#E53E3E' },
+    { label: 'Background', darkClass: 'bg-canvas', darkCode: 'bg-canvas', lightClass: 'bg-zinc-100', lightCode: 'bg-zinc-100' },
+    { label: 'Card', darkClass: 'bg-surface-elevated', darkCode: 'bg-surface-elevated', lightClass: 'bg-white', lightCode: 'bg-white' },
+    { label: 'Accent', darkClass: 'bg-accent-fill', darkCode: 'bg-accent-fill', lightClass: 'bg-accent-fill', lightCode: 'bg-accent-fill' },
+    { label: 'Success', darkClass: 'bg-status-success', darkCode: 'bg-status-success', lightClass: 'bg-emerald-700', lightCode: 'bg-emerald-700' },
+    { label: 'Alert', darkClass: 'bg-status-danger', darkCode: 'bg-status-danger', lightClass: 'bg-red-700', lightCode: 'bg-red-700' },
 ];
 
 export function DesignSystemSection() {
     const [isDark, setIsDark] = useState(true);
 
-    const bg = isDark ? '#121212' : '#F5F5F7';
-    const cardBg = isDark ? '#1E1E1E' : '#FFFFFF';
-    const textPrimary = isDark ? '#FFFFFF' : '#1A1A1A';
-    const textMuted = isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)';
-    const borderColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
-    const cardShadow = isDark
-        ? 'inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 32px rgba(0,0,0,0.3)'
-        : '0 8px 30px rgba(0,0,0,0.08)';
-
     return (
-        <section className="py-32 px-8 md:px-20 bg-[#0a0a0a] relative overflow-hidden">
+        <section className="py-32 px-8 md:px-20 bg-canvas relative overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 {/* Label */}
                 <motion.div
@@ -32,15 +23,15 @@ export function DesignSystemSection() {
                     viewport={{ once: true }}
                     className="flex items-center gap-3 mb-6"
                 >
-                    <div className="w-8 h-[1px] bg-[#F59E0B]" />
-                    <span className="text-[#F59E0B] font-bold tracking-[0.3em] uppercase text-xs">Design System</span>
+                    <div className="w-8 h-[1px] bg-status-warning" />
+                    <span className="text-status-warning font-bold tracking-[0.3em] uppercase text-xs">Design System</span>
                 </motion.div>
 
                 <motion.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="font-serif text-4xl md:text-6xl leading-tight mb-4"
+                    className="font-serif text-4xl md:text-6xl leading-tight mb-4 text-text-primary"
                 >
                     Adaptive by Design.
                 </motion.h2>
@@ -50,7 +41,7 @@ export function DesignSystemSection() {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
-                    className="text-white/40 text-lg mb-16 max-w-2xl leading-relaxed"
+                    className="text-text-secondary text-lg mb-16 max-w-2xl leading-relaxed"
                 >
                     VERITY ships with a dual-mode system: a deep dark UI built for focus, and a clean light UI for daytime business review. Both modes are fully built in Figma with component-level overrides.
                 </motion.p>
@@ -67,8 +58,8 @@ export function DesignSystemSection() {
                             <button
                                 onClick={() => setIsDark(true)}
                                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${isDark
-                                    ? 'bg-[#7B61FF] text-white shadow-[0_0_20px_rgba(123,97,255,0.4)]'
-                                    : 'bg-white/5 text-white/40 hover:bg-white/10'
+                                    ? 'bg-accent-fill text-accent-on-fill shadow-elevation-sm'
+                                    : 'bg-surface-elevated text-text-muted border border-border-hairline hover:bg-surface-hover hover:text-text-primary'
                                     }`}
                             >
                                 <Moon size={15} />
@@ -77,8 +68,8 @@ export function DesignSystemSection() {
                             <button
                                 onClick={() => setIsDark(false)}
                                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${!isDark
-                                    ? 'bg-[#7B61FF] text-white shadow-[0_0_20px_rgba(123,97,255,0.4)]'
-                                    : 'bg-white/5 text-white/40 hover:bg-white/10'
+                                    ? 'bg-accent-fill text-accent-on-fill shadow-elevation-sm'
+                                    : 'bg-surface-elevated text-text-muted border border-border-hairline hover:bg-surface-hover hover:text-text-primary'
                                     }`}
                             >
                                 <Sun size={15} />
@@ -94,79 +85,79 @@ export function DesignSystemSection() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.97 }}
                                 transition={{ duration: 0.3 }}
-                                className="rounded-2xl overflow-hidden"
-                                style={{ background: bg, padding: '24px' }}
+                                className={`rounded-2xl overflow-hidden p-6 border ${isDark
+                                    ? 'bg-surface border-border-hairline'
+                                    : 'bg-zinc-100 border-zinc-200'
+                                    }`}
                             >
                                 {/* Mini dashboard card */}
                                 <div
-                                    className="rounded-2xl p-5 mb-4"
-                                    style={{
-                                        background: cardBg,
-                                        border: `1px solid ${borderColor}`,
-                                        boxShadow: cardShadow,
-                                    }}
+                                    className={`rounded-2xl p-5 mb-4 border ${isDark
+                                        ? 'bg-surface-elevated border-border-hairline shadow-elevation-md'
+                                        : 'bg-white border-zinc-200 shadow-sm'
+                                        }`}
                                 >
-                                    <p className="text-[10px] uppercase tracking-widest font-bold mb-3" style={{ color: textMuted }}>
+                                    <p className={`text-[10px] uppercase tracking-widest font-bold mb-3 ${isDark ? 'text-text-muted' : 'text-zinc-600'}`}>
                                         True Profit Card
                                     </p>
-                                    <p className="font-mono text-2xl font-bold mb-1" style={{ color: '#27F59F' }}>
+                                    <p className={`font-mono text-2xl font-bold mb-1 ${isDark ? 'text-status-success' : 'text-emerald-700'}`}>
                                         €33,000
                                     </p>
-                                    <p className="text-xs" style={{ color: textMuted }}>Net profit after all deductions</p>
-                                    <div className="mt-4 h-1.5 rounded-full overflow-hidden" style={{ background: isDark ? '#2A2A2A' : '#E5E5E5' }}>
-                                        <div className="h-full rounded-full" style={{ width: '33%', background: '#27F59F' }} />
+                                    <p className={`text-xs ${isDark ? 'text-text-muted' : 'text-zinc-600'}`}>Net profit after all deductions</p>
+                                    <div className={`mt-4 h-1.5 rounded-full overflow-hidden ${isDark ? 'bg-surface-hover' : 'bg-zinc-200'}`}>
+                                        <div className={`h-full rounded-full ${isDark ? 'bg-status-success' : 'bg-emerald-700'}`} style={{ width: '33%' }} />
                                     </div>
                                 </div>
 
                                 {/* Sidebar pill preview */}
                                 <div className="flex items-center gap-3">
                                     <div
-                                        className="w-10 rounded-2xl flex flex-col items-center py-3 gap-3"
-                                        style={{
-                                            background: cardBg,
-                                            border: `1px solid ${borderColor}`,
-                                            boxShadow: cardShadow,
-                                        }}
+                                        className={`w-10 rounded-2xl flex flex-col items-center py-3 gap-3 border ${isDark
+                                            ? 'bg-surface-elevated border-border-hairline shadow-elevation-sm'
+                                            : 'bg-white border-zinc-200 shadow-sm'
+                                            }`}
                                     >
                                         {[0, 1, 2, 3].map((j) => (
                                             <div
                                                 key={j}
-                                                className="w-4 h-4 rounded-md"
-                                                style={{ background: j === 0 ? '#7B61FF' : isDark ? '#2A2A2A' : '#E5E5E5' }}
+                                                className={`w-4 h-4 rounded-md ${j === 0
+                                                    ? 'bg-accent-fill'
+                                                    : isDark ? 'bg-surface-hover' : 'bg-zinc-200'
+                                                    }`}
                                             />
                                         ))}
                                     </div>
                                     <div className="flex-1 space-y-2">
-                                        <div className="rounded-xl p-3" style={{ background: cardBg, border: `1px solid ${borderColor}` }}>
-                                            <p className="text-[9px] font-bold uppercase tracking-wider" style={{ color: '#FF4D4D' }}>Marketplace Fees</p>
-                                            <p className="font-mono text-sm font-bold" style={{ color: '#FF4D4D' }}>-€2,100</p>
+                                        <div className={`rounded-xl p-3 border ${isDark ? 'bg-surface-elevated border-border-hairline' : 'bg-white border-zinc-200'}`}>
+                                            <p className={`text-[9px] font-bold uppercase tracking-wider ${isDark ? 'text-status-danger' : 'text-red-700'}`}>Marketplace Fees</p>
+                                            <p className={`font-mono text-sm font-bold ${isDark ? 'text-status-danger' : 'text-red-700'}`}>-€2,100</p>
                                         </div>
-                                        <div className="rounded-xl p-3" style={{ background: cardBg, border: `1px solid ${borderColor}` }}>
-                                            <p className="text-[9px] font-bold uppercase tracking-wider" style={{ color: textMuted }}>Return Rate</p>
-                                            <p className="font-mono text-sm font-bold" style={{ color: textPrimary }}>12.4%</p>
+                                        <div className={`rounded-xl p-3 border ${isDark ? 'bg-surface-elevated border-border-hairline' : 'bg-white border-zinc-200'}`}>
+                                            <p className={`text-[9px] font-bold uppercase tracking-wider ${isDark ? 'text-text-muted' : 'text-zinc-600'}`}>Return Rate</p>
+                                            <p className={`font-mono text-sm font-bold ${isDark ? 'text-text-primary' : 'text-zinc-900'}`}>12.4%</p>
                                         </div>
                                     </div>
                                 </div>
 
-                                <p className="mt-4 text-center text-[9px] uppercase tracking-widest font-bold" style={{ color: textMuted }}>
+                                <p className={`mt-4 text-center text-[9px] uppercase tracking-widest font-bold ${isDark ? 'text-text-muted' : 'text-zinc-600'}`}>
                                     {isDark ? '— Dark Mode —' : '— Light Mode —'}
                                 </p>
                             </motion.div>
                         </AnimatePresence>
 
-                        {/* Effect specs — moved here to balance column heights */}
+                        {/* Effect specs */}
                         <div className="mt-8">
-                            <p className="text-s font-bold uppercase tracking-widest text-white/30 mb-4">Visual Effects</p>
+                            <p className="text-xs font-bold uppercase tracking-widest text-text-muted mb-4">Visual Effects</p>
                             <div className="space-y-2">
                                 {[
-                                    { mode: 'Dark', name: 'Glassmorphism Cards', spec: 'backdrop-filter: blur(20px) · border: 1px rgba(255,255,255,0.08)' },
-                                    { mode: 'Light', name: 'Flat + Drop Shadow', spec: 'box-shadow: 0 8px 30px rgba(0,0,0,0.08) · no blur' },
+                                    { mode: 'Dark', name: 'Elevated Surface Cards', spec: 'surface elevation · 1px hairline border · crisp contrast' },
+                                    { mode: 'Light', name: 'Flat + Drop Shadow', spec: 'subtle elevation shadow · crisp zinc hairline border' },
                                 ].map((fx, i) => (
-                                    <div key={i} className="flex gap-3 p-3 bg-white/3 rounded-xl border border-white/5">
-                                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#7B61FF] shrink-0 mt-0.5 w-10">{fx.mode}</span>
+                                    <div key={i} className="flex gap-3 p-3 bg-surface rounded-xl border border-border-hairline">
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-accent-text shrink-0 mt-0.5 w-10">{fx.mode}</span>
                                         <div>
-                                            <p className="text-white/60 text-sm font-medium">{fx.name}</p>
-                                            <p className="text-white/25 text-[10px] leading-relaxed">{fx.spec}</p>
+                                            <p className="text-text-primary text-sm font-medium">{fx.name}</p>
+                                            <p className="text-text-muted text-[11px] leading-relaxed">{fx.spec}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -183,25 +174,23 @@ export function DesignSystemSection() {
                     >
                         {/* Color tokens */}
                         <div>
-                            <p className="text-s font-bold uppercase tracking-widest text-white/30 mb-4">Color Tokens</p>
+                            <p className="text-xs font-bold uppercase tracking-widest text-text-muted mb-4">Color Tokens</p>
                             <div className="space-y-3">
                                 {tokens.map((token, i) => (
                                     <div key={i} className="flex items-center gap-4">
                                         <div className="flex gap-2">
                                             <div
-                                                className="w-12 h-12 rounded-lg border border-white/10"
-                                                style={{ backgroundColor: token.dark }}
-                                                title={`Dark: ${token.dark}`}
+                                                className={`w-12 h-12 rounded-lg border border-border-strong ${token.darkClass}`}
+                                                title={`Dark: ${token.darkCode}`}
                                             />
                                             <div
-                                                className="w-12 h-12 rounded-lg border border-white/10"
-                                                style={{ backgroundColor: token.light }}
-                                                title={`Light: ${token.light}`}
+                                                className={`w-12 h-12 rounded-lg border border-border-strong ${token.lightClass}`}
+                                                title={`Light: ${token.lightCode}`}
                                             />
                                         </div>
                                         <div>
-                                            <p className="text-white/70 text-sm font-medium">{token.label}</p>
-                                            <p className="text-white/25 text-[10px] font-mono">{isDark ? token.dark : token.light}</p>
+                                            <p className="text-text-primary text-sm font-medium">{token.label}</p>
+                                            <p className="text-text-muted text-xs font-mono">{isDark ? token.darkCode : token.lightCode}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -210,48 +199,48 @@ export function DesignSystemSection() {
 
                         {/* Typography */}
                         <div>
-                            <p className="text-s font-bold uppercase tracking-widest text-white/30 mb-4 pt-10">Typography</p>
+                            <p className="text-xs font-bold uppercase tracking-widest text-text-muted mb-4 pt-10">Typography</p>
                             <div className="space-y-4">
                                 <div className="verity-card-dark p-6">
-                                    <div className="flex justify-between items-end mb-4 pb-4 border-b border-white/5">
+                                    <div className="flex justify-between items-end mb-4 pb-4 border-b border-border-hairline">
                                         <div>
-                                            <p className="font-sans text-3xl font-semibold text-white">SF Pro Display</p>
-                                            <p className="text-white/40 text-xs mt-1">Primary Face · Headings & UI</p>
+                                            <p className="font-sans text-3xl font-semibold text-text-primary">SF Pro Display</p>
+                                            <p className="text-text-muted text-xs mt-1">Primary Face · Headings & UI</p>
                                         </div>
                                         <div className="text-right">
-                                            <span className="px-2 py-1 bg-white/5 rounded text-[10px] text-white/50 font-mono">Aa</span>
+                                            <span className="px-2 py-1 bg-surface-elevated border border-border-hairline rounded text-xs text-text-secondary font-mono">Aa</span>
                                         </div>
                                     </div>
 
                                     {/* Type Scale Visual */}
                                     <div className="space-y-3">
                                         <div className="flex items-baseline justify-between group">
-                                            <p className="text-white/90 text-2xl font-bold">Headline 1</p>
-                                            <p className="text-white/20 text-[10px] font-mono group-hover:text-[#7B61FF] transition-colors">48px / Bold</p>
+                                            <p className="text-text-primary text-2xl font-bold">Headline 1</p>
+                                            <p className="text-text-muted text-xs font-mono group-hover:text-accent-text transition-colors">48px / Bold</p>
                                         </div>
                                         <div className="flex items-baseline justify-between group">
-                                            <p className="text-white/80 text-xl font-semibold">Headline 2</p>
-                                            <p className="text-white/20 text-[10px] font-mono group-hover:text-[#7B61FF] transition-colors">32px / Semibold</p>
+                                            <p className="text-text-primary text-xl font-semibold">Headline 2</p>
+                                            <p className="text-text-muted text-xs font-mono group-hover:text-accent-text transition-colors">32px / Semibold</p>
                                         </div>
                                         <div className="flex items-baseline justify-between group">
-                                            <p className="text-white/70 text-base">Body Text</p>
-                                            <p className="text-white/20 text-[10px] font-mono group-hover:text-[#7B61FF] transition-colors">16px / Regular</p>
+                                            <p className="text-text-secondary text-base">Body Text</p>
+                                            <p className="text-text-muted text-xs font-mono group-hover:text-accent-text transition-colors">16px / Regular</p>
                                         </div>
                                         <div className="flex items-baseline justify-between group">
-                                            <p className="text-white/50 text-xs uppercase tracking-widest font-bold">Caption / Label</p>
-                                            <p className="text-white/20 text-[10px] font-mono group-hover:text-[#7B61FF] transition-colors">12px / Bold / Caps</p>
+                                            <p className="text-text-secondary text-xs uppercase tracking-widest font-bold">Caption / Label</p>
+                                            <p className="text-text-muted text-xs font-mono group-hover:text-accent-text transition-colors">12px / Bold / Caps</p>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div className="verity-card-dark p-4 flex items-center justify-between">
                                     <div>
-                                        <p className="font-mono text-lg text-[#27F59F]">JetBrains Mono</p>
-                                        <p className="text-white/30 text-xs mt-1">Data Tables & Financials</p>
+                                        <p className="font-mono text-lg text-status-success">JetBrains Mono</p>
+                                        <p className="text-text-muted text-xs mt-1">Data Tables & Financials</p>
                                     </div>
                                     <div className="text-right space-y-1">
-                                        <p className="text-white/50 text-xs font-mono">1,234.56</p>
-                                        <p className="text-[#FF4D4D] text-xs font-mono">-12.5%</p>
+                                        <p className="text-text-secondary text-xs font-mono">1,234.56</p>
+                                        <p className="text-status-danger text-xs font-mono">-12.5%</p>
                                     </div>
                                 </div>
                             </div>

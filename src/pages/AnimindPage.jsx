@@ -38,7 +38,7 @@ const ANIMIND_JSON_LD = {
 
 export default function AnimindPage() {
     return (
-        <main className="animind-page min-h-screen bg-[#050505] text-white font-sans">
+        <main data-theme="animind" className="animind-page min-h-screen bg-canvas text-text-primary font-sans selection:bg-accent-fill selection:text-accent-on-fill">
             <SEOHead
                 title="AniMind — Anime Discovery UX Case Study"
                 description="UX case study for AniMind, a social platform to catalog, review, and curate your personal anime journey. Featuring user research, design systems, and React front-end development."
@@ -56,12 +56,12 @@ export default function AnimindPage() {
             >
                 <Link to="/#work">
                     <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="flex items-center gap-2.5 px-5 py-2.5 bg-surface-elevated rounded-full border border-border-strong text-text-primary hover:bg-surface-hover transition-colors shadow-elevation-sm"
                     >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span className="text-[11px] font-semibold tracking-[0.14em] uppercase">Back to Work</span>
                     </motion.button>
                 </Link>
             </motion.div>

@@ -9,28 +9,32 @@ const steps = [
         title: "Discovery",
         description: "Synthesizing market noise into sharp product strategies. I leverage AI to accelerate research, but human empathy and intuition drive the core insights.",
         icon: Zap,
-        color: "#FFC107",
+        iconBoxClass: "border-accent-border bg-accent-surface text-accent-text",
+        numberClass: "text-accent-text",
     },
     {
         number: "02",
         title: "Design",
         description: "Crafting bespoke interfaces where human creativity meets algorithmic speed. AI powers my rapid explorations, giving me the freedom to perfect every pixel.",
         icon: Palette,
-        color: "#7B61FF",
+        iconBoxClass: "border-status-info/40 bg-surface-elevated text-status-info",
+        numberClass: "text-status-info",
     },
     {
         number: "03",
         title: "Build",
         description: "Translating sophisticated designs into flawless code. I orchestrate powerful AI agents to do the heavy lifting, delivering robust, production-ready architecture at startup speed.",
         icon: Code2,
-        color: "#06B6D4",
+        iconBoxClass: "border-status-warning/40 bg-surface-elevated text-status-warning",
+        numberClass: "text-status-warning",
     },
     {
         number: "04",
         title: "Launch",
         description: "Deployed, optimized, and live. Full websites and apps delivered in days, not months.",
         icon: Rocket,
-        color: "#22C55E",
+        iconBoxClass: "border-status-success/40 bg-surface-elevated text-status-success",
+        numberClass: "text-status-success",
     },
 ];
 
@@ -50,40 +54,28 @@ const StepCard = ({ step, index }) => {
             transition={{ duration: 0.6, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="relative group flex-1 min-w-[240px]"
         >
-            <div className="relative h-full rounded-[24px] border border-white/10 bg-white/[0.03] backdrop-blur-sm p-6 md:p-8 overflow-hidden transition-all duration-500 hover:border-white/20 hover:bg-white/[0.05]">
-                {/* Subtle glow on hover */}
-                <div
-                    className="absolute inset-0 rounded-[24px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                    style={{
-                        background: `radial-gradient(circle at 50% 0%, ${step.color}15, transparent 70%)`
-                    }}
-                />
-
-                {/* Step number */}
+            <div className="relative h-full rounded-[24px] border border-border-hairline bg-surface backdrop-blur-sm p-6 md:p-8 overflow-hidden transition-all duration-500 hover:border-border-strong hover:bg-surface-elevated shadow-elevation-sm">
+                {/* Step number (decorative) */}
                 <div className="relative z-10">
                     <span
-                        className="text-5xl md:text-6xl font-serif font-bold opacity-10 group-hover:opacity-20 transition-opacity duration-500 absolute -top-2 -left-1"
-                        style={{ color: step.color }}
+                        aria-hidden="true"
+                        className={`text-5xl md:text-6xl font-serif font-bold opacity-15 group-hover:opacity-25 transition-opacity duration-500 absolute -top-2 -left-1 ${step.numberClass}`}
                     >
                         {step.number}
                     </span>
 
                     <div className="pt-12 md:pt-14">
                         <div
-                            className="w-10 h-10 rounded-xl flex items-center justify-center mb-5 border transition-all duration-300 group-hover:scale-110"
-                            style={{
-                                borderColor: `${step.color}30`,
-                                background: `${step.color}10`,
-                            }}
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center mb-5 border transition-all duration-300 group-hover:scale-110 ${step.iconBoxClass}`}
                         >
-                            <Icon size={20} style={{ color: step.color }} />
+                            <Icon size={20} />
                         </div>
 
-                        <h3 className="text-xl md:text-2xl font-serif font-bold text-white mb-3">
+                        <h3 className="text-xl md:text-2xl font-serif font-bold text-text-primary mb-3">
                             {step.title}
                         </h3>
 
-                        <p className="text-white/50 text-sm md:text-base leading-relaxed font-sans">
+                        <p className="text-text-secondary text-sm md:text-base leading-relaxed font-sans">
                             {step.description}
                         </p>
                     </div>
@@ -91,7 +83,7 @@ const StepCard = ({ step, index }) => {
 
                 {/* Connector line (hidden on last card and on mobile) */}
                 {index < steps.length - 1 && (
-                    <div className="hidden lg:block absolute top-1/2 -right-[1px] w-8 h-[1px] bg-gradient-to-r from-white/10 to-transparent translate-x-full z-20" />
+                    <div className="hidden lg:block absolute top-1/2 -right-[1px] w-8 h-[1px] bg-gradient-to-r from-border-strong to-transparent translate-x-full z-20" />
                 )}
             </div>
         </motion.div>
@@ -100,7 +92,7 @@ const StepCard = ({ step, index }) => {
 
 const AIProcess = () => {
     return (
-        <section id="ai-process" className="bg-[#0a0a0a] py-20 md:py-32 relative overflow-hidden">
+        <section id="ai-process" className="bg-canvas py-20 md:py-32 relative overflow-hidden">
             <div className="px-6 max-w-7xl mx-auto">
                 <SectionHeader title="My AI-Powered Development Workflow" />
 
@@ -108,7 +100,7 @@ const AIProcess = () => {
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="text-white/50 text-center max-w-2xl mx-auto mt-4 mb-16 text-sm md:text-base"
+                    className="text-text-secondary text-center max-w-2xl mx-auto mt-4 mb-16 text-sm md:text-base"
                 >
                     From concept to deployed product in days, not months. I leverage cutting-edge AI tools
                     to deliver production-quality websites and applications at startup speed.
@@ -128,7 +120,7 @@ const AIProcess = () => {
                     viewport={{ once: true }}
                     transition={{ delay: 0.4 }}
                 >
-                    <p className="text-center text-[10px] uppercase tracking-[0.3em] text-white/30 font-bold mb-4">
+                    <p className="text-center text-[10px] uppercase tracking-[0.3em] text-text-muted font-bold mb-4">
                         Powered by
                     </p>
                     <Marquee items={aiTools} speed={25} separator="✦" />

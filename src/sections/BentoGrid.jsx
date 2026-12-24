@@ -54,7 +54,7 @@ const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
             className={`${size} relative group rounded-3xl z-0`}
         >
             {/* Spotlight Border Container */}
-            <div className="absolute inset-0 rounded-3xl bg-white/5 overflow-hidden p-[1px]">
+            <div className="absolute inset-0 rounded-3xl bg-border-hairline overflow-hidden p-[1px]">
                 {/* The Spotlight Gradient */}
                 <motion.div
                     style={{
@@ -70,21 +70,22 @@ const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
                 />
 
                 {/* Inner Card Content */}
-                <div className="relative h-full w-full bg-[#242424]/80 backdrop-blur-xl rounded-[23px] overflow-hidden p-8 flex flex-col justify-end">
+                <div className="relative h-full w-full bg-surface-elevated/90 backdrop-blur-xl rounded-[23px] overflow-hidden p-8 flex flex-col justify-end">
 
                     {/* Background Icon */}
                     <Icon
-                        className="absolute bottom-[-20px] right-[-20px] text-white opacity-[0.03] group-hover:opacity-[0.07] transition-opacity duration-300 transform -rotate-12"
+                        aria-hidden="true"
+                        className="absolute bottom-[-20px] right-[-20px] text-text-primary opacity-[0.03] group-hover:opacity-[0.07] transition-opacity duration-300 transform -rotate-12"
                         size={200}
                         strokeWidth={1}
                     />
 
                     {/* Content */}
                     <div className="relative z-10">
-                        <h3 className="text-2xl font-bold text-white mb-2 font-['SF_Pro_Display',sans-serif]">
+                        <h3 className="text-2xl font-bold text-text-primary mb-2 font-sans">
                             {title}
                         </h3>
-                        <p className="text-neutral-500 text-sm font-['SF_Pro_Text',sans-serif] leading-relaxed">
+                        <p className="text-text-muted text-sm font-sans leading-relaxed">
                             {subtitle}
                         </p>
                     </div>
@@ -98,58 +99,58 @@ const BentoGrid = () => {
     const cards = [
         {
             title: "User Research",
-            subtitle: <>SUS, UEQ, <span className="text-neutral-300 font-medium">JTBD & ODI</span>, User Interviews, <span className="text-neutral-300 font-medium">A/B Testing, Condens</span></>,
+            subtitle: <>SUS, UEQ, <span className="text-text-primary font-medium">JTBD & ODI</span>, User Interviews, <span className="text-text-primary font-medium">A/B Testing, Condens</span></>,
             size: "md:col-span-2 md:row-span-2",
-            color: "#FFC107",
+            color: "var(--color-accent-fill)",
             icon: Search
         },
         {
             title: "UI/UX Design",
-            subtitle: <><span className="text-neutral-300 font-medium">Figma</span>, Design Systems, <span className="text-neutral-300 font-medium">Prototyping</span>, Framer</>,
+            subtitle: <><span className="text-text-primary font-medium">Figma</span>, Design Systems, <span className="text-text-primary font-medium">Prototyping</span>, Framer</>,
             size: "md:col-span-1 md:row-span-1",
-            color: "#E2E8F0",
+            color: "var(--color-text-secondary)",
             icon: Layers
         },
         {
             title: "Front-end Development",
-            subtitle: <>HTML, CSS, <span className="text-neutral-300 font-medium">JavaScript</span>, React, Tailwind, Git, GitHub, <span className="text-neutral-300 font-medium">Skills.md, Cursor, Google Antigravity</span>, Agentic Development</>,
+            subtitle: <>HTML, CSS, <span className="text-text-primary font-medium">JavaScript</span>, React, Tailwind, Git, GitHub, <span className="text-text-primary font-medium">Skills.md, Cursor, Google Antigravity</span>, Agentic Development</>,
             size: "md:col-span-1 md:row-span-2",
-            color: "#06B6D4",
+            color: "var(--color-status-info)",
             icon: Code2
         },
         {
             title: "Psychology & Data",
-            subtitle: <><span className="text-neutral-300 font-medium">SPSS</span>, Jamovi, Mixed Methods</>,
+            subtitle: <><span className="text-text-primary font-medium">SPSS</span>, Jamovi, Mixed Methods</>,
             size: "md:col-span-1 md:row-span-1",
-            color: "#A855F7",
+            color: "var(--color-accent-text)",
             icon: Brain
         },
         {
             title: "Strategy",
-            subtitle: <>Agile, Miro, Mural, Figjam, <span className="text-neutral-300 font-medium">Jira</span>, Notion</>,
+            subtitle: <>Agile, Miro, Mural, Figjam, <span className="text-text-primary font-medium">Jira</span>, Notion</>,
             size: "md:col-span-1 md:row-span-1",
-            color: "#FFFFFF",
+            color: "var(--color-text-primary)",
             icon: Compass
         },
         {
             title: "Tools",
             subtitle: <>MS Office, Google Workspace, Looker Studio, Confluence, Adobe Creative Suite, Canva, Generative AI</>,
             size: "md:col-span-2 md:row-span-1",
-            color: "#A3A3A3",
+            color: "var(--color-text-muted)",
             icon: Wrench
         },
         {
             title: "Languages",
             subtitle: <>Hindi: Mother Tongue<br />English: Fluent<br />German: B1 (Learning)</>,
             size: "md:col-span-1 md:row-span-1",
-            color: "#ae4141ff",
+            color: "var(--color-status-danger)",
             icon: Languages
         },
 
     ];
 
     return (
-        <section className="bg-[#0a0a0a] pb-24 px-6 max-w-7xl mx-auto">
+        <section className="bg-canvas pb-24 px-6 max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[180px]">
                 {cards.map((card, index) => (
                     <BentoCard key={index} {...card} />

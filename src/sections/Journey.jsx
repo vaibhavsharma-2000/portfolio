@@ -102,14 +102,18 @@ const experiences = [
 
 const colorConfig = {
     work: {
-        accent: '#ffc107',
-        bgGlow: 'rgba(255, 193, 7, 0.05)',
+        borderClass: 'border-accent-border',
+        textClass: 'text-accent-text',
+        dotClass: 'bg-accent-fill',
+        badgeClass: 'bg-accent-surface border border-accent-border text-accent-text',
         label: 'Work',
         icon: Briefcase
     },
     education: {
-        accent: '#38bdf8',
-        bgGlow: 'rgba(56, 189, 248, 0.05)',
+        borderClass: 'border-status-info',
+        textClass: 'text-status-info',
+        dotClass: 'bg-status-info',
+        badgeClass: 'bg-surface-elevated border border-status-info/40 text-status-info',
         label: 'Education',
         icon: GraduationCap
     }
@@ -128,68 +132,45 @@ const ExperienceCard = ({ exp }) => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className={`relative pl-6 md:pl-10 py-10 md:py-8 border-l-2 transition-all duration-700 group ${isInView ? 'border-primary' : 'border-neutral-800'
+            className={`relative pl-6 md:pl-10 py-10 md:py-8 border-l-2 transition-all duration-700 group ${isInView ? config.borderClass : 'border-border-hairline'
                 }`}
-            style={{
-                borderColor: isInView ? config.accent : undefined
-            }}
         >
-            {/* Ambient Glow */}
-            <AnimatePresence>
-                {isInView && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="absolute -left-12 top-0 w-64 h-64 rounded-full blur-[100px] pointer-events-none z-0"
-                        style={{ background: config.bgGlow }}
-                    />
-                )}
-            </AnimatePresence>
-
             <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-4">
-                    <p className="font-mono text-xs md:text-sm uppercase tracking-widest flex items-center gap-2 transition-colors duration-500"
-                        style={{ color: isInView ? config.accent : '#71717A' }}>
+                    <p className={`font-mono text-xs md:text-sm uppercase tracking-widest flex items-center gap-2 transition-colors duration-500 ${isInView ? config.textClass : 'text-text-muted'}`}>
                         {isInView && <motion.span
                             layoutId={`dot-${exp.id}`}
-                            className="w-2 h-2 rounded-full bg-primary animate-pulse"
-                            style={{ background: config.accent }} />}
+                            className={`w-2 h-2 rounded-full ${config.dotClass} animate-pulse`} />}
                         {exp.period}
                     </p>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-tighter"
-                        style={{
-                            background: `${config.accent}15`,
-                            border: `1px solid ${config.accent}30`,
-                            color: config.accent
-                        }}>
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-tighter ${config.badgeClass}`}>
                         {config.label}
                     </span>
                 </div>
 
-                <h3 className={`font-serif text-xl md:text-3xl font-medium mb-2 tracking-tight transition-colors duration-500 ${isInView ? 'text-white' : 'text-neutral-600'
+                <h3 className={`font-serif text-xl md:text-3xl font-medium mb-2 tracking-tight transition-colors duration-500 ${isInView ? 'text-text-primary' : 'text-text-secondary'
                     }`}>
                     {exp.role}
                 </h3>
-                <h4 className={`text-sm md:text-base mb-6 font-sans font-normal transition-colors duration-500 ${isInView ? 'text-neutral-400' : 'text-neutral-700'
+                <h4 className={`text-sm md:text-base mb-6 font-sans font-normal transition-colors duration-500 ${isInView ? 'text-text-secondary' : 'text-text-muted'
                     }`}>
-                    {exp.org}{exp.location && <span className="text-neutral-500 ml-1"> · {exp.location}</span>}{exp.context && <span className="text-neutral-500 ml-1">· {exp.context}</span>}
+                    {exp.org}{exp.location && <span className="text-text-muted ml-1"> · {exp.location}</span>}{exp.context && <span className="text-text-muted ml-1">· {exp.context}</span>}
                 </h4>
 
-                <div className={`space-y-4 mb-8 max-w-2xl transition-all duration-700 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-30 translate-y-2'}`}>
+                <div className={`space-y-4 mb-8 max-w-2xl transition-all duration-700 ${isInView ? 'translate-y-0' : 'translate-y-2'}`}>
                     {exp.highlights.map((point, i) => (
-                        <p key={i} className="text-neutral-400 text-sm md:text-lg leading-relaxed flex items-start gap-4">
-                            <span className="mt-2.5 w-1.5 h-1.5 rounded-full flex-shrink-0 transition-colors duration-500" style={{ background: isInView ? config.accent : '#404040' }} />
+                        <p key={i} className={`text-sm md:text-lg leading-relaxed flex items-start gap-4 transition-colors duration-500 ${isInView ? 'text-text-secondary' : 'text-text-muted'}`}>
+                            <span className={`mt-2.5 w-1.5 h-1.5 rounded-full flex-shrink-0 transition-colors duration-500 ${isInView ? config.dotClass : 'bg-border-strong'}`} />
                             {point}
                         </p>
                     ))}
                 </div>
 
-                <div className={`flex flex-wrap gap-2 transition-all duration-700 ${isInView ? 'opacity-100' : 'opacity-20'}`}>
+                <div className="flex flex-wrap gap-2 transition-all duration-700">
                     {exp.tags.map((tag, i) => (
                         <span
                             key={i}
-                            className="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[10px] md:text-xs text-neutral-400 font-mono hover:border-primary/50 transition-colors"
+                            className="px-4 py-1.5 bg-surface-elevated border border-border-hairline rounded-full text-[10px] md:text-xs text-text-secondary font-mono hover:border-accent-border transition-colors"
                         >
                             {tag}
                         </span>
@@ -224,7 +205,7 @@ const Journey = () => {
     };
 
     return (
-        <section id="experience" ref={containerRef} className="relative bg-[#0a0a0a] pt-8 md:pt-12">
+        <section id="experience" ref={containerRef} className="relative bg-canvas pt-8 md:pt-12">
             <div className="max-w-6xl mx-auto px-6 pb-32 relative z-10">
                 <div className="flex flex-col md:flex-row gap-12 md:gap-24">
 
@@ -233,7 +214,7 @@ const Journey = () => {
                         <div className="md:sticky md:top-48 space-y-16">
                             {/* Filter Nav */}
                             <div className="space-y-6">
-                                <p className="hidden md:block text-[10px] font-mono text-neutral-600 uppercase tracking-[0.2em] mb-4">
+                                <p className="hidden md:block text-[10px] font-mono text-text-muted uppercase tracking-[0.2em] mb-4">
                                     Navigation / Filters
                                 </p>
                                 <nav className="flex md:flex-col gap-2 overflow-x-auto pb-4 md:pb-0 scrollbar-hide -mx-6 px-6 md:mx-0 md:px-0">
@@ -245,8 +226,8 @@ const Journey = () => {
                                                 setActiveIndex(0);
                                             }}
                                             className={`group relative flex items-center px-4 md:px-5 py-2.5 md:py-3 rounded-full text-left font-mono text-[10px] md:text-xs tracking-widest uppercase transition-all duration-500 whitespace-nowrap ${filter === f
-                                                ? 'text-white'
-                                                : 'text-neutral-500 hover:text-neutral-200'
+                                                ? 'text-text-primary'
+                                                : 'text-text-muted hover:text-text-primary'
                                                 }`}
                                         >
                                             <span className="relative z-10 transition-colors duration-500">
@@ -255,7 +236,7 @@ const Journey = () => {
                                             {filter === f && (
                                                 <motion.div
                                                     layoutId="filter-pill"
-                                                    className="absolute inset-0 bg-white/10 rounded-full border border-white/10"
+                                                    className="absolute inset-0 bg-surface-elevated rounded-full border border-border-strong"
                                                     transition={{ type: "spring", stiffness: 350, damping: 30 }}
                                                 />
                                             )}
@@ -266,10 +247,10 @@ const Journey = () => {
 
                             {/* Timeline Track (Visible on desktop) */}
                             <div className="hidden md:block relative h-64 w-full pl-6">
-                                <div className="absolute left-6 top-0 bottom-0 w-[1px] bg-neutral-800">
+                                <div className="absolute left-6 top-0 bottom-0 w-[1px] bg-border-hairline">
                                     <motion.div
                                         style={{ height: useTransform(scrollYProgress, [0, 1], ["0%", "100%"]) }}
-                                        className="w-full bg-primary/40 shadow-[0_0_15px_rgba(255,193,7,0.2)]"
+                                        className="w-full bg-accent-fill/60"
                                     />
                                 </div>
                                 
@@ -285,15 +266,16 @@ const Journey = () => {
                                             <motion.div
                                                 animate={{
                                                     scale: activeIndex === idx ? 1.4 : 1,
-                                                    backgroundColor: activeIndex === idx 
-                                                        ? (exp.type === 'work' ? '#ffc107' : '#38bdf8')
-                                                        : '#262626'
                                                 }}
-                                                className={`w-3.5 h-3.5 rounded-full border-[3px] border-[#0a0a0a] shadow-xl transition-colors duration-500`}
+                                                className={`w-3.5 h-3.5 rounded-full border-[3px] border-canvas shadow-elevation-sm transition-colors duration-500 ${
+                                                    activeIndex === idx
+                                                        ? (exp.type === 'work' ? 'bg-accent-fill' : 'bg-status-info')
+                                                        : 'bg-surface-hover'
+                                                }`}
                                             />
                                             {/* Hover Tooltip */}
-                                            <div className="absolute left-6 top-1/2 -translate-y-1/2 px-3 py-1 bg-white/5 border border-white/10 rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                                                <p className="text-[10px] font-mono text-neutral-300 uppercase tracking-tighter">
+                                            <div className="absolute left-6 top-1/2 -translate-y-1/2 px-3 py-1 bg-surface-elevated border border-border-hairline rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                                                <p className="text-[10px] font-mono text-text-secondary uppercase tracking-tighter">
                                                     {exp.date}
                                                 </p>
                                             </div>
@@ -320,7 +302,7 @@ const Journey = () => {
                                     <motion.p
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
-                                        className="text-neutral-500 font-mono text-center pt-20"
+                                        className="text-text-muted font-mono text-center pt-20"
                                     >
                                         No recent items found in this category.
                                     </motion.p>

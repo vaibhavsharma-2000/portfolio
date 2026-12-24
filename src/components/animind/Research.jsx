@@ -4,18 +4,18 @@ import { ImageWithFallback } from "./ImageWithFallback";
 
 export function Research() {
     return (
-        <Section className="relative bg-[#050505]">
+        <Section className="relative bg-canvas">
             <div className="max-w-4xl mx-auto text-center mb-16">
-                <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                <h2 className="text-accent-text text-sm font-bold tracking-widest uppercase mb-4">
                     02 — Research & Strategy
                 </h2>
-                <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                <h3 className="text-3xl md:text-4xl font-bold text-text-primary mb-6">
                     Synthesizing User Needs with AI
                 </h3>
-                <p className="text-[#b0b0b0] text-lg">
+                <p className="text-text-secondary text-lg">
                     Leveraging Gemini 3 Thinking to rapidly analyze community patterns.
                 </p>
-                <p className="text-[#b0b0b0] mt-4 max-w-2xl mx-auto font-light leading-relaxed">
+                <p className="text-text-secondary mt-4 max-w-2xl mx-auto font-light leading-relaxed">
                     To accelerate the sprint timeline, I utilized Gemini 3 Thinking as a Lead Researcher.
                     By analyzing aggregated discussion patterns, we synthesized two distinct user archetypes.
                 </p>
@@ -52,16 +52,16 @@ export function Research() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                className="bg-gradient-to-r from-[#121212] to-[#0a0a0a] border border-white/10 p-10 md:p-16 rounded-2xl text-center relative overflow-hidden"
+                className="bg-surface border border-border-hairline p-10 md:p-16 rounded-2xl text-center relative overflow-hidden"
             >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#e63946] to-[#ff4d6d]" />
+                <div className="absolute top-0 left-0 w-full h-1 bg-accent-fill" />
 
-                <h4 className="text-sm font-bold text-[#b0b0b0] uppercase tracking-widest mb-6">
+                <h4 className="text-sm font-bold text-text-muted uppercase tracking-widest mb-6">
                     Job Story (JTBD)
                 </h4>
 
-                <blockquote className="text-xl md:text-2xl italic text-white leading-relaxed">
-                    "When I crave a new anime with a specific visual aesthetic, <span className="text-[#ff4d6d]">I want to visually scan the entire global catalog and bypass limited subscription algorithms</span> so that I can discover the perfect stylistic match regardless of which platform owns the license."
+                <blockquote className="text-xl md:text-2xl italic text-text-primary leading-relaxed">
+                    "When I crave a new anime with a specific visual aesthetic, <span className="text-accent-text">I want to visually scan the entire global catalog and bypass limited subscription algorithms</span> so that I can discover the perfect stylistic match regardless of which platform owns the license."
                 </blockquote>
             </motion.div>
         </Section>
@@ -74,10 +74,10 @@ function PersonaCard({ name, title, archetype, avatar, goal, frustrations }) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-[#121212] border border-white/5 p-8 rounded-xl hover:border-[#e63946]/50 transition-colors group flex flex-col h-full"
+            className="bg-surface border border-border-hairline p-8 rounded-xl hover:border-accent-border transition-colors group flex flex-col h-full"
         >
             <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-[#e63946]/50 transition-colors shrink-0 relative">
+                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-border-hairline group-hover:border-accent-border transition-colors shrink-0 relative">
                     <ImageWithFallback
                         src={avatar}
                         alt={name}
@@ -85,22 +85,22 @@ function PersonaCard({ name, title, archetype, avatar, goal, frustrations }) {
                     />
                 </div>
                 <div>
-                    <h4 className="text-2xl font-bold text-white flex flex-col md:block">
-                        {name} <span className="text-[#b0b0b0] font-light text-lg md:ml-2">({title})</span>
+                    <h4 className="text-2xl font-bold text-text-primary flex flex-col md:block">
+                        {name} <span className="text-text-secondary font-light text-lg md:ml-2">({title})</span>
                     </h4>
-                    <p className="text-[#ff4d6d] font-mono text-xs uppercase tracking-wider mt-1">{archetype}</p>
+                    <p className="text-accent-text font-mono text-xs uppercase tracking-wider mt-1">{archetype}</p>
                 </div>
             </div>
 
             <div className="space-y-6 flex-grow">
                 <div>
-                    <span className="text-xs text-[#b0b0b0] uppercase tracking-widest block mb-2 font-bold">Goal</span>
-                    <p className="text-white font-light leading-relaxed">{goal}</p>
+                    <span className="text-xs text-text-muted uppercase tracking-widest block mb-2 font-bold">Goal</span>
+                    <p className="text-text-primary font-light leading-relaxed">{goal}</p>
                 </div>
-                <div className="h-px w-full bg-white/5" />
+                <div className="h-px w-full bg-border-hairline" />
                 <div>
-                    <span className="text-xs text-[#b0b0b0] uppercase tracking-widest block mb-2 font-bold">Frustrations</span>
-                    <ul className="list-disc list-outside ml-4 space-y-2 text-white font-light leading-relaxed">
+                    <span className="text-xs text-text-muted uppercase tracking-widest block mb-2 font-bold">Frustrations</span>
+                    <ul className="list-disc list-outside ml-4 space-y-2 text-text-secondary font-light leading-relaxed">
                         {frustrations.map((item, index) => (
                             <li key={index}>{item}</li>
                         ))}

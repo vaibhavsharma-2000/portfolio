@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 
 const publications = [
     {
@@ -81,7 +81,7 @@ const MagneticButton = ({ children, url }) => {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{ x, y }}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-brand text-dark font-sans font-bold rounded-full transition-shadow duration-300 hover:shadow-[0_0_25px_rgba(255,193,7,0.4)]"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill font-sans font-bold rounded-full shadow-elevation-md transition-colors duration-300"
         >
             {children}
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform group-hover:translate-x-1">
@@ -96,7 +96,7 @@ const Articles = () => {
     const selectedPub = publications.find(p => p.id === selectedId);
 
     return (
-        <section className="pb-24 px-6 md:px-12 bg-dark">
+        <section className="pb-24 px-6 md:px-12 bg-canvas">
             <div className="max-w-5xl mx-auto">
                 {/* List */}
                 <div className="space-y-12">
@@ -106,22 +106,22 @@ const Articles = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="group cursor-pointer border-b border-white/5 pb-12"
+                            className="group cursor-pointer border-b border-border-hairline pb-12"
                             onClick={() => setSelectedId(pub.id)}
                         >
                             <div className="flex items-start gap-4">
-                                <span className="mt-2 w-2 h-2 rounded-full bg-brand flex-shrink-0 shadow-[0_0_8px_#FFC107]" />
+                                <span className="mt-2 w-2 h-2 rounded-full bg-accent-fill flex-shrink-0" />
                                 <motion.h3
                                     layoutId={`title-${pub.id}`}
-                                    className="text-[18px] md:text-[24px] font-sans font-medium text-white group-hover:text-brand transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(255,193,7,0.3)] leading-tight max-w-4xl"
+                                    className="text-[18px] md:text-[24px] font-sans font-medium text-text-primary group-hover:text-accent-text transition-colors duration-300 leading-tight max-w-4xl"
                                 >
                                     {pub.title}
                                 </motion.h3>
                             </div>
-                            <div className="mt-4 ml-6 flex flex-col md:flex-row md:items-center gap-4 text-neutral-500 text-sm font-sans">
+                            <div className="mt-4 ml-6 flex flex-col md:flex-row md:items-center gap-4 text-text-muted text-sm font-sans">
                                 <span>{pub.reference.split('.')[0]}</span>
-                                <span className="hidden md:block w-1.5 h-1.5 rounded-full bg-white/10" />
-                                <span className="text-neutral-600">Click to read more</span>
+                                <span className="hidden md:block w-1.5 h-1.5 rounded-full bg-border-strong" />
+                                <span className="text-text-secondary">Click to read more</span>
                             </div>
                         </motion.div>
                     ))}
@@ -136,16 +136,17 @@ const Articles = () => {
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
                                 onClick={() => setSelectedId(null)}
-                                className="absolute inset-0 bg-dark/80 backdrop-blur-sm"
+                                className="absolute inset-0 bg-canvas/85 backdrop-blur-sm"
                             />
 
                             <motion.div
                                 layoutId={`container-${selectedPub.id}`}
-                                className="relative w-full max-w-4xl bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 md:p-16 overflow-hidden shadow-2xl"
+                                className="relative w-full max-w-4xl bg-surface-elevated border border-border-strong rounded-[2.5rem] p-8 md:p-16 overflow-hidden shadow-elevation-lg"
                             >
                                 <motion.button
                                     onClick={() => setSelectedId(null)}
-                                    className="absolute top-8 right-8 text-neutral-400 hover:text-white transition-colors p-2"
+                                    aria-label="Close modal"
+                                    className="absolute top-8 right-8 text-text-muted hover:text-text-primary transition-colors p-2"
                                     whileHover={{ rotate: 90 }}
                                 >
                                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -157,7 +158,7 @@ const Articles = () => {
                                 <div className="space-y-8">
                                     <motion.h3
                                         layoutId={`title-${selectedPub.id}`}
-                                        className="text-3xl md:text-4xl font-sans font-bold text-white leading-tight"
+                                        className="text-3xl md:text-4xl font-sans font-bold text-text-primary leading-tight"
                                     >
                                         {selectedPub.title}
                                     </motion.h3>
@@ -168,16 +169,16 @@ const Articles = () => {
                                         transition={{ delay: 0.2 }}
                                         className="space-y-6"
                                     >
-                                        <div className="p-4 rounded-2xl bg-white/5 border border-white/5">
-                                            <p className="text-brand font-medium text-sm mb-1 uppercase tracking-wider">Reference</p>
-                                            <p className="text-neutral-300 font-sans text-sm md:text-base leading-relaxed italic">
+                                        <div className="p-4 rounded-2xl bg-surface border border-border-hairline">
+                                            <p className="text-accent-text font-medium text-sm mb-1 uppercase tracking-wider">Reference</p>
+                                            <p className="text-text-secondary font-sans text-sm md:text-base leading-relaxed italic">
                                                 {selectedPub.reference}
                                             </p>
                                         </div>
 
                                         <div className="space-y-4">
-                                            <p className="text-neutral-400 font-sans uppercase text-xs tracking-[0.2em] font-bold">Abstract</p>
-                                            <p className="text-neutral-200 font-sans text-lg md:text-xl leading-relaxed">
+                                            <p className="text-text-muted font-sans uppercase text-xs tracking-[0.2em] font-bold">Abstract</p>
+                                            <p className="text-text-primary font-sans text-lg md:text-xl leading-relaxed">
                                                 {selectedPub.description}
                                             </p>
                                         </div>

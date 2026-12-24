@@ -35,10 +35,11 @@ const VERITY_JSON_LD = {
 export default function VerityPage() {
     return (
         <motion.main
+            data-theme="verity"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="verity-page bg-[#0a0a0a] min-h-screen text-white"
+            className="verity-page bg-canvas min-h-screen text-text-primary selection:bg-accent-fill selection:text-accent-on-fill"
         >
             <SEOHead
                 title="Verity — AI-Driven SaaS Dashboard UX Case Study"
@@ -54,9 +55,9 @@ export default function VerityPage() {
                 position="top-right"
                 toastOptions={{
                     style: {
-                        background: '#1E1E1E',
-                        border: '1px solid rgba(123, 97, 255, 0.3)',
-                        color: '#fff',
+                        background: 'var(--color-surface-elevated)',
+                        border: '1px solid var(--color-accent-border)',
+                        color: 'var(--color-text-primary)',
                         borderRadius: '16px',
                     },
                 }}
@@ -71,12 +72,12 @@ export default function VerityPage() {
             >
                 <Link to="/#work">
                     <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="flex items-center gap-2.5 px-5 py-2.5 bg-surface-elevated rounded-full border border-border-strong text-text-primary hover:bg-surface-hover transition-colors shadow-elevation-sm"
                     >
-                        <ArrowLeft className="w-4 h-4" />
-                        <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span className="text-[11px] font-semibold tracking-[0.14em] uppercase">Back to Work</span>
                     </motion.button>
                 </Link>
             </motion.div>
@@ -87,7 +88,7 @@ export default function VerityPage() {
                 <ProblemSection />
                 <DefineSection />
                 {/* Phase 03: Consolidated Solutions Wrapper */}
-                <section className="bg-[#0a0a0a] pt-32 pb-0 relative">
+                <section className="bg-canvas pt-32 pb-0 relative">
                     <div className="max-w-7xl mx-auto px-8 md:px-20 mb-12 flex flex-col items-center text-center">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
@@ -95,15 +96,15 @@ export default function VerityPage() {
                             viewport={{ once: true }}
                             className="flex items-center gap-3 mb-6 justify-center"
                         >
-                            <div className="w-8 h-[1px] bg-[#7B61FF]" />
-                            <span className="text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs">Phase 03 — Develop</span>
-                            <div className="w-8 h-[1px] bg-[#7B61FF]" />
+                            <div className="w-8 h-[1px] bg-accent-text" />
+                            <span className="text-accent-text font-bold tracking-[0.3em] uppercase text-xs">Phase 03 — Develop</span>
+                            <div className="w-8 h-[1px] bg-accent-text" />
                         </motion.div>
                         <motion.h2
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="font-serif text-4xl md:text-6xl leading-tight text-white mb-6"
+                            className="font-serif text-4xl md:text-6xl leading-tight text-text-primary mb-6"
                         >
                             The Complete Solution.
                         </motion.h2>
@@ -111,7 +112,7 @@ export default function VerityPage() {
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
-                            className="text-white/40 text-lg max-w-2xl leading-relaxed mx-auto"
+                            className="text-text-muted text-lg max-w-2xl leading-relaxed mx-auto"
                         >
                             From the executive dashboard to the logistics layer, every screen was built for clarity, speed, and quiet luxury.
                         </motion.p>
@@ -134,8 +135,8 @@ export default function VerityPage() {
             </article>
 
             {/* Footer strip */}
-            <div className="border-t border-white/5 py-12 px-8 md:px-20 text-center">
-                <p className="text-white/20 text-xs font-mono uppercase tracking-widest">
+            <div className="border-t border-border-hairline py-12 px-8 md:px-20 text-center">
+                <p className="text-text-muted text-xs font-mono uppercase tracking-widest">
                     VERITY — Designed by Vaibhav Sharma · 2026
                 </p>
             </div>
