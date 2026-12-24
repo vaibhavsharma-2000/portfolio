@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus } from 'lucide-react';
+import { toast } from 'sonner';
 
 // ── Overview View: Net Profit Waterfall ──────────────────────
 function OverviewView() {
@@ -266,35 +267,62 @@ function RelationsView() {
         { name: 'James Wilson', date: 'Oct 27', initials: 'JW' },
         { name: 'Maria Garcia', date: 'Oct 28', initials: 'MG' },
     ];
+    const [selectedIndex, setSelectedIndex] = useState(0);
+    const selectedUser = users[selectedIndex];
+
+    const handleSendOffer = () => {
+        toast('Birthday offer scheduled', {
+            description: `Personalized VIP offer queued for ${selectedUser.name}.`,
+            duration: 3000,
+        });
+    };
 
     return (
         <div className="p-6 h-full flex flex-col">
             <div className="flex items-center gap-2 mb-5">
                 <div className="p-1.5 rounded-lg bg-[#7B61FF]/15">
-                    <Gift size={14} className="text-[#7B61FF]" />
+                    <Gift size={14} className="text-[#7B61FF]" aria-hidden="true" />
                 </div>
                 <h4 className="text-white font-medium text-sm">Upcoming Birthdays</h4>
             </div>
 
             <div className="flex-1 space-y-2 overflow-y-auto scrollbar-hide">
-                {users.map((user, i) => (
-                    <div key={i} className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group">
-                        <div className="flex items-center gap-3">
-                            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#27F59F] to-[#7B61FF] flex items-center justify-center text-[9px] font-bold text-white shrink-0">
-                                {user.initials}
-                            </div>
-                            <p className="text-white/80 text-sm">{user.name}</p>
-                        </div>
-                        <span className={`text-xs font-mono ${i === 0 ? 'text-[#27F59F]' : 'text-white/30'}`}>{user.date}</span>
-                    </div>
-                ))}
+                {users.map((user, i) => {
+                    const isSelected = selectedIndex === i;
+                    return (
+                        <button
+                            key={user.name}
+                            type="button"
+                            onClick={() => setSelectedIndex(i)}
+                            aria-pressed={isSelected}
+                            className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-colors cursor-pointer group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF] ${
+                                isSelected ? 'bg-white/10 border border-[#7B61FF]/30' : 'hover:bg-white/5 border border-transparent'
+                            }`}
+                        >
+                            <span className="flex items-center gap-3">
+                                <span
+                                    aria-hidden="true"
+                                    className="w-7 h-7 rounded-full bg-gradient-to-br from-[#27F59F] to-[#7B61FF] flex items-center justify-center text-[9px] font-bold text-white shrink-0"
+                                >
+                                    {user.initials}
+                                </span>
+                                <span className="text-white/80 text-sm">{user.name}</span>
+                            </span>
+                            <span className={`text-xs font-mono ${i === 0 ? 'text-[#27F59F]' : 'text-white/30'}`}>{user.date}</span>
+                        </button>
+                    );
+                })}
             </div>
 
             <div className="mt-4 pt-4 border-t border-white/8">
-                <div className="w-full py-2.5 rounded-xl bg-[#7B61FF] text-white text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#6848FF] transition-colors cursor-pointer">
-                    <Sparkles size={12} />
+                <button
+                    type="button"
+                    onClick={handleSendOffer}
+                    className="w-full py-2.5 rounded-xl bg-[#7B61FF] text-white text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#6848FF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]"
+                >
+                    <Sparkles size={12} aria-hidden="true" />
                     Send Birthday Offer
-                </div>
+                </button>
             </div>
         </div>
     );
@@ -308,10 +336,11 @@ import 'leaflet/dist/leaflet.css';
 const DARK_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 const LIGHT_TILES = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
 
-function createPulseIcon(color, ariaLabel) {
+function createPulseIcon(color, accessibleLabel) {
     const icon = L.divIcon({
-        className: '',
+        className: 'verity-pulse-marker',
         html: `
+      <span class="sr-only">${accessibleLabel}</span>
       <div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;" aria-hidden="true">
         <div style="position:relative;width:14px;height:14px;">
           <div style="position:absolute;inset:0;background:${color};border-radius:50%;box-shadow:0 0 12px ${color};animation:pulse 2s infinite;"></div>
@@ -323,16 +352,79 @@ function createPulseIcon(color, ariaLabel) {
         iconAnchor: [22, 22],
     });
 
-    if (ariaLabel) {
+    if (accessibleLabel) {
         const originalCreateIcon = icon.createIcon.bind(icon);
         icon.createIcon = (oldIcon) => {
             const el = originalCreateIcon(oldIcon);
-            el.setAttribute('aria-label', ariaLabel);
+            el.setAttribute('aria-label', accessibleLabel);
             return el;
         };
     }
 
     return icon;
+}
+
+function AccessibleHubMarker({ loc, icon, accessibleLabel, onHoverStart, onHoverEnd, onFocusHub, onBlurHub, onEscape }) {
+    const markerRef = useRef(null);
+
+    const attachAccessibility = useCallback(
+        (marker) => {
+            const el = marker?.getElement();
+            if (!el) return null;
+            el.setAttribute('aria-label', accessibleLabel);
+            el.setAttribute('aria-describedby', `fulfillment-tooltip-${loc.id}`);
+
+            const handleFocus = () => onFocusHub(loc.id);
+            const handleBlur = () => onBlurHub(loc.id);
+            const handleKeyDown = (event) => {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    onEscape();
+                } else if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    onFocusHub(loc.id);
+                }
+            };
+
+            el.addEventListener('focus', handleFocus);
+            el.addEventListener('blur', handleBlur);
+            el.addEventListener('keydown', handleKeyDown);
+
+            return () => {
+                el.removeEventListener('focus', handleFocus);
+                el.removeEventListener('blur', handleBlur);
+                el.removeEventListener('keydown', handleKeyDown);
+            };
+        },
+        [accessibleLabel, loc.id, onBlurHub, onEscape, onFocusHub]
+    );
+
+    useEffect(() => {
+        const marker = markerRef.current;
+        if (!marker) return undefined;
+        return attachAccessibility(marker) || undefined;
+    }, [attachAccessibility]);
+
+    return (
+        <Marker
+            ref={markerRef}
+            position={[loc.lat, loc.lng]}
+            icon={icon}
+            title={accessibleLabel}
+            eventHandlers={{
+                add: (e) => {
+                    const el = e.target.getElement();
+                    if (el) {
+                        el.setAttribute('aria-label', accessibleLabel);
+                        el.setAttribute('aria-describedby', `fulfillment-tooltip-${loc.id}`);
+                    }
+                },
+                mouseover: () => onHoverStart(loc.id),
+                mouseout: () => onHoverEnd(loc.id),
+                click: () => onFocusHub(loc.id),
+            }}
+        />
+    );
 }
 
 const FULFILLMENT_LOCATIONS = [
@@ -348,7 +440,7 @@ const FULFILLMENT_LOCATIONS = [
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
         tooltipPos: 'left-[26%] top-[38%]',
-        color: '#27F59F'
+        color: '#27F59F',
     },
     {
         id: 'berlin',
@@ -362,7 +454,7 @@ const FULFILLMENT_LOCATIONS = [
         statusLabel: 'High Damage',
         badge: 'CRITICAL',
         tooltipPos: 'left-[53%] top-[30%]',
-        color: '#FF4D4D'
+        color: '#FF4D4D',
     },
     {
         id: 'london',
@@ -376,7 +468,7 @@ const FULFILLMENT_LOCATIONS = [
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
         tooltipPos: 'left-[46%] top-[28%]',
-        color: '#27F59F'
+        color: '#27F59F',
     },
     {
         id: 'dubai',
@@ -390,7 +482,7 @@ const FULFILLMENT_LOCATIONS = [
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
         tooltipPos: 'left-[62%] top-[48%]',
-        color: '#27F59F'
+        color: '#27F59F',
     },
     {
         id: 'tokyo',
@@ -404,7 +496,7 @@ const FULFILLMENT_LOCATIONS = [
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
         tooltipPos: 'left-[78%] top-[38%]',
-        color: '#27F59F'
+        color: '#27F59F',
     },
     {
         id: 'saopaulo',
@@ -418,29 +510,91 @@ const FULFILLMENT_LOCATIONS = [
         statusLabel: 'Customs Hold',
         badge: 'DELAYED',
         tooltipPos: 'left-[32%] top-[65%]',
-        color: '#FF4D4D'
+        color: '#FF4D4D',
     },
 ];
 
+const LOCATION_ICONS = Object.fromEntries(
+    FULFILLMENT_LOCATIONS.map((loc) => {
+        const label = `${loc.name} fulfillment hub — ${loc.badge}: ${loc.statusLabel}, ${loc.metric} ${loc.metricValue}`;
+        return [loc.id, { icon: createPulseIcon(loc.color, label), label }];
+    })
+);
+
 function FulfillmentView() {
-    const [hoveredRegion, setHoveredRegion] = useState(null);
+    const [activeRegion, setActiveRegion] = useState(null);
+    const focusedRegionRef = useRef(null);
+    const closeTimerRef = useRef(null);
     const theme = 'dark'; // Hardcoded for Verity case study's dark aesthetic
 
-    const locations = FULFILLMENT_LOCATIONS;
+    const cancelPendingClose = useCallback(() => {
+        if (closeTimerRef.current) {
+            clearTimeout(closeTimerRef.current);
+            closeTimerRef.current = null;
+        }
+    }, []);
 
-    const markerIcons = useMemo(
-        () =>
-            Object.fromEntries(
-                FULFILLMENT_LOCATIONS.map((loc) => [
-                    loc.id,
-                    createPulseIcon(
-                        loc.color,
-                        `${loc.name} hub — ${loc.statusLabel} (${loc.metric}: ${loc.metricValue})`
-                    ),
-                ])
-            ),
+    const handleHoverStart = useCallback(
+        (id) => {
+            cancelPendingClose();
+            setActiveRegion(id);
+        },
+        [cancelPendingClose]
+    );
+
+    const handleHoverEnd = useCallback(
+        (id) => {
+            cancelPendingClose();
+            closeTimerRef.current = setTimeout(() => {
+                if (focusedRegionRef.current !== id) {
+                    setActiveRegion((prev) => (prev === id ? null : prev));
+                }
+            }, 220);
+        },
+        [cancelPendingClose]
+    );
+
+    const handleFocusHub = useCallback(
+        (id) => {
+            cancelPendingClose();
+            focusedRegionRef.current = id;
+            setActiveRegion(id);
+        },
+        [cancelPendingClose]
+    );
+
+    const handleBlurHub = useCallback(
+        (id) => {
+            if (focusedRegionRef.current === id) {
+                focusedRegionRef.current = null;
+            }
+            setActiveRegion((prev) => (prev === id ? null : prev));
+        },
         []
     );
+
+    const handleDismissTooltip = useCallback(() => {
+        cancelPendingClose();
+        focusedRegionRef.current = null;
+        setActiveRegion(null);
+    }, [cancelPendingClose]);
+
+    useEffect(() => {
+        if (!activeRegion) return undefined;
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                handleDismissTooltip();
+            }
+        };
+
+        document.addEventListener('keydown', handleKeyDown, true);
+        return () => document.removeEventListener('keydown', handleKeyDown, true);
+    }, [activeRegion, handleDismissTooltip]);
+
+    useEffect(() => {
+        return () => cancelPendingClose();
+    }, [cancelPendingClose]);
 
     return (
         <div className="h-full flex flex-col relative group">
@@ -451,7 +605,7 @@ function FulfillmentView() {
                     zoom={2}
                     minZoom={2}
                     maxZoom={6}
-                    zoomControl={false}
+                    zoomControl={true}
                     attributionControl={false}
                     style={{ height: '100%', width: '100%', background: '#0a0a0a' }}
                     className="z-0"
@@ -460,26 +614,23 @@ function FulfillmentView() {
                         attribution='&copy; <a href="https://carto.com/">CARTO</a>'
                         url={theme === 'light' ? LIGHT_TILES : DARK_TILES}
                     />
-                    {locations.map((loc) => {
-                        const markerLabel = `${loc.name} hub — ${loc.statusLabel} (${loc.metric}: ${loc.metricValue})`;
-                        return (
-                            <Marker
-                                key={loc.id}
-                                position={[loc.lat, loc.lng]}
-                                icon={markerIcons[loc.id]}
-                                title={markerLabel}
-                                alt={markerLabel}
-                                eventHandlers={{
-                                    mouseover: () => setHoveredRegion(loc.id),
-                                    mouseout: () => setHoveredRegion(null),
-                                }}
-                            />
-                        );
-                    })}
+                    {FULFILLMENT_LOCATIONS.map((loc) => (
+                        <AccessibleHubMarker
+                            key={loc.id}
+                            loc={loc}
+                            icon={LOCATION_ICONS[loc.id].icon}
+                            accessibleLabel={LOCATION_ICONS[loc.id].label}
+                            onHoverStart={handleHoverStart}
+                            onHoverEnd={handleHoverEnd}
+                            onFocusHub={handleFocusHub}
+                            onBlurHub={handleBlurHub}
+                            onEscape={handleDismissTooltip}
+                        />
+                    ))}
                 </MapContainer>
 
                 {/* Header Overlay */}
-                <div className="absolute top-4 left-5 right-5 flex justify-between items-center z-20 pointer-events-none">
+                <div className="absolute top-4 left-14 right-5 flex justify-between items-center z-20 pointer-events-none">
                     <h4 className="text-white/60 font-medium text-[10px] tracking-widest uppercase">Global Delivery Health</h4>
                     <div className="flex gap-4 text-[9px] font-mono">
                         <div className="flex items-center gap-1.5">
@@ -493,16 +644,21 @@ function FulfillmentView() {
                     </div>
                 </div>
 
-                {/* Tooltips (Mimicking the new Leaflet style but adapted for absolute positioning over the container) */}
+                {/* Tooltips (Hoverable, focus-accessible, and Escape-dismissible) */}
                 <AnimatePresence>
-                    {locations.map((loc) => (
-                        hoveredRegion === loc.id && (
+                    {FULFILLMENT_LOCATIONS.map((loc) => (
+                        activeRegion === loc.id && (
                             <motion.div
                                 key={loc.id}
+                                id={`fulfillment-tooltip-${loc.id}`}
+                                role="tooltip"
                                 initial={{ opacity: 0, scale: 0.9 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.9 }}
-                                className={`absolute w-56 p-4 rounded-xl backdrop-blur-xl shadow-2xl z-50 pointer-events-none bg-black/90 border border-white/10 ${loc.tooltipPos}`}
+                                transition={{ duration: 0.15 }}
+                                onMouseEnter={cancelPendingClose}
+                                onMouseLeave={() => handleHoverEnd(loc.id)}
+                                className={`absolute w-56 p-4 rounded-xl backdrop-blur-xl shadow-2xl z-[500] pointer-events-auto bg-black/90 border border-white/10 ${loc.tooltipPos}`}
                             >
                                 <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
                                     <span className="font-display font-medium text-[11px] text-white">
@@ -528,7 +684,7 @@ function FulfillmentView() {
                                             className={`flex items-center gap-1 ${loc.status === 'critical' ? 'text-[#FF4D4D]' : 'text-[#27F59F]'
                                                 }`}
                                         >
-                                            {loc.status === 'critical' ? <AlertTriangle size={8} /> : <CheckCircle size={8} />}
+                                            {loc.status === 'critical' ? <AlertTriangle size={8} aria-hidden="true" /> : <CheckCircle size={8} aria-hidden="true" />}
                                             {loc.statusLabel}
                                         </span>
                                     </div>

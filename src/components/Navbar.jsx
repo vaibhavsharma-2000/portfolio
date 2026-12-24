@@ -47,11 +47,12 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Mobile Menu Click Outside
+    // Mobile Menu Click Outside & Escape Key
     useEffect(() => {
+        if (!isOpen) return;
+
         const handleClickOutside = (event) => {
             if (
-                isOpen &&
                 menuRef.current &&
                 !menuRef.current.contains(event.target) &&
                 buttonRef.current &&
@@ -61,9 +62,19 @@ const Navbar = () => {
             }
         };
 
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                setIsOpen(false);
+                buttonRef.current?.focus();
+            }
+        };
+
         document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleKeyDown);
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKeyDown);
         };
     }, [isOpen]);
 
@@ -151,6 +162,7 @@ const Navbar = () => {
                         variant="glass"
                         aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                         aria-expanded={isOpen}
+                        aria-controls="mobile-navigation-menu"
                     >
                         {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
                     </IconButton>
@@ -161,6 +173,7 @@ const Navbar = () => {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
+                        id="mobile-navigation-menu"
                         ref={menuRef}
                         initial={{ opacity: 0, y: -20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -168,11 +181,12 @@ const Navbar = () => {
                         className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-40 bg-[#0a0a0a]/90 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden md:hidden"
                     >
                         <div className="flex flex-col gap-2">
-                            {navItems.map((item, i) => (
+                            {navItems.map((item) => (
                                 <button
                                     key={item.id}
+                                    type="button"
                                     onClick={() => scrollToSection(item.id)}
-                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all ${activeTab === item.id ? 'text-brand bg-white/5' : 'text-white/80 hover:text-white hover:bg-white/5'}`}
+                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${activeTab === item.id ? 'text-brand bg-white/5' : 'text-white/80 hover:text-white hover:bg-white/5'}`}
                                 >
                                     {item.label}
                                 </button>

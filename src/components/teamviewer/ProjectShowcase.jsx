@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
+import AccessibleDialog from '../a11y/AccessibleDialog';
 import psaMatrixImg from '../../assets/teamviewer/problem-solution-matrix.webp';
 import heuristicEvalImg from '../../assets/teamviewer/heuristic-evaluation.webp';
 
@@ -317,8 +318,11 @@ function ProjectBody({ project, onImageClick }) {
                                 <h5 className="text-lg md:text-xl font-semibold text-white mb-3">{step.title}</h5>
                                 <p className="text-white/55 text-base md:text-lg leading-relaxed">{step.description}</p>
                                 {step.image && (
-                                    <motion.div
-                                        className="mt-6 rounded-2xl overflow-hidden border border-white/10 bg-[#e5e5e5] shadow-2xl cursor-zoom-in relative group/img"
+                                    <motion.button
+                                        type="button"
+                                        aria-label={`Expand image: ${step.imageAlt}`}
+                                        aria-haspopup="dialog"
+                                        className="block w-full text-left mt-6 rounded-2xl overflow-hidden border border-white/10 bg-[#e5e5e5] shadow-2xl cursor-zoom-in relative group/img focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4361EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
                                         whileHover={{ scale: 1.015 }}
                                         transition={{ duration: 0.4 }}
                                         onClick={() => onImageClick && onImageClick({
@@ -337,12 +341,12 @@ function ProjectBody({ project, onImageClick }) {
                                             decoding="async"
                                             className="w-full h-auto"
                                         />
-                                        <div className="absolute inset-0 bg-black/0 group-hover/img:bg-black/10 transition-colors flex items-center justify-center pointer-events-none">
-                                            <span className="opacity-0 group-hover/img:opacity-100 bg-black/60 text-white backdrop-blur-sm px-4 py-2 rounded-full text-xs tracking-widest uppercase font-bold transition-opacity duration-300">
+                                        <span aria-hidden="true" className="absolute inset-0 bg-black/0 group-hover/img:bg-black/10 group-focus-visible/img:bg-black/10 transition-colors flex items-center justify-center pointer-events-none">
+                                            <span className="opacity-0 group-hover/img:opacity-100 group-focus-visible/img:opacity-100 bg-black/60 text-white backdrop-blur-sm px-4 py-2 rounded-full text-xs tracking-widest uppercase font-bold transition-opacity duration-300">
                                                 Click to Expand
                                             </span>
-                                        </div>
-                                    </motion.div>
+                                        </span>
+                                    </motion.button>
                                 )}
                             </div>
                         </motion.div>
@@ -599,34 +603,34 @@ export function ProjectShowcase() {
             {/* FULLSCREEN LIGHTBOX SECTION */}
             <AnimatePresence>
                 {lightboxImage && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        onClick={() => setLightboxImage(null)}
-                        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 md:p-10 cursor-zoom-out backdrop-blur-sm"
+                    <AccessibleDialog
+                        key={lightboxImage.src}
+                        onClose={() => setLightboxImage(null)}
+                        labelledBy="teamviewer-lightbox-title"
+                        closeLabel="Close expanded image"
+                        containerClassName="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10"
+                        backdropClassName="absolute inset-0 bg-black/95 backdrop-blur-sm cursor-zoom-out"
+                        panelClassName="relative max-w-full max-h-full flex items-center justify-center"
+                        closeButtonClassName="fixed top-6 right-6 z-10 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        closeButtonMotionProps={{ whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}
+                        closeIcon={<span aria-hidden="true" className="text-lg leading-none">✕</span>}
+                        panelInitial={{ scale: 0.9, opacity: 0 }}
+                        panelAnimate={{ scale: 1, opacity: 1 }}
+                        panelExit={{ scale: 0.9, opacity: 0 }}
+                        panelTransition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        <motion.img
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        <h2 id="teamviewer-lightbox-title" className="sr-only">
+                            {lightboxImage.alt || 'Expanded research image'}
+                        </h2>
+                        <img
                             src={lightboxImage.src}
                             alt={lightboxImage.alt}
                             width={lightboxImage.width}
                             height={lightboxImage.height}
                             decoding="async"
-                            className="max-w-full max-h-full w-auto h-auto rounded-2xl shadow-2xl border border-white/10"
+                            className="max-w-full max-h-[85vh] w-auto h-auto rounded-2xl shadow-2xl border border-white/10 object-contain"
                         />
-                        {/* Close button */}
-                        <div
-                            aria-hidden="true"
-                            className="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors pointer-events-none"
-                        >
-                            ✕
-                        </div>
-                    </motion.div>
+                    </AccessibleDialog>
                 )}
             </AnimatePresence>
         </section>
