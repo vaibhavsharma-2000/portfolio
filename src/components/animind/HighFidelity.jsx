@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Section } from "./Section";
 import { Code, Play, Terminal, ExternalLink } from "lucide-react";
-import imgAntigravity from "../../assets/animind/a9ee5152eb2c86bb7f932a8e814bb0cbcb9cd1b7.png";
+import imgAntigravity from "../../assets/animind/a9ee5152eb2c86bb7f932a8e814bb0cbcb9cd1b7.webp";
 
 export function HighFidelity() {
     const containerRef = useRef(null);
@@ -138,7 +138,7 @@ export function HighFidelity() {
                             <span className="text-[10px] text-white font-mono uppercase">Antigravity Editor</span>
                         </div>
                         <div className="bg-[#121212] p-1 rounded-xl border border-white/10 overflow-hidden">
-                            <img src={imgAntigravity} alt="Google Antigravity Editor" loading="lazy" className="w-full h-auto rounded-lg opacity-90 hover:opacity-100 transition-opacity" />
+                            <img src={imgAntigravity} alt="Google Antigravity Editor" width={1916} height={1157} loading="lazy" decoding="async" className="w-full h-auto rounded-lg opacity-90 hover:opacity-100 transition-opacity" />
                         </div>
                     </div>
 

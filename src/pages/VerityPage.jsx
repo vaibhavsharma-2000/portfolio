@@ -34,12 +34,7 @@ const VERITY_JSON_LD = {
 
 export default function VerityPage() {
     return (
-        <motion.main
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="verity-page bg-[#0a0a0a] min-h-screen text-white"
-        >
+        <main className="verity-page bg-[#0a0a0a] min-h-screen text-white">
             <SEOHead
                 title="Verity — AI-Driven SaaS Dashboard UX Case Study"
                 description="UX case study for Verity, an AI-driven decision engine and SaaS dashboard designed for high-end fashion merchants. Featuring user research, interactive prototypes, and design system development."
@@ -139,7 +134,7 @@ export default function VerityPage() {
                     VERITY — Designed by Vaibhav Sharma · 2026
                 </p>
             </div>
-        </motion.main>
+        </main>
     );
 }
 

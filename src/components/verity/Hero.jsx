@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowLeft, X, ExternalLink, Play, Monitor } from 'lucide-react';
 
-const verityMockupImg = '/assets/verity/overview-dark.png';
+const verityMockupImg = '/assets/verity/overview-dark.webp';
 
 const FIGMA_SITE = 'https://yang-dull-27767610.figma.site/';
 
@@ -41,6 +41,10 @@ const MockupSection = () => {
                             <img
                                 src={verityMockupImg}
                                 alt="VERITY Dashboard Overview"
+                                width={1920}
+                                height={1218}
+                                decoding="async"
+                                fetchPriority="high"
                                 className="w-full h-full object-cover"
                             />
                             {/* Screen Glare */}
@@ -76,9 +80,9 @@ export function Hero() {
                 <div className="max-w-7xl mx-auto w-full z-10 mt-20">
                     {/* Tag */}
                     <motion.span
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
+                        initial={{ y: 12 }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="inline-block text-[var(--verity-accent-text)] font-bold tracking-[0.3em] uppercase text-xs mb-6 border border-[var(--verity-accent-text)]/50 px-4 py-1.5 rounded-full bg-[#7B61FF]/5"
                     >
                         SaaS Dashboard Design
@@ -86,9 +90,9 @@ export function Hero() {
 
                     {/* Heading — uses global font-serif = Playfair Display */}
                     <motion.h1
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
+                        initial={{ y: 16 }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-6xl md:text-8xl lg:text-9xl mb-8"
                     >
                         VERITY
@@ -229,6 +233,8 @@ export function Hero() {
                                             title="VERITY — Live Figma Site"
                                             className="w-full h-full border-0"
                                             allow="fullscreen"
+                                            sandbox="allow-scripts allow-same-origin allow-presentation"
+                                            referrerPolicy="no-referrer"
                                         />
                                         {/* Close / dismiss button */}
                                         <button
