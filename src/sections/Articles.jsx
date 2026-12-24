@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { IconButton } from '../components/a11y/IconButton';
 
 const publications = [
     {
@@ -84,7 +85,7 @@ const MagneticButton = ({ children, url }) => {
             className="inline-flex items-center gap-2 px-8 py-4 bg-brand text-dark font-sans font-bold rounded-full transition-shadow duration-300 hover:shadow-[0_0_25px_rgba(255,193,7,0.4)]"
         >
             {children}
-            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform group-hover:translate-x-1">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform group-hover:translate-x-1" aria-hidden="true">
                 <path d="M3.64645 11.3536C3.45118 11.5488 3.45118 11.8655 3.64645 12.0607C3.84171 12.2559 4.15829 12.2559 4.35355 12.0607L3.64645 11.3536ZM11.1213 4.87868C11.1213 4.60254 10.8975 4.37868 10.6213 4.37868L6.12132 4.37868C5.84518 4.37868 5.62132 4.60254 5.62132 4.87868C5.62132 5.15482 5.84518 5.37868 6.12132 5.37868L10.1213 5.37868L10.1213 9.37868C10.1213 9.65482 10.3452 9.87868 10.6213 9.87868C10.8975 9.87868 11.1213 9.65482 11.1213 9.37868L11.1213 4.87868ZM4.35355 12.0607L10.9749 5.43934L10.2678 4.73223L3.64645 11.3536L4.35355 12.0607Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
             </svg>
         </motion.a>
@@ -143,7 +144,9 @@ const Articles = () => {
                                 layoutId={`container-${selectedPub.id}`}
                                 className="relative w-full max-w-4xl bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 md:p-16 overflow-hidden shadow-2xl"
                             >
-                                <motion.button
+                                <IconButton
+                                    as={motion.button}
+                                    label="Close publication modal"
                                     onClick={() => setSelectedId(null)}
                                     className="absolute top-8 right-8 text-neutral-400 hover:text-white transition-colors p-2"
                                     whileHover={{ rotate: 90 }}
@@ -152,7 +155,7 @@ const Articles = () => {
                                         <line x1="18" y1="6" x2="6" y2="18"></line>
                                         <line x1="6" y1="6" x2="18" y2="18"></line>
                                     </svg>
-                                </motion.button>
+                                </IconButton>
 
                                 <div className="space-y-8">
                                     <motion.h3

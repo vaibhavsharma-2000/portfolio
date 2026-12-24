@@ -613,14 +613,17 @@ export function ProjectShowcase() {
                             exit={{ scale: 0.9, opacity: 0 }}
                             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                             src={lightboxImage.src}
-                            alt={lightboxImage.alt || "Expanded view"}
+                            alt={lightboxImage.alt}
                             width={lightboxImage.width}
                             height={lightboxImage.height}
                             decoding="async"
                             className="max-w-full max-h-full w-auto h-auto rounded-2xl shadow-2xl border border-white/10"
                         />
                         {/* Close button */}
-                        <div className="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors pointer-events-none">
+                        <div
+                            aria-hidden="true"
+                            className="absolute top-6 right-6 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors pointer-events-none"
+                        >
                             ✕
                         </div>
                     </motion.div>

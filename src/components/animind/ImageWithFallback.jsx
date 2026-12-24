@@ -18,7 +18,7 @@ export function ImageWithFallback(props) {
             style={style}
         >
             <div className="flex items-center justify-center w-full h-full">
-                <img src={ERROR_IMG_SRC} alt="Error loading image" width={width ?? 88} height={height ?? 88} decoding={decoding} {...rest} data-original-url={src} />
+                <img src={ERROR_IMG_SRC} alt={alt} width={width ?? 88} height={height ?? 88} decoding={decoding} {...rest} data-original-url={src} />
             </div>
         </div>
     ) : (

@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
+import { ThemeImage } from '../a11y/ThemeImage';
 
 const designs = [
     { darkSrc: '/assets/verity/overview-dark.webp', lightSrc: '/assets/verity/overview-light.webp', darkWidth: 1920, darkHeight: 1218, lightWidth: 1920, lightHeight: 1222, title: 'Dashboard Overview' },
@@ -86,36 +87,20 @@ export function HighFidelitySection() {
                                         ? (isDarkMode ? 'bg-[#0a0a0a]' : 'bg-[#f8f9fa]')
                                         : 'bg-transparent'
                                     }`}>
-                                    {/* Dark Mode Image */}
-                                    <motion.img
-                                        src={design.darkSrc}
-                                        alt={`${design.title} Dark`}
-                                        width={design.darkWidth}
-                                        height={design.darkHeight}
-                                        loading="lazy"
-                                        decoding="async"
+                                    <ThemeImage
+                                        darkSrc={design.darkSrc}
+                                        lightSrc={design.lightSrc}
+                                        darkAlt={`${design.title} — Dark Mode`}
+                                        lightAlt={`${design.title} — Light Mode`}
+                                        darkWidth={design.darkWidth}
+                                        darkHeight={design.darkHeight}
+                                        lightWidth={design.lightWidth}
+                                        lightHeight={design.lightHeight}
+                                        isDarkMode={isDarkMode}
+                                        hasLoadedLightMode={hasLoadedLightMode}
                                         className={`absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.03] ${design.title === 'Fulfillment Tracker' ? 'object-contain' : 'object-cover object-top'
                                             }`}
-                                        initial={false}
-                                        animate={{ opacity: isDarkMode ? 1 : 0 }}
-                                        transition={{ duration: 0.5 }}
                                     />
-                                    {/* Light Mode Image */}
-                                    {hasLoadedLightMode && (
-                                        <motion.img
-                                            src={design.lightSrc}
-                                            alt={`${design.title} Light`}
-                                            width={design.lightWidth}
-                                            height={design.lightHeight}
-                                            loading="lazy"
-                                            decoding="async"
-                                            className={`absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.03] ${design.title === 'Fulfillment Tracker' ? 'object-contain' : 'object-cover object-top'
-                                                }`}
-                                            initial={{ opacity: 0 }}
-                                            animate={{ opacity: isDarkMode ? 0 : 1 }}
-                                            transition={{ duration: 0.5 }}
-                                        />
-                                    )}
                                 </div>
 
                                 {/* Overlay Gradient */}
