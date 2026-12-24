@@ -233,6 +233,8 @@ export function Hero() {
                                             title="VERITY — Live Figma Site"
                                             className="w-full h-full border-0"
                                             allow="fullscreen"
+                                            sandbox="allow-scripts allow-same-origin allow-presentation"
+                                            referrerPolicy="no-referrer"
                                         />
                                         {/* Close / dismiss button */}
                                         <button

@@ -153,6 +153,8 @@ const BrewQuestPage = () => {
                                     title="BrewQuest Prototype"
                                     src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FWazGPjEhPbaiOhz3u1GPpu%2FARPA%3Fnode-id%3D487-748%26p%3Df%26viewport%3D401%252C421%252C0.13%26t%3DQu18AfE1HaBlRfza-0%26scaling%3Dscale-down%26content-scaling%3Dfixed%26starting-point-node-id%3D487%253A750%26show-proto-sidebar%3D1"
                                     allowFullScreen
+                                    sandbox="allow-scripts allow-same-origin allow-presentation"
+                                    referrerPolicy="no-referrer"
                                     style={{ border: 'none' }}
                                 />
                             )}
