@@ -1,9 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-
-const CV_DOWNLOAD_URL =
-    'https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt';
+import { CV_PREVIEW_URL } from '../data/contact';
 
 const FEATURED_CASE_STUDIES = [
     {
@@ -62,11 +60,11 @@ export default function NotFoundPage() {
                             Back to Home
                         </Link>
                         <a
-                            href={CV_DOWNLOAD_URL}
+                            href={CV_PREVIEW_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label="Download CV as PDF"
-                            title="Download CV"
+                            aria-label="Preview CV in new tab"
+                            title="Preview CV"
                             className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-brand text-dark text-xs sm:text-sm font-semibold hover:bg-amber-300 transition-all duration-200 active:scale-95"
                         >
                             CV

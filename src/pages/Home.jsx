@@ -86,9 +86,9 @@ function Home() {
                 </section>
 
                 {/* Footer / Contact */}
-                <footer id="contact" role="contentinfo">
+                <div id="contact">
                     <Footer />
-                </footer>
+                </div>
             </main>
         </>
     );
