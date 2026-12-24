@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, List, Check } from 'lucide-react';
 import { INTERNAL_CASE_STUDIES, getCaseStudyContext } from '../data/caseStudies';
 import CaseStudyFooter from './CaseStudyFooter';
+import { getScrollBehavior } from '../utils/motion';
 
 const TOP_BAR_OFFSET = 72;
 
@@ -106,7 +107,7 @@ export default function CaseStudyLayout({
         const targetTop = el.getBoundingClientRect().top + window.scrollY - TOP_BAR_OFFSET;
         window.scrollTo({
             top: Math.max(0, targetTop),
-            behavior: 'smooth',
+            behavior: getScrollBehavior(),
         });
         setActiveSection(id);
         setSectionsMenuOpen(false);

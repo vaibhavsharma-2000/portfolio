@@ -2,6 +2,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Home } from 'lucide-react';
 import { ActionPill, IconButton } from './ui';
+import { getScrollBehavior } from '../utils/motion';
+import { CV_PREVIEW_URL } from '../data/contact';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -83,7 +85,7 @@ const Navbar = () => {
         if (element) {
             window.scrollTo({
                 top: element.offsetTop - 80, // Offset for fixed navbar
-                behavior: 'smooth'
+                behavior: getScrollBehavior()
             });
             setActiveTab(id);
             setIsOpen(false);
@@ -119,13 +121,13 @@ const Navbar = () => {
                     ))}
 
                     <motion.a
-                        href="https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt"
+                        href={CV_PREVIEW_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.05 }}
                         className="ml-2 px-5 py-2 bg-brand text-dark text-sm font-sans font-bold rounded-full hover:shadow-[0_0_20px_rgba(255,193,7,0.4)] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                        aria-label="Download CV as PDF"
-                        title="Download CV"
+                        aria-label="Preview CV in new tab"
+                        title="Preview CV"
                     >
                         CV
                     </motion.a>
@@ -143,15 +145,15 @@ const Navbar = () => {
                     </IconButton>
 
                     <ActionPill
-                        href="https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt"
+                        href={CV_PREVIEW_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="primary"
                         size="lg"
                         motionProps={{ whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}
                         className="px-6 text-sm font-sans font-bold tracking-wide"
-                        aria-label="Download CV as PDF"
-                        title="Download CV"
+                        aria-label="Preview CV in new tab"
+                        title="Preview CV"
                     >
                         CV
                     </ActionPill>

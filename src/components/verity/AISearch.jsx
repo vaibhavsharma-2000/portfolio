@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, DollarSign, TrendingUp, Users, BarChart3, Package, Target, Sparkles, Layers } from 'lucide-react';
 import { toast } from 'sonner';
 import { useComboboxKeyboard } from '../a11y/useComboboxKeyboard';
+import { getScrollBehavior } from '../../utils/motion';
 
 const suggestions = [
     { icon: DollarSign, label: "What's my true profit this week?", color: '#27F59F' },
@@ -71,8 +72,19 @@ export function AISearch() {
     useEffect(() => {
         const handleGlobalKeyDown = (event) => {
             if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+                const target = event.target;
+                const isOtherEditable =
+                    target instanceof HTMLElement &&
+                    target !== inputRef.current &&
+                    (target.tagName === 'INPUT' ||
+                        target.tagName === 'TEXTAREA' ||
+                        target.tagName === 'SELECT' ||
+                        target.isContentEditable);
+
+                if (isOtherEditable) return;
+
                 event.preventDefault();
-                inputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                inputRef.current?.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' });
                 inputRef.current?.focus();
                 setIsFocused(true);
             }
@@ -165,6 +177,7 @@ export function AISearch() {
                             ref={inputRef}
                             type="text"
                             role="combobox"
+                            aria-label="Ask Verity AI"
                             aria-expanded={showSuggestions}
                             aria-controls="verity-ai-suggestions"
                             aria-autocomplete="list"

@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useInView } from 'framer-motion';
 import { Briefcase, GraduationCap } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import { FilterPill } from '../components/ui';
+import { getScrollBehavior } from '../utils/motion';
 
 const experiences = [
     {
@@ -220,12 +221,12 @@ const Journey = () => {
     const scrollToCard = (id) => {
         const element = document.getElementById(`exp-${id}`);
         if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            element.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' });
         }
     };
 
     return (
-        <section id="experience" ref={containerRef} className="relative bg-[#0a0a0a] pt-8 md:pt-12">
+        <section ref={containerRef} className="relative bg-[#0a0a0a] pt-8 md:pt-12">
             <div className="max-w-6xl mx-auto px-6 pb-32 relative z-10">
                 <div className="flex flex-col md:flex-row gap-12 md:gap-24">
 
@@ -259,8 +260,8 @@ const Journey = () => {
                             <div className="hidden md:block relative h-64 w-full pl-6">
                                 <div className="absolute left-6 top-0 bottom-0 w-[1px] bg-neutral-800">
                                     <motion.div
-                                        style={{ height: useTransform(scrollYProgress, [0, 1], ["0%", "100%"]) }}
-                                        className="w-full bg-primary/40 shadow-[0_0_15px_rgba(255,193,7,0.2)]"
+                                        style={{ scaleY: scrollYProgress }}
+                                        className="w-full h-full origin-top will-change-transform bg-primary/40 shadow-[0_0_15px_rgba(255,193,7,0.2)]"
                                     />
                                 </div>
                                 
@@ -271,7 +272,7 @@ const Journey = () => {
                                             key={`dot-${exp.id}`}
                                             type="button"
                                             onClick={() => scrollToCard(exp.id)}
-                                            className="group relative cursor-pointer rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                            className="group relative cursor-pointer rounded-full min-w-6 min-h-6 flex items-center justify-center p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                                             aria-label={`Scroll to ${exp.role}`}
                                         >
                                             <motion.div
@@ -284,7 +285,7 @@ const Journey = () => {
                                                 className={`w-3.5 h-3.5 rounded-full border-[3px] border-[#0a0a0a] shadow-xl transition-colors duration-500`}
                                             />
                                             {/* Hover / Focus Tooltip */}
-                                            <div className="absolute left-6 top-1/2 -translate-y-1/2 px-3 py-1 bg-white/5 border border-white/10 rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                                            <div className="absolute left-8 top-1/2 -translate-y-1/2 px-3 py-1 bg-white/5 border border-white/10 rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                                                 <p className="text-[10px] font-mono text-neutral-300 uppercase tracking-tighter">
                                                     {exp.date}
                                                 </p>

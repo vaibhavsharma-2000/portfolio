@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
-import AccessibleDialog from '../a11y/AccessibleDialog';
+import * as Dialog from '@radix-ui/react-dialog';
 import psaMatrixImg from '../../assets/teamviewer/problem-solution-matrix.webp';
 import heuristicEvalImg from '../../assets/teamviewer/heuristic-evaluation.webp';
 
@@ -254,6 +254,9 @@ const projects = [
    Expanded Project Content
    ═══════════════════════════════════════════ */
 function ProjectBody({ project, onImageClick }) {
+    const impactGridRef = useRef(null);
+    const isImpactInView = useInView(impactGridRef);
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -325,12 +328,12 @@ function ProjectBody({ project, onImageClick }) {
                                         className="block w-full text-left mt-6 rounded-2xl overflow-hidden border border-white/10 bg-[#e5e5e5] shadow-2xl cursor-zoom-in relative group/img focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4361EE] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
                                         whileHover={{ scale: 1.015 }}
                                         transition={{ duration: 0.4 }}
-                                        onClick={() => onImageClick && onImageClick({
+                                        onClick={(e) => onImageClick && onImageClick({
                                             src: step.image,
                                             alt: step.imageAlt,
                                             width: step.imageWidth,
                                             height: step.imageHeight,
-                                        })}
+                                        }, e.currentTarget)}
                                     >
                                         <img
                                             src={step.image}
@@ -431,7 +434,11 @@ function ProjectBody({ project, onImageClick }) {
             {/* Impact */}
             <div className="pt-8">
                 <p className="text-white/30 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-6">The Impact</p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div
+                    ref={impactGridRef}
+                    data-in-view={isImpactInView ? 'true' : 'false'}
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-6"
+                >
                     {project.impact.map((item, i) => (
                         <motion.div
                             key={i}
@@ -467,6 +474,12 @@ export function ProjectShowcase() {
     // using a Set-like state to allow multiple open at once. This fixes the "scroll to end" jump issue when toggling.
     const [openStates, setOpenStates] = useState({});
     const [lightboxImage, setLightboxImage] = useState(null);
+    const lightboxTriggerRef = useRef(null);
+
+    const handleOpenLightbox = (imageData, triggerEl) => {
+        lightboxTriggerRef.current = triggerEl;
+        setLightboxImage(imageData);
+    };
 
     const toggleOpen = (idx) => {
         setOpenStates(prev => ({
@@ -586,7 +599,7 @@ export function ProjectShowcase() {
                                             className="overflow-hidden"
                                         >
                                             <div className="px-0 md:pl-20 mt-4 md:mt-8">
-                                                <ProjectBody project={project} onImageClick={setLightboxImage} />
+                                                <ProjectBody project={project} onImageClick={handleOpenLightbox} />
                                             </div>
                                         </motion.div>
                                     )}
@@ -601,38 +614,85 @@ export function ProjectShowcase() {
             <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#4361EE]/5 blur-[200px] rounded-full pointer-events-none" />
 
             {/* FULLSCREEN LIGHTBOX SECTION */}
-            <AnimatePresence>
-                {lightboxImage && (
-                    <AccessibleDialog
-                        key={lightboxImage.src}
-                        onClose={() => setLightboxImage(null)}
-                        labelledBy="teamviewer-lightbox-title"
-                        closeLabel="Close expanded image"
-                        containerClassName="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10"
-                        backdropClassName="absolute inset-0 bg-black/95 backdrop-blur-sm cursor-zoom-out"
-                        panelClassName="relative max-w-full max-h-full flex items-center justify-center"
-                        closeButtonClassName="fixed top-6 right-6 z-10 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        closeButtonMotionProps={{ whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}
-                        closeIcon={<span aria-hidden="true" className="text-lg leading-none">✕</span>}
-                        panelInitial={{ scale: 0.9, opacity: 0 }}
-                        panelAnimate={{ scale: 1, opacity: 1 }}
-                        panelExit={{ scale: 0.9, opacity: 0 }}
-                        panelTransition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                        <h2 id="teamviewer-lightbox-title" className="sr-only">
-                            {lightboxImage.alt || 'Expanded research image'}
-                        </h2>
-                        <img
-                            src={lightboxImage.src}
-                            alt={lightboxImage.alt}
-                            width={lightboxImage.width}
-                            height={lightboxImage.height}
-                            decoding="async"
-                            className="max-w-full max-h-[85vh] w-auto h-auto rounded-2xl shadow-2xl border border-white/10 object-contain"
-                        />
-                    </AccessibleDialog>
-                )}
-            </AnimatePresence>
+            <Dialog.Root
+                open={Boolean(lightboxImage)}
+                onOpenChange={(open) => {
+                    if (!open) setLightboxImage(null);
+                }}
+            >
+                <AnimatePresence>
+                    {lightboxImage && (
+                        <Dialog.Portal forceMount key={lightboxImage.src}>
+                            <Dialog.Overlay asChild forceMount>
+                                <motion.div
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm cursor-zoom-out data-[state=closed]:pointer-events-none"
+                                />
+                            </Dialog.Overlay>
+                            <Dialog.Content
+                                asChild
+                                forceMount
+                                aria-modal="true"
+                                aria-label={lightboxImage.alt || 'Expanded research image'}
+                                onCloseAutoFocus={(event) => {
+                                    event.preventDefault();
+                                    lightboxTriggerRef.current?.focus();
+                                }}
+                            >
+                                <motion.div
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    exit={{ opacity: 0 }}
+                                    transition={{ duration: 0.2 }}
+                                    onClick={(e) => {
+                                        if (e.target === e.currentTarget) {
+                                            setLightboxImage(null);
+                                        }
+                                    }}
+                                    className="fixed inset-0 z-[101] flex items-center justify-center p-4 md:p-10 cursor-zoom-out focus:outline-none data-[state=closed]:pointer-events-none"
+                                >
+                                    <Dialog.Title className="sr-only">
+                                        {lightboxImage.alt || 'Expanded research image'}
+                                    </Dialog.Title>
+                                    <Dialog.Description className="sr-only">
+                                        Full-screen preview of {lightboxImage.alt || 'research diagram'}. Press Escape or activate the close button to dismiss.
+                                    </Dialog.Description>
+                                    <Dialog.Close asChild>
+                                        <motion.button
+                                            type="button"
+                                            aria-label="Close expanded image"
+                                            whileHover={{ scale: 1.05 }}
+                                            whileTap={{ scale: 0.95 }}
+                                            className="fixed top-6 right-6 z-10 pointer-events-auto cursor-pointer w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4361EE] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                                        >
+                                            <span aria-hidden="true" className="text-lg leading-none">✕</span>
+                                        </motion.button>
+                                    </Dialog.Close>
+                                    <motion.div
+                                        initial={{ scale: 0.9, opacity: 0 }}
+                                        animate={{ scale: 1, opacity: 1 }}
+                                        exit={{ scale: 0.9, opacity: 0 }}
+                                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                                        className="relative max-w-full max-h-full flex items-center justify-center cursor-default"
+                                    >
+                                        <img
+                                            src={lightboxImage.src}
+                                            alt={lightboxImage.alt}
+                                            width={lightboxImage.width}
+                                            height={lightboxImage.height}
+                                            decoding="async"
+                                            className="max-w-full max-h-[85vh] w-auto h-auto rounded-2xl shadow-2xl border border-white/10 object-contain"
+                                        />
+                                    </motion.div>
+                                </motion.div>
+                            </Dialog.Content>
+                        </Dialog.Portal>
+                    )}
+                </AnimatePresence>
+            </Dialog.Root>
         </section>
     );
 }

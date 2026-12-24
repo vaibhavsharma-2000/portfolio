@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
-import AccessibleDialog from '../components/a11y/AccessibleDialog';
+import * as Dialog from '@radix-ui/react-dialog';
 
 const publications = [
     {
@@ -94,7 +94,13 @@ const MagneticButton = ({ children, url }) => {
 
 const Articles = () => {
     const [selectedId, setSelectedId] = useState(null);
+    const triggerRef = useRef(null);
     const selectedPub = publications.find(p => p.id === selectedId);
+
+    const handleOpen = (id, triggerEl) => {
+        triggerRef.current = triggerEl;
+        setSelectedId(id);
+    };
 
     return (
         <section className="pb-24 px-6 md:px-12 bg-dark">
@@ -111,18 +117,15 @@ const Articles = () => {
                         >
                             <button
                                 type="button"
-                                onClick={() => setSelectedId(pub.id)}
+                                onClick={(e) => handleOpen(pub.id, e.currentTarget)}
                                 aria-haspopup="dialog"
                                 className="w-full text-left group cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4 focus-visible:ring-offset-dark"
                             >
                                 <span className="flex items-start gap-4">
                                     <span aria-hidden="true" className="mt-2 w-2 h-2 rounded-full bg-brand flex-shrink-0 shadow-[0_0_8px_#FFC107]" />
-                                    <motion.span
-                                        layoutId={`title-${pub.id}`}
-                                        className="block text-[18px] md:text-[24px] font-sans font-medium text-white group-hover:text-brand group-focus-visible:text-brand transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(255,193,7,0.3)] leading-tight max-w-4xl"
-                                    >
+                                    <span className="block text-[18px] md:text-[24px] font-sans font-medium text-white group-hover:text-brand group-focus-visible:text-brand transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(255,193,7,0.3)] leading-tight max-w-4xl">
                                         {pub.title}
-                                    </motion.span>
+                                    </span>
                                 </span>
                                 <span className="mt-4 ml-6 flex flex-col md:flex-row md:items-center gap-4 text-neutral-500 text-sm font-sans">
                                     <span>{pub.reference.split('.')[0]}</span>
@@ -135,54 +138,113 @@ const Articles = () => {
                 </div>
 
                 {/* Modal View */}
-                <AnimatePresence>
-                    {selectedId && selectedPub && (
-                        <AccessibleDialog
-                            key={selectedPub.id}
-                            onClose={() => setSelectedId(null)}
-                            labelledBy={`publication-title-${selectedPub.id}`}
-                            closeLabel="Close publication details"
-                            panelLayoutId={`container-${selectedPub.id}`}
-                        >
-                            <div className="space-y-8">
-                                <motion.h3
-                                    id={`publication-title-${selectedPub.id}`}
-                                    layoutId={`title-${selectedPub.id}`}
-                                    className="text-3xl md:text-4xl font-sans font-bold text-white leading-tight pr-10"
-                                >
-                                    {selectedPub.title}
-                                </motion.h3>
+                <Dialog.Root
+                    open={Boolean(selectedPub)}
+                    onOpenChange={(open) => {
+                        if (!open) setSelectedId(null);
+                    }}
+                >
+                    <AnimatePresence>
+                        {selectedPub && (
+                            <Dialog.Portal forceMount key={selectedPub.id}>
+                                <Dialog.Overlay asChild forceMount>
+                                    <motion.div
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        exit={{ opacity: 0 }}
+                                        transition={{ duration: 0.2 }}
+                                        className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md data-[state=closed]:pointer-events-none"
+                                    />
+                                </Dialog.Overlay>
+                                <div className="fixed inset-0 z-[101] flex items-center justify-center px-4 py-8 pointer-events-none">
+                                    <Dialog.Content
+                                        asChild
+                                        forceMount
+                                        aria-modal="true"
+                                        onCloseAutoFocus={(event) => {
+                                            event.preventDefault();
+                                            triggerRef.current?.focus();
+                                        }}
+                                    >
+                                        <motion.div
+                                            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                                            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                                            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                                            className="pointer-events-auto data-[state=closed]:pointer-events-none w-full max-w-[360px] sm:max-w-2xl max-h-[85dvh] bg-[#181818]/95 backdrop-blur-xl border border-white/10 rounded-[28px] shadow-2xl flex flex-col overflow-hidden focus:outline-none"
+                                        >
+                                            {/* Pinned Header */}
+                                            <div className="px-6 pt-6 pb-5 md:px-10 md:pt-8 md:pb-6 border-b border-white/10 flex items-start justify-between gap-4 shrink-0">
+                                                <Dialog.Title asChild>
+                                                    <h3 className="text-[22px] md:text-3xl font-sans font-bold tracking-tight text-white leading-[1.25] pr-2">
+                                                        {selectedPub.title}
+                                                    </h3>
+                                                </Dialog.Title>
+                                                <Dialog.Close asChild>
+                                                    <motion.button
+                                                        type="button"
+                                                        aria-label="Close publication details"
+                                                        whileHover={{ rotate: 90 }}
+                                                        whileTap={{ scale: 0.95 }}
+                                                        className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 text-neutral-300 hover:bg-white/15 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]"
+                                                    >
+                                                        <svg
+                                                            width="18"
+                                                            height="18"
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth="2"
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <line x1="18" y1="6" x2="6" y2="18" />
+                                                            <line x1="6" y1="6" x2="18" y2="18" />
+                                                        </svg>
+                                                    </motion.button>
+                                                </Dialog.Close>
+                                            </div>
 
-                                <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.2 }}
-                                    className="space-y-6"
-                                >
-                                    <div className="p-4 rounded-2xl bg-white/5 border border-white/5">
-                                        <p className="text-brand font-medium text-sm mb-1 uppercase tracking-wider">Reference</p>
-                                        <p className="text-neutral-300 font-sans text-sm md:text-base leading-relaxed italic">
-                                            {selectedPub.reference}
-                                        </p>
-                                    </div>
+                                            {/* Scrollable Middle Body */}
+                                            <div className="modal-scroll-body px-6 py-5 md:px-10 md:py-6 overflow-y-auto flex-1 min-h-0">
+                                                <div className="bg-[#222222] border border-white/10 rounded-2xl p-4">
+                                                    <p className="text-brand text-[11px] font-semibold tracking-[0.14em] uppercase">
+                                                        Reference
+                                                    </p>
+                                                    <p className="text-neutral-300 italic font-sans text-sm md:text-base mt-1.5 leading-relaxed">
+                                                        {selectedPub.reference}
+                                                    </p>
+                                                </div>
 
-                                    <div className="space-y-4">
-                                        <p className="text-neutral-400 font-sans uppercase text-xs tracking-[0.2em] font-bold">Abstract</p>
-                                        <p className="text-neutral-200 font-sans text-lg md:text-xl leading-relaxed">
-                                            {selectedPub.description}
-                                        </p>
-                                    </div>
+                                                <div className="mt-6">
+                                                    <p className="text-neutral-400 font-sans text-[11px] font-semibold tracking-[0.16em] uppercase mb-3">
+                                                        Abstract
+                                                    </p>
+                                                    <Dialog.Description asChild>
+                                                        <p className="text-neutral-200 font-sans text-[15px] md:text-lg leading-[1.6] font-normal">
+                                                            {selectedPub.description}
+                                                        </p>
+                                                    </Dialog.Description>
+                                                </div>
+                                            </div>
 
-                                    <div className="pt-8 flex justify-center md:justify-start">
-                                        <MagneticButton url={selectedPub.fullUrl}>
-                                            View Full Publication
-                                        </MagneticButton>
-                                    </div>
-                                </motion.div>
-                            </div>
-                        </AccessibleDialog>
-                    )}
-                </AnimatePresence>
+                                            {/* Pinned Footer */}
+                                            <div className="px-6 pt-4 pb-5 md:px-10 md:py-6 border-t border-white/10 flex flex-col items-center shrink-0">
+                                                <MagneticButton url={selectedPub.fullUrl}>
+                                                    View Full Publication
+                                                </MagneticButton>
+                                                <p className="text-neutral-500 text-xs mt-3 tracking-wide font-sans">
+                                                    Press Esc to close
+                                                </p>
+                                            </div>
+                                        </motion.div>
+                                    </Dialog.Content>
+                                </div>
+                            </Dialog.Portal>
+                        )}
+                    </AnimatePresence>
+                </Dialog.Root>
             </div>
         </section>
     );
