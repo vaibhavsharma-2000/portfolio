@@ -52,12 +52,7 @@ const TEAMVIEWER_JSON_LD = {
 
 export default function TeamViewerPage() {
     return (
-        <motion.main
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="teamviewer-page bg-[#0a0a0a] min-h-screen text-white"
-        >
+        <main className="teamviewer-page bg-[#0a0a0a] min-h-screen text-white">
             <SEOHead
                 title="TeamViewer UX Research Internship — Case Study"
                 description="6-month UX Research Internship at TeamViewer GmbH. AI-driven feedback pipelines, prototype validation with Nielsen's Heuristics, a knowledge retrieval AI agent, and ODI-based user research. By Vaibhav Sharma."
@@ -95,6 +90,6 @@ export default function TeamViewerPage() {
                 <ImpactSection />
                 <ReflectionSection />
             </article>
-        </motion.main>
+        </main>
     );
 }

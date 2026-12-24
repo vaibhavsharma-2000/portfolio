@@ -5,10 +5,10 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import UserFlow from '../components/UserFlow';
 import { ActionPill, OverflowSafeSection } from '../components/ui';
-import sketch1 from '../assets/Sketch-BrewQuest 1.png';
-import sketch2 from '../assets/Sketch-BrewQuest 2.png';
-import hifiMockups from '../assets/BrewQuest HiFi mockups.png';
-import personaImg from '../assets/Persona-BrewQuest.png';
+import sketch1 from '../assets/Sketch-BrewQuest 1.webp';
+import sketch2 from '../assets/Sketch-BrewQuest 2.webp';
+import hifiMockups from '../assets/BrewQuest HiFi mockups.webp';
+import personaImg from '../assets/Persona-BrewQuest.webp';
 
 const BREWQUEST_JSON_LD = {
     "@context": "https://schema.org",
@@ -64,9 +64,9 @@ const BrewQuestPage = () => {
             <section className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden">
                 <div className="max-w-7xl mx-auto w-full z-10 mt-20">
                     <motion.h1
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        initial={{ y: 16 }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-6xl md:text-8xl lg:text-9xl mb-8"
                     >
                         BrewQuest
@@ -155,6 +155,8 @@ const BrewQuestPage = () => {
                                     title="BrewQuest Prototype"
                                     src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FWazGPjEhPbaiOhz3u1GPpu%2FARPA%3Fnode-id%3D487-748%26p%3Df%26viewport%3D401%252C421%252C0.13%26t%3DQu18AfE1HaBlRfza-0%26scaling%3Dscale-down%26content-scaling%3Dfixed%26starting-point-node-id%3D487%253A750%26show-proto-sidebar%3D1"
                                     allowFullScreen
+                                    sandbox="allow-scripts allow-same-origin allow-presentation"
+                                    referrerPolicy="no-referrer"
                                     style={{ border: 'none' }}
                                 />
                             )}
@@ -275,7 +277,10 @@ const BrewQuestPage = () => {
                             <img
                                 src={personaImg}
                                 alt="Lukas Weber - User Persona"
+                                width={1073}
+                                height={1600}
                                 loading="lazy"
+                                decoding="async"
                                 className="w-full h-95% object-cover transition-transform duration-700 group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#FFC107]/20 to-transparent opacity-60" />
@@ -416,7 +421,7 @@ const BrewQuestPage = () => {
                             transition={{ duration: 0.8, ease: "easeOut" }}
                             className="bg-neutral-800 rounded-3xl overflow-hidden shadow-2xl border border-white/5"
                         >
-                            <img src={sketch1} alt="Early ideation sketch 1" loading="lazy" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
+                            <img src={sketch1} alt="Early ideation sketch 1" width={922} height={1430} loading="lazy" decoding="async" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
                         </motion.div>
 
                         <motion.div
@@ -426,7 +431,7 @@ const BrewQuestPage = () => {
                             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
                             className="bg-neutral-800 rounded-3xl overflow-hidden shadow-2xl border border-white/5"
                         >
-                            <img src={sketch2} alt="Early ideation sketch 2" loading="lazy" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
+                            <img src={sketch2} alt="Early ideation sketch 2" width={960} height={1420} loading="lazy" decoding="async" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
                         </motion.div>
                     </div>
 
@@ -460,7 +465,10 @@ const BrewQuestPage = () => {
                         <img
                             src={hifiMockups}
                             alt="BrewQuest High-Fidelity Mockups"
+                            width={1098}
+                            height={2400}
                             loading="lazy"
+                            decoding="async"
                             className="w-full h-auto contrast-85 brightness-95 transition-all duration-500"
                         />
                     </motion.div>
