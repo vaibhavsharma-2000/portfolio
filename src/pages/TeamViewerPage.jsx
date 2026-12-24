@@ -61,7 +61,7 @@ export default function TeamViewerPage() {
         <CaseStudyLayout
             projectSlug="teamviewer"
             sections={TEAMVIEWER_SECTIONS}
-            className="teamviewer-page"
+            className="teamviewer-page selection:bg-accent-fill selection:text-accent-on-fill"
         >
             <SEOHead
                 title="TeamViewer UX Research Internship — Case Study"

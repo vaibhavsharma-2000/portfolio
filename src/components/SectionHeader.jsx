@@ -11,14 +11,14 @@ const SectionHeader = ({ title }) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <h2 className="text-5xl md:text-7xl font-serif font-medium text-white tracking-tighter text-center">
+                    <h2 className="text-5xl md:text-7xl font-serif font-medium text-text-primary tracking-tighter text-center">
                         {title}
                     </h2>
                 </motion.div>
 
-                {/* Glow Underline */}
+                {/* Accent Underline */}
                 <motion.div
-                    className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] bg-brand max-w-[80%] md:max-w-none"
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] bg-accent-fill max-w-[80%] md:max-w-none"
                     initial={{ width: 0, opacity: 0 }}
                     whileInView={{ width: "100%", opacity: 1 }}
                     viewport={{ once: true }}

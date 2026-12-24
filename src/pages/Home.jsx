@@ -49,17 +49,17 @@ function Home() {
                 ogType="website"
             />
             {/* Skip to main content link for accessibility */}
-            <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-brand text-dark px-4 py-2 rounded z-50 font-bold">
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent-fill text-accent-on-fill px-4 py-2 rounded z-50 font-bold">
                 Skip to main content
             </a>
-            <main className="bg-dark selection:bg-brand selection:text-dark antialiased">
+            <main data-theme="home" className="bg-canvas text-text-primary selection:bg-accent-fill selection:text-accent-on-fill antialiased">
                 <Navbar />
                 <header id="home" role="banner">
                     <Hero />
                 </header>
 
                 {/* Skills Marquee */}
-                <div className="bg-[#0a0a0a] py-6 md:py-8">
+                <div className="bg-canvas py-6 md:py-8">
                     <Marquee items={skillsMarquee} speed={35} separator="·" />
                 </div>
 

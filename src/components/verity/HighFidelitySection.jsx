@@ -1,5 +1,5 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { ThemeImage } from '../a11y/ThemeImage';
 
 const designs = [
@@ -14,22 +14,11 @@ const designs = [
 ];
 
 export function HighFidelitySection() {
-    const ref = useRef(null);
     const [isDarkMode, setIsDarkMode] = useState(true);
     const [hasLoadedLightMode, setHasLoadedLightMode] = useState(false);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["start end", "end start"]
-    });
-
-    // Parallax effect for the whole section
-    const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
 
     return (
-        <section ref={ref} className="py-32 px-4 md:px-12 bg-[#050505] relative overflow-hidden">
-            {/* Background Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black to-[#050505] pointer-events-none" />
-
+        <section className="py-32 px-4 md:px-12 bg-canvas relative overflow-hidden">
             <div className="max-w-[1400px] mx-auto relative z-10">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -37,17 +26,17 @@ export function HighFidelitySection() {
                     viewport={{ once: true }}
                     className="mb-20 text-center"
                 >
-                    <h2 className="font-serif text-4xl md:text-6xl text-white mb-6">High Fidelity Designs.</h2>
-                    <p className="text-white/40 max-w-2xl mx-auto mb-10">
+                    <h2 className="font-serif text-4xl md:text-6xl text-text-primary mb-6">High Fidelity Designs.</h2>
+                    <p className="text-text-secondary max-w-2xl mx-auto mb-10">
                         A comprehensive design system applied across 8 distinct modules, ensuring consistency in data visualization and interaction patterns.
                     </p>
 
                     {/* Dark/Light Mode Toggle */}
                     <div className="flex items-center justify-center">
-                        <div className="relative flex items-center bg-[#1a1a1a] rounded-full p-1 border border-white/10 shadow-inner">
+                        <div className="relative flex items-center bg-surface-elevated rounded-full p-1 border border-border-hairline">
                             {/* Sliding pill background */}
                             <motion.div
-                                className="absolute left-1 top-1 bottom-1 w-[calc(50%-4px)] bg-[#333] rounded-full shadow-md z-0"
+                                className="absolute left-1 top-1 bottom-1 w-[calc(50%-4px)] bg-accent-fill rounded-full shadow-elevation-sm z-0"
                                 animate={{ x: isDarkMode ? 0 : '100%' }}
                                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                             />
@@ -55,7 +44,7 @@ export function HighFidelitySection() {
                             <button
                                 type="button"
                                 onClick={() => setIsDarkMode(true)}
-                                className={`relative z-10 min-h-11 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
+                                className={`relative z-10 min-h-11 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${isDarkMode ? 'text-accent-on-fill' : 'text-text-muted hover:text-text-primary'}`}
                             >
                                 Dark Mode
                             </button>
@@ -65,7 +54,7 @@ export function HighFidelitySection() {
                                     setHasLoadedLightMode(true);
                                     setIsDarkMode(false);
                                 }}
-                                className={`relative z-10 min-h-11 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${!isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
+                                className={`relative z-10 min-h-11 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${!isDarkMode ? 'text-accent-on-fill' : 'text-text-muted hover:text-text-primary'}`}
                             >
                                 Light Mode
                             </button>
@@ -84,9 +73,9 @@ export function HighFidelitySection() {
                             transition={{ duration: 0.8, delay: i * 0.1 }}
                             className={`group relative ${i % 2 === 1 ? 'md:mt-24' : ''}`}
                         >
-                            <div className="relative rounded-[20px] overflow-hidden border border-white/10 shadow-2xl bg-[#111] aspect-[16/10]">
+                            <div className="relative rounded-[20px] overflow-hidden border border-border-hairline shadow-elevation-lg bg-surface aspect-[16/10]">
                                 <div className={`absolute inset-0 w-full h-full transition-colors duration-500 ${design.title === 'Fulfillment Tracker'
-                                        ? (isDarkMode ? 'bg-[#0a0a0a]' : 'bg-[#f8f9fa]')
+                                        ? (isDarkMode ? 'bg-canvas' : 'bg-zinc-50')
                                         : 'bg-transparent'
                                     }`}>
                                     <ThemeImage
@@ -106,11 +95,11 @@ export function HighFidelitySection() {
                                 </div>
 
                                 {/* Overlay Gradient */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
 
                                 {/* Label (appears on hover) */}
                                 <div className="absolute bottom-6 left-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 z-20">
-                                    <p className="text-white font-serif text-xl">{design.title}</p>
+                                    <p className="text-text-primary font-serif text-xl">{design.title}</p>
                                 </div>
                             </div>
                         </motion.div>

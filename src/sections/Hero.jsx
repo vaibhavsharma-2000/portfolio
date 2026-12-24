@@ -1,20 +1,8 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
-// If using Vite and image is in src/assets:
-import heroImg from '../assets/hero section image.jpg';
+import { motion } from 'framer-motion';
 
 const Hero = () => {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start start", "end start"]
-    });
-
-    const y = useTransform(scrollYProgress, [0, 0.4], ["0%", "30%"]);
-    const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
-
     return (
-        <section ref={containerRef} className="relative h-[115vh] bg-dark overflow-hidden">
+        <section className="relative h-[115vh] bg-canvas overflow-hidden">
             <div className="sticky top-0 h-screen w-full flex items-center justify-center">
 
                 {/* --- BACKGROUND SWEEP ANIMATION --- */}
@@ -25,20 +13,8 @@ const Hero = () => {
                         duration: 1.5,
                         ease: [0.22, 1, 0.36, 1] // Expo out
                     }}
-                    className="absolute inset-0 z-0 bg-gradient-to-b from-[#FFC107]/10 via-[#0a0a0a] to-[#0a0a0a]"
+                    className="absolute inset-0 z-0 bg-gradient-to-b from-accent-surface via-canvas to-canvas"
                 />
-
-                {/* --- OLD IMAGE BACKGROUND (Commented Out) --- */}
-                {/* 
-                <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
-                    <img
-                        src={heroImg}
-                        alt="Vaibhav Sharma"
-                        className="w-full h-full object-cover grayscale opacity-50 brightness-75 contrast-90"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-dark/20 via-transparent to-dark" />
-                </motion.div> 
-                */}
 
                 {/* --- HERO CONTENT --- */}
                 <div className="relative z-10 text-center px-6">
@@ -47,11 +23,11 @@ const Hero = () => {
                             initial={{ y: 12 }}
                             animate={{ y: 0 }}
                             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                            className="inline-block mb-6 px-3 py-1 border border-brand/30 rounded-full text-[12px] uppercase tracking-widest text-brand font-bold bg-brand/5 backdrop-blur-sm"
+                            className="inline-block mb-6 px-3.5 py-1.5 border border-accent-border rounded-full text-[12px] uppercase tracking-widest text-accent-text font-bold bg-accent-surface backdrop-blur-sm"
                         >
                             UX Designer & Front-end Developer
                         </motion.span>
-                        <h1 className="text-5xl md:text-8xl font-serif text-white tracking-tighter leading-none mb-2" aria-label="Vaibhav Sharma - UX Designer, Front-end Developer, and Product Manager">
+                        <h1 className="text-5xl md:text-8xl font-serif text-text-primary tracking-tighter leading-none mb-2" aria-label="Vaibhav Sharma - UX Designer, Front-end Developer, and Product Manager">
                             <motion.span
                                 className="block"
                                 initial={{ y: 16 }}
@@ -78,14 +54,15 @@ const Hero = () => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.5, duration: 1 }}
-                    className="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/30 flex flex-col items-center gap-2"
+                    className="absolute bottom-12 left-1/2 -translate-x-1/2 text-text-muted flex flex-col items-center gap-2"
                 >
-                    <span className="text-[10px] uppercase tracking-[0.2em] font-light">Scroll</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-medium">Scroll</span>
                     <motion.div
-                        className="w-[1px] h-12 bg-gradient-to-b from-white/0 via-white/50 to-white/0"
+                        aria-hidden="true"
+                        className="w-[1px] h-12 bg-gradient-to-b from-transparent via-text-muted to-transparent"
                         animate={{
                             scaleY: [1, 1.5, 1],
-                            opacity: [0.3, 1, 0.3]
+                            opacity: [0.4, 1, 0.4]
                         }}
                         transition={{
                             duration: 2,

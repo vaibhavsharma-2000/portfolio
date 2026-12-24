@@ -29,11 +29,11 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="relative bg-dark pt-0 pb-12 px-6 overflow-hidden border-t border-white/5">
+        <footer className="relative bg-canvas pt-0 pb-12 px-6 overflow-hidden border-t border-border-hairline">
 
             {/* Massive Background Text */}
-            <div className="absolute bottom-32 left-1/2 -translate-x-1/2 opacity-[0.02] whitespace-nowrap select-none pointer-events-none">
-                <h2 className="text-[13vw] font-serif font-bold text-white uppercase">Get In Touch</h2>
+            <div className="absolute bottom-32 left-1/2 -translate-x-1/2 opacity-[0.02] whitespace-nowrap select-none pointer-events-none" aria-hidden="true">
+                <h2 className="text-[13vw] font-serif font-bold text-text-primary uppercase">Get In Touch</h2>
             </div>
 
             <div className="max-w-7xl mx-auto relative z-10 pt-20 md:pt-28">
@@ -46,30 +46,22 @@ const Footer = () => {
                         <motion.h3
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            className="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight"
+                            className="text-5xl md:text-7xl font-serif text-text-primary mb-6 leading-tight"
                         >
-                            Let's build <br /> <span className="text-brand">something together.</span>
+                            Let's build <br /> <span className="text-accent-text">something together.</span>
                         </motion.h3>
 
-                        <p className="text-neutral-400 text-sm md:text-base mb-8 max-w-md leading-relaxed font-sans">
+                        <p className="text-text-secondary text-sm md:text-base mb-8 max-w-md leading-relaxed font-sans">
                             From concept to deployed website in days, not months. Whether you need a full redesign, a new product, or a rapid prototype.
                         </p>
 
                         {/* CTA Button */}
                         <motion.a
                             href="mailto:vb.vaibhav99@gmail.com"
-                            whileHover={{ scale: 1.05 }}
+                            whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.98 }}
-                            className="relative inline-flex items-center gap-3 px-8 py-4 bg-brand text-dark text-sm md:text-base font-sans font-bold rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,193,7,0.3)] group mb-8"
+                            className="relative inline-flex items-center gap-3 px-8 py-4 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill text-sm md:text-base font-sans font-bold rounded-full transition-colors duration-200 group mb-8"
                         >
-                            <motion.span
-                                className="absolute inset-0 rounded-full border-2 border-brand/40"
-                                animate={{
-                                    scale: [1, 1.12, 1],
-                                    opacity: [0.5, 0, 0.5],
-                                }}
-                                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                            />
                             Contact me
                             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                         </motion.a>
@@ -77,7 +69,7 @@ const Footer = () => {
                         {/* Email */}
                         <a
                             href="mailto:vb.vaibhav99@gmail.com"
-                            className="min-h-11 py-2 text-base md:text-lg font-sans text-neutral-500 hover:text-brand transition-colors inline-flex items-center gap-3 rounded-md"
+                            className="min-h-11 py-2 text-base md:text-lg font-sans text-text-muted hover:text-accent-text transition-colors inline-flex items-center gap-3 rounded-md"
                             aria-label="Send email to vb.vaibhav99@gmail.com"
                         >
                             <Mail size={18} aria-hidden="true" /> vb.vaibhav99@gmail.com
@@ -103,7 +95,7 @@ const Footer = () => {
                                     height={128}
                                     loading="lazy"
                                     decoding="async"
-                                    className="w-16 h-16 rounded-[4px] object-cover border border-white/10 transition-colors duration-300 group-hover:border-white/20 group-focus:border-white/20"
+                                    className="w-16 h-16 rounded-[4px] object-cover border border-border-hairline transition-colors duration-300 group-hover:border-border-strong group-focus:border-border-strong"
                                 />
 
                                 {/* Tooltip — BELOW on mobile, LEFT on desktop */}
@@ -114,17 +106,17 @@ const Footer = () => {
                                         : 'opacity-0 translate-y-2 pointer-events-none'
                                     }`}
                                 >
-                                    <div className="bg-[#111] border border-brand/20 rounded-xl p-4 shadow-2xl backdrop-blur-xl relative">
+                                    <div className="bg-surface-elevated border border-accent-border rounded-xl p-4 shadow-elevation-lg relative">
                                         {/* Triangle pointer — points UP toward logo */}
-                                        <div className="absolute -top-1.5 left-6 w-3 h-3 bg-[#111] border-l border-t border-brand/20 rotate-45" />
-                                        <p className="text-brand text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+                                        <div className="absolute -top-1.5 left-6 w-3 h-3 bg-surface-elevated border-l border-t border-accent-border rotate-45" />
+                                        <p className="text-accent-text text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
                                             <Sparkles size={12} aria-hidden="true" />
                                             Logo Design Rationale
                                         </p>
-                                        <p className="text-white/70 text-xs leading-relaxed font-sans">
+                                        <p className="text-text-secondary text-xs leading-relaxed font-sans">
                                             A synthesis of neural pathways and digital circuits—representing the intersection where human psychology meets front-end architecture.
                                             <br /><br />
-                                            <span className="italic text-white/40">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
+                                            <span className="italic text-text-muted">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
                                         </p>
                                     </div>
                                 </div>
@@ -135,17 +127,17 @@ const Footer = () => {
                                         : 'opacity-0 -translate-x-4 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 group-focus:opacity-100 group-focus:translate-x-0'
                                     }`}
                                 >
-                                    <div className="bg-[#111] border border-brand/20 rounded-xl p-4 shadow-2xl backdrop-blur-xl relative">
+                                    <div className="bg-surface-elevated border border-accent-border rounded-xl p-4 shadow-elevation-lg relative">
                                         {/* Triangle pointer — points RIGHT toward logo */}
-                                        <div className="absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 bg-[#111] border-r border-t border-brand/20 rotate-45" />
-                                        <p className="text-brand text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+                                        <div className="absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 bg-surface-elevated border-r border-t border-accent-border rotate-45" />
+                                        <p className="text-accent-text text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
                                             <Sparkles size={12} aria-hidden="true" />
                                             Logo Design Rationale
                                         </p>
-                                        <p className="text-white/70 text-xs leading-relaxed font-sans">
+                                        <p className="text-text-secondary text-xs leading-relaxed font-sans">
                                             A synthesis of neural pathways and digital circuits—representing the intersection where human psychology meets front-end architecture.
                                             <br /><br />
-                                            <span className="italic text-white/40">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
+                                            <span className="italic text-text-muted">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
                                         </p>
                                     </div>
                                 </div>
@@ -160,28 +152,28 @@ const Footer = () => {
                                         href={social.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        whileHover={{ y: -5, scale: 1.1 }}
-                                        className="w-14 h-14 rounded-full bg-white/5 border border-white/10 text-white hover:text-brand hover:border-brand/50 transition-all flex items-center justify-center p-0"
+                                        whileHover={{ y: -5, scale: 1.05 }}
+                                        className="w-14 h-14 rounded-full bg-surface-elevated border border-border-hairline text-text-primary hover:text-accent-text hover:border-accent-border transition-all flex items-center justify-center p-0"
                                         label={social.ariaLabel}
                                         title={`${social.label} profile`}
                                     >
                                         {social.icon}
                                     </IconLink>
-                                    <span className="text-xs text-neutral-500 font-sans tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -translate-y-1 group-hover:translate-y-0" aria-hidden="true">{social.label}</span>
+                                    <span className="text-xs text-text-muted font-sans tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -translate-y-1 group-hover:translate-y-0" aria-hidden="true">{social.label}</span>
                                 </div>
                             ))}
                         </div>
                         <div className="text-right">
-                            <p className="text-neutral-500 font-sans uppercase tracking-widest text-xs mb-2">Location</p>
-                            <p className="text-white font-sans font-medium flex items-center gap-2 justify-end">
-                                <MapPin size={16} className="text-brand" aria-hidden="true" /> Göppingen, Germany
+                            <p className="text-text-muted font-sans uppercase tracking-widest text-xs mb-2">Location</p>
+                            <p className="text-text-primary font-sans font-medium flex items-center gap-2 justify-end">
+                                <MapPin size={16} className="text-accent-text" aria-hidden="true" /> Göppingen, Germany
                             </p>
                         </div>
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-32 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-neutral-400 text-[10px] uppercase tracking-[0.2em] font-sans">
+                <div className="mt-32 pt-8 border-t border-border-hairline flex flex-col md:flex-row justify-between items-center gap-4 text-text-muted text-[10px] uppercase tracking-[0.2em] font-sans">
                     <p>© 2026 Vaibhav Sharma — All Rights Reserved </p>
                     <p>Designed on Figma & Coded with React and Tailwind CSS</p>
                 </div>

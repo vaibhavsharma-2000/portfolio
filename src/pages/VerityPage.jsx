@@ -47,7 +47,7 @@ export default function VerityPage() {
         <CaseStudyLayout
             projectSlug="verity"
             sections={VERITY_SECTIONS}
-            className="verity-page"
+            className="verity-page selection:bg-accent-fill selection:text-accent-on-fill"
         >
             <SEOHead
                 title="Verity — AI-Driven SaaS Dashboard UX Case Study"
@@ -64,9 +64,9 @@ export default function VerityPage() {
                 offset="68px"
                 toastOptions={{
                     style: {
-                        background: '#1E1E1E',
-                        border: '1px solid rgba(123, 97, 255, 0.3)',
-                        color: '#fff',
+                        background: 'var(--color-surface-elevated)',
+                        border: '1px solid var(--color-accent-border)',
+                        color: 'var(--color-text-primary)',
                         borderRadius: '16px',
                     },
                 }}
@@ -85,7 +85,7 @@ export default function VerityPage() {
                 </div>
 
                 {/* Phase 03: Consolidated Solutions Wrapper */}
-                <section id="dashboard" className="bg-[#0a0a0a] pt-32 pb-0 relative scroll-mt-20">
+                <section id="dashboard" className="bg-canvas pt-32 pb-0 relative scroll-mt-20">
                     <div className="max-w-7xl mx-auto px-8 md:px-20 mb-12 flex flex-col items-center text-center">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
@@ -93,15 +93,15 @@ export default function VerityPage() {
                             viewport={{ once: true }}
                             className="flex items-center gap-3 mb-6 justify-center"
                         >
-                            <div className="w-8 h-[1px] bg-[#7B61FF]" />
-                            <span className="text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs">Phase 03 — Develop</span>
-                            <div className="w-8 h-[1px] bg-[#7B61FF]" />
+                            <div className="w-8 h-[1px] bg-accent-text" />
+                            <span className="text-accent-text font-bold tracking-[0.3em] uppercase text-xs">Phase 03 — Develop</span>
+                            <div className="w-8 h-[1px] bg-accent-text" />
                         </motion.div>
                         <motion.h2
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="font-serif text-4xl md:text-6xl leading-tight text-white mb-6"
+                            className="font-serif text-4xl md:text-6xl leading-tight text-text-primary mb-6"
                         >
                             The Complete Solution.
                         </motion.h2>
@@ -109,7 +109,7 @@ export default function VerityPage() {
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
-                            className="text-white/40 text-lg max-w-2xl leading-relaxed mx-auto"
+                            className="text-text-muted text-lg max-w-2xl leading-relaxed mx-auto"
                         >
                             From the executive dashboard to the logistics layer, every screen was built for clarity, speed, and quiet luxury.
                         </motion.p>

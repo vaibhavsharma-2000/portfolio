@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import { cn } from './cn';
 
 const variantStyles = {
-    primary: 'bg-brand text-dark hover:shadow-[0_0_20px_rgba(255,193,7,0.4)]',
-    secondary: 'bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white/20',
-    outline: 'border border-brand/30 text-brand hover:bg-brand/10',
-    ghost: 'text-white/70 hover:text-white hover:bg-white/5',
+    primary: 'bg-accent-fill text-accent-on-fill hover:bg-accent-fill-hover',
+    secondary: 'bg-surface-elevated border border-border-hairline text-text-primary hover:bg-surface-hover hover:border-border-strong',
+    outline: 'border border-accent-border text-accent-text hover:bg-accent-surface',
+    ghost: 'text-text-secondary hover:text-text-primary hover:bg-surface-hover',
 };
 
 const sizeStyles = {

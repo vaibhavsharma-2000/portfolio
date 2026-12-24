@@ -4,18 +4,18 @@ import { ArrowLeft, ArrowRight, Mail, ArrowUpRight } from 'lucide-react';
 export default function CaseStudyFooter({ current, prev, next }) {
     return (
         <footer
-            className="w-full border-t border-white/[0.08] bg-[#08080a] text-white"
+            className="w-full border-t border-border-hairline bg-surface text-text-primary"
             aria-label="Case study navigation"
         >
             <div className="max-w-[1040px] 2xl:max-w-[1200px] mx-auto px-6 md:px-10 py-14 md:py-16">
                 {/* Section eyebrow */}
                 <div className="flex items-center justify-between gap-4 mb-8">
-                    <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-500">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-text-muted">
                         Continue Exploring
                     </span>
                     <Link
                         to="/#work"
-                        className="text-xs font-medium text-zinc-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1.5 py-0.5"
+                        className="text-xs font-medium text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1.5 py-0.5"
                     >
                         All Projects
                     </Link>
@@ -47,7 +47,7 @@ export default function CaseStudyFooter({ current, prev, next }) {
                             />
                         </div>
                         <div className="relative z-10 min-w-0 flex-1">
-                            <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-400 group-hover:text-zinc-200 transition-colors mb-1.5">
+                            <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-text-muted group-hover:text-text-primary transition-colors mb-1.5">
                                 <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" />
                                 <span>Previous Project</span>
                             </div>
@@ -57,11 +57,11 @@ export default function CaseStudyFooter({ current, prev, next }) {
                                     className="w-2 h-2 rounded-full shrink-0"
                                     style={{ backgroundColor: prev.accentColor }}
                                 />
-                                <h3 className="font-serif text-xl sm:text-2xl text-white truncate">
+                                <h3 className="font-serif text-xl sm:text-2xl text-text-primary truncate">
                                     {prev.displayTitle}
                                 </h3>
                             </div>
-                            <p className="text-xs text-zinc-400 mt-1 truncate">
+                            <p className="text-xs text-text-muted mt-1 truncate">
                                 {prev.category}
                             </p>
                         </div>
@@ -84,15 +84,12 @@ export default function CaseStudyFooter({ current, prev, next }) {
                             }}
                         />
                         <div className="relative z-10 min-w-0 flex-1 text-left">
-                            <div
-                                className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] mb-1.5 transition-colors"
-                                style={{ color: next.accentColor }}
-                            >
+                            <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-accent-text mb-1.5 transition-colors">
                                 <span>Next Project</span>
                                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                             </div>
                             <div className="flex items-center gap-2 min-w-0">
-                                <h3 className="font-serif text-xl sm:text-2xl text-white truncate">
+                                <h3 className="font-serif text-xl sm:text-2xl text-text-primary truncate">
                                     {next.displayTitle}
                                 </h3>
                                 <span
@@ -101,7 +98,7 @@ export default function CaseStudyFooter({ current, prev, next }) {
                                     style={{ backgroundColor: next.accentColor }}
                                 />
                             </div>
-                            <p className="text-xs text-zinc-400 mt-1 truncate">
+                            <p className="text-xs text-text-muted mt-1 truncate">
                                 {next.category}
                             </p>
                         </div>
@@ -117,21 +114,21 @@ export default function CaseStudyFooter({ current, prev, next }) {
                 </div>
 
                 {/* Bottom utility bar with Contact shortcut */}
-                <div className="mt-10 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-                    <p className="font-mono uppercase tracking-[0.16em] text-[11px] text-zinc-500 text-center sm:text-left">
+                <div className="mt-10 pt-8 border-t border-border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-secondary">
+                    <p className="font-mono uppercase tracking-[0.16em] text-[11px] text-text-muted text-center sm:text-left">
                         {current.title} · Designed by Vaibhav Sharma
                     </p>
                     <div className="flex items-center gap-4">
                         <a
                             href="mailto:vb.vaibhav99@gmail.com"
-                            className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1.5 py-1"
+                            className="inline-flex items-center gap-1.5 text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1.5 py-1"
                         >
                             <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>vb.vaibhav99@gmail.com</span>
                         </a>
                         <Link
                             to="/#contact"
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium text-zinc-100 bg-white/[0.08] border border-white/[0.14] hover:bg-white/[0.14] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium text-text-primary bg-surface-elevated border border-border-strong hover:bg-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill"
                         >
                             <span>Contact</span>
                             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

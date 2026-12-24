@@ -8,15 +8,15 @@ import imgDataDossier from "../../assets/animind/cdd112d27107c992e8dcc003af8fba0
 
 export function Solutions() {
     return (
-        <Section className="bg-[#050505]">
+        <Section className="bg-canvas">
             <div className="mb-20 text-center">
-                <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                <h2 className="text-accent-text text-sm font-bold tracking-widest uppercase mb-4">
                     06 — Key Solutions
                 </h2>
-                <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                <h3 className="text-3xl md:text-4xl font-bold text-text-primary mb-6">
                     Designing the Solutions
                 </h3>
-                <p className="text-[#b0b0b0] max-w-2xl mx-auto text-lg">
+                <p className="text-text-secondary max-w-2xl mx-auto text-lg">
                     Translating user needs into high-fidelity interface modules.
                 </p>
             </div>
@@ -33,7 +33,7 @@ export function Solutions() {
                             <div className="relative w-full max-w-[300px]">
                                 <div className="relative aspect-[460/996] w-full">
                                     {/* Screen content inside the frame */}
-                                    <div className="absolute inset-[3%] rounded-[44px] overflow-hidden bg-black z-0">
+                                    <div className="absolute inset-[3%] rounded-[44px] overflow-hidden bg-canvas z-0">
                                         <img src={imgVisualSearch} alt="Visual Search UI" width={442} height={982} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                     </div>
                                     {/* iPhone frame overlay */}
@@ -48,32 +48,31 @@ export function Solutions() {
                     }
                 >
                     {/* Flow Diagram */}
-                    <div className="mt-8 bg-[#121212] p-6 rounded-xl border border-white/10 w-full flex items-center justify-around relative overflow-hidden">
+                    <div className="mt-8 bg-surface p-6 rounded-xl border border-border-hairline w-full flex items-center justify-around relative overflow-hidden">
                         <div className="text-center z-10">
-                            <div className="w-12 h-12 bg-[#222] rounded-lg mx-auto mb-3 border border-dashed border-white/20 flex items-center justify-center text-white/50 text-[10px] uppercase font-bold tracking-wider">
+                            <div className="w-12 h-12 bg-surface-elevated rounded-lg mx-auto mb-3 border border-dashed border-border-strong flex items-center justify-center text-text-secondary text-[10px] uppercase font-bold tracking-wider">
                                 Upload
                             </div>
-                            <p className="text-[10px] text-[#b0b0b0] uppercase tracking-widest">1. Input</p>
+                            <p className="text-[10px] text-text-muted uppercase tracking-widest">1. Input</p>
                         </div>
-                        <div className="h-px w-8 bg-white/10" />
+                        <div className="h-px w-8 bg-border-hairline" />
                         <div className="text-center z-10">
-                            <div className="w-12 h-12 bg-[#222] rounded-full mx-auto mb-3 border border-[#e63946] flex items-center justify-center relative">
-                                <div className="absolute inset-0 bg-[#e63946]/20 animate-pulse rounded-full" />
-                                <span className="relative text-[#e63946] font-bold text-xs">AI</span>
+                            <div className="w-12 h-12 bg-accent-surface rounded-full mx-auto mb-3 border border-accent-border flex items-center justify-center relative">
+                                <span className="relative text-accent-text font-bold text-xs">AI</span>
                             </div>
-                            <p className="text-[10px] text-[#b0b0b0] uppercase tracking-widest">2. Analyze</p>
+                            <p className="text-[10px] text-text-muted uppercase tracking-widest">2. Analyze</p>
                         </div>
-                        <div className="h-px w-8 bg-white/10" />
+                        <div className="h-px w-8 bg-border-hairline" />
                         <div className="text-center z-10">
-                            <div className="w-12 h-12 bg-[#222] rounded-lg mx-auto mb-3 border border-white/20 flex items-center justify-center text-white overflow-hidden">
+                            <div className="w-12 h-12 bg-surface-elevated rounded-lg mx-auto mb-3 border border-border-strong flex items-center justify-center text-text-primary overflow-hidden">
                                 <div className="grid grid-cols-2 gap-0.5 w-full h-full p-1">
-                                    <div className="bg-[#ff4d6d]/20 rounded-[1px]" />
-                                    <div className="bg-white/10 rounded-[1px]" />
-                                    <div className="bg-white/10 rounded-[1px]" />
-                                    <div className="bg-white/10 rounded-[1px]" />
+                                    <div className="bg-accent-surface rounded-[1px]" />
+                                    <div className="bg-surface-hover rounded-[1px]" />
+                                    <div className="bg-surface-hover rounded-[1px]" />
+                                    <div className="bg-surface-hover rounded-[1px]" />
                                 </div>
                             </div>
-                            <p className="text-[10px] text-[#b0b0b0] uppercase tracking-widest">3. Results</p>
+                            <p className="text-[10px] text-text-muted uppercase tracking-widest">3. Results</p>
                         </div>
                     </div>
                 </SolutionBlock>
@@ -98,7 +97,7 @@ export function Solutions() {
                     visual={
                         <div className="flex justify-center w-full">
                             <div className="relative w-full max-w-[663px]">
-                                <img src={imgSmartSearch} alt="Smart Search Mockup" width={946} height={936} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-2xl border border-white/10" />
+                                <img src={imgSmartSearch} alt="Smart Search Mockup" width={946} height={936} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-elevation-lg border border-border-hairline" />
                             </div>
                         </div>
                     }
@@ -114,7 +113,7 @@ export function Solutions() {
                     visual={
                         <div className="flex justify-center w-full">
                             <div className="relative w-full max-w-[800px]">
-                                <img src={imgDataDossier} alt="Data Dossier Mockup" width={1568} height={1075} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-2xl border border-white/10" />
+                                <img src={imgDataDossier} alt="Data Dossier Mockup" width={1568} height={1075} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-elevation-lg border border-border-hairline" />
                             </div>
                         </div>
                     }
@@ -133,18 +132,18 @@ function SolutionBlock({ number, title, goal, solution, visual, align = "left", 
                 viewport={{ once: true }}
                 className={align === "right" ? "lg:order-2" : "lg:order-1"}
             >
-                <span className="text-[#ff4d6d] font-mono text-xl mb-4 block">{number}</span>
-                <h3 className="text-3xl font-bold text-white mb-6">{title}</h3>
+                <span className="text-accent-text font-mono text-xl mb-4 block">{number}</span>
+                <h3 className="text-3xl font-bold text-text-primary mb-6">{title}</h3>
 
                 <div className="space-y-6">
-                    <div className="bg-white/5 p-6 rounded-lg border-l-2 border-[#e63946]">
-                        <span className="text-xs text-[#b0b0b0] uppercase tracking-widest block mb-2">The UX Goal</span>
-                        <p className="text-white/90 font-light leading-relaxed">{goal}</p>
+                    <div className="bg-surface p-6 rounded-lg border border-border-hairline border-l-2 border-l-accent-fill">
+                        <span className="text-xs text-text-muted uppercase tracking-widest block mb-2">The UX Goal</span>
+                        <p className="text-text-primary font-light leading-relaxed">{goal}</p>
                     </div>
 
                     <div>
-                        <span className="text-xs text-[#b0b0b0] uppercase tracking-widest block mb-2 font-bold">The Solution</span>
-                        <p className="text-[#b0b0b0] font-light leading-relaxed">{solution}</p>
+                        <span className="text-xs text-text-muted uppercase tracking-widest block mb-2 font-bold">The Solution</span>
+                        <p className="text-text-secondary font-light leading-relaxed">{solution}</p>
                     </div>
 
                     {children}

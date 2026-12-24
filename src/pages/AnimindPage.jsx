@@ -51,8 +51,8 @@ export default function AnimindPage() {
         <CaseStudyLayout
             projectSlug="animind"
             sections={ANIMIND_SECTIONS}
-            bgClassName="bg-[#050505]"
-            className="animind-page font-sans"
+            bgClassName="bg-canvas"
+            className="animind-page font-sans selection:bg-accent-fill selection:text-accent-on-fill"
             beforeFooter={<Footer />}
         >
             <SEOHead

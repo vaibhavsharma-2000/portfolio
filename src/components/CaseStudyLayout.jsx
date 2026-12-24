@@ -9,7 +9,7 @@ const TOP_BAR_OFFSET = 72;
 export default function CaseStudyLayout({
     projectSlug,
     sections = [],
-    bgClassName = 'bg-[#0a0a0a]',
+    bgClassName = 'bg-canvas',
     className = '',
     beforeFooter = null,
     children,
@@ -116,17 +116,18 @@ export default function CaseStudyLayout({
 
     return (
         <div
-            className={`${bgClassName} min-h-screen text-white relative overflow-x-clip ${className}`}
-            style={{ '--case-accent': current.accentColor }}
+            data-theme={projectSlug}
+            className={`${bgClassName} min-h-screen text-text-primary relative overflow-x-clip ${className}`}
+            style={{ '--case-accent': 'var(--color-accent-text)' }}
         >
             {/* Persistent Translucent Top Navigation Bar */}
-            <header className="fixed top-0 inset-x-0 z-50 bg-[#0a0a0d]/80 backdrop-blur-md border-b border-white/[0.08]">
+            <header className="fixed top-0 inset-x-0 z-50 bg-canvas/85 backdrop-blur-md border-b border-border-hairline">
                 <div className="max-w-[1280px] mx-auto px-3 sm:px-6 md:px-10 h-14 flex items-center justify-between gap-2">
                     {/* Left: Back to Work */}
                     <Link
                         to="/#work"
                         aria-label="Back to Work"
-                        className="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-medium tracking-wide text-zinc-300 hover:text-white transition-colors shrink-0 rounded-full px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                        className="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-medium tracking-wide text-text-secondary hover:text-text-primary transition-colors shrink-0 rounded-full px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                     >
                         <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span className="hidden sm:inline">Back to Work</span>
@@ -134,11 +135,10 @@ export default function CaseStudyLayout({
                     </Link>
 
                     {/* Center: Active Project Title */}
-                    <div className="hidden md:flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.25em] text-zinc-300 select-none">
+                    <div className="hidden md:flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.25em] text-text-secondary select-none">
                         <span
                             aria-hidden="true"
-                            className="w-1.5 h-1.5 rounded-full"
-                            style={{ backgroundColor: current.accentColor }}
+                            className="w-1.5 h-1.5 rounded-full bg-accent-text"
                         />
                         <span>{current.title}</span>
                     </div>
@@ -157,12 +157,12 @@ export default function CaseStudyLayout({
                                     aria-expanded={sectionsMenuOpen}
                                     aria-haspopup="menu"
                                     aria-label="Jump to section"
-                                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium text-zinc-200 bg-white/[0.04] border border-white/[0.1] hover:bg-white/[0.08] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 max-w-[132px] sm:max-w-[160px]"
+                                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium text-text-secondary bg-surface-elevated border border-border-hairline hover:bg-surface-hover hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill max-w-[132px] sm:max-w-[160px]"
                                 >
                                     <List className="w-3.5 h-3.5 shrink-0" style={{ color: current.accentColor }} aria-hidden="true" />
                                     <span className="truncate">{activeSectionObj?.label ?? 'Sections'}</span>
                                     <ChevronDown
-                                        className={`w-3.5 h-3.5 text-zinc-400 shrink-0 transition-transform duration-200 ${sectionsMenuOpen ? 'rotate-180' : ''}`}
+                                        className={`w-3.5 h-3.5 text-text-muted shrink-0 transition-transform duration-200 ${sectionsMenuOpen ? 'rotate-180' : ''}`}
                                         aria-hidden="true"
                                     />
                                 </button>
@@ -171,9 +171,9 @@ export default function CaseStudyLayout({
                                     <div
                                         role="menu"
                                         aria-label="Case study sections"
-                                        className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-56 rounded-2xl bg-[#111116]/95 backdrop-blur-xl border border-white/[0.12] shadow-2xl p-1.5 z-50"
+                                        className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-56 rounded-2xl bg-surface-elevated/95 backdrop-blur-xl border border-border-strong shadow-elevation-lg p-1.5 z-50"
                                     >
-                                        <div className="px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500">
+                                        <div className="px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-text-muted">
                                             On this page
                                         </div>
                                         <div className="max-h-[60vh] overflow-y-auto">
@@ -189,10 +189,10 @@ export default function CaseStudyLayout({
                                                             e.preventDefault();
                                                             scrollToSection(section.id);
                                                         }}
-                                                        className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                                                        className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill ${
                                                             isActive
-                                                                ? 'bg-white/[0.08] font-medium text-white'
-                                                                : 'text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200'
+                                                                ? 'bg-surface-hover font-medium text-text-primary'
+                                                                : 'text-text-muted hover:bg-surface-hover hover:text-text-primary'
                                                         }`}
                                                     >
                                                         <span className="truncate">{section.label}</span>
@@ -222,11 +222,11 @@ export default function CaseStudyLayout({
                                 }}
                                 aria-expanded={projectsMenuOpen}
                                 aria-haspopup="menu"
-                                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-300 bg-white/[0.04] border border-white/[0.1] hover:bg-white/[0.08] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-medium text-text-secondary bg-surface-elevated border border-border-hairline hover:bg-surface-hover hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill"
                             >
                                 <span>Projects</span>
                                 <ChevronDown
-                                    className={`w-3.5 h-3.5 text-zinc-400 transition-transform duration-200 ${projectsMenuOpen ? 'rotate-180' : ''}`}
+                                    className={`w-3.5 h-3.5 text-text-muted transition-transform duration-200 ${projectsMenuOpen ? 'rotate-180' : ''}`}
                                     aria-hidden="true"
                                 />
                             </button>
@@ -235,9 +235,9 @@ export default function CaseStudyLayout({
                                 <div
                                     role="menu"
                                     aria-label="Case studies"
-                                    className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#111116]/95 backdrop-blur-xl border border-white/[0.12] shadow-2xl p-1.5 z-50"
+                                    className="absolute right-0 mt-2 w-64 rounded-2xl bg-surface-elevated/95 backdrop-blur-xl border border-border-strong shadow-elevation-lg p-1.5 z-50"
                                 >
-                                    <div className="px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500">
+                                    <div className="px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-text-muted">
                                         Case Studies
                                     </div>
                                     {INTERNAL_CASE_STUDIES.map((study) => {
@@ -249,10 +249,10 @@ export default function CaseStudyLayout({
                                                 role="menuitem"
                                                 aria-current={isCurrent ? 'page' : undefined}
                                                 onClick={() => setProjectsMenuOpen(false)}
-                                                className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
+                                                className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill ${
                                                     isCurrent
-                                                        ? 'bg-white/[0.08] text-white'
-                                                        : 'text-zinc-300 hover:bg-white/[0.05] hover:text-white'
+                                                        ? 'bg-surface-hover text-text-primary'
+                                                        : 'text-text-secondary hover:bg-surface-hover hover:text-text-primary'
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-2.5 min-w-0">
@@ -265,7 +265,7 @@ export default function CaseStudyLayout({
                                                         <div className="text-xs font-medium truncate">
                                                             {study.displayTitle}
                                                         </div>
-                                                        <div className="text-[11px] text-zinc-500 truncate">
+                                                        <div className="text-[11px] text-text-muted truncate">
                                                             {study.category}
                                                         </div>
                                                     </div>
@@ -287,7 +287,7 @@ export default function CaseStudyLayout({
                         {/* Contact Shortcut Pill */}
                         <Link
                             to="/#contact"
-                            className="inline-flex items-center px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-200 bg-white/[0.08] border border-white/[0.14] hover:bg-white/[0.14] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                            className="inline-flex items-center px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium text-text-primary bg-surface-elevated border border-border-strong hover:bg-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill"
                         >
                             Contact
                         </Link>
@@ -301,12 +301,8 @@ export default function CaseStudyLayout({
                 >
                     <div
                         data-testid="reading-progress-bar"
-                        className="h-full transition-[width] duration-75 ease-out"
-                        style={{
-                            width: `${progress}%`,
-                            backgroundColor: current.accentColor,
-                            boxShadow: `0 0 10px ${current.accentColor}cc`,
-                        }}
+                        className="h-full bg-accent-text transition-[width] duration-75 ease-out"
+                        style={{ width: `${progress}%` }}
                     />
                 </div>
             </header>
@@ -317,7 +313,7 @@ export default function CaseStudyLayout({
                     aria-label="Case Study Sections"
                     className="hidden xl:flex fixed right-4 2xl:right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end pointer-events-auto"
                 >
-                    <nav className="relative pr-3 border-r border-white/[0.12] flex flex-col items-end gap-2.5 py-1">
+                    <nav className="relative pr-3 border-r border-border-hairline flex flex-col items-end gap-2.5 py-1">
                         {sections.map((section) => {
                             const isActive = activeSection === section.id;
                             return (
@@ -331,20 +327,15 @@ export default function CaseStudyLayout({
                                     }}
                                     className={`relative text-[11px] tracking-wide transition-colors rounded px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
                                         isActive
-                                            ? 'font-medium'
-                                            : 'font-normal text-zinc-500 hover:text-zinc-300'
+                                            ? 'font-medium text-accent-text'
+                                            : 'font-normal text-text-muted hover:text-text-secondary'
                                     }`}
-                                    style={isActive ? { color: current.accentColor } : undefined}
                                 >
                                     <span>{section.label}</span>
                                     {isActive && (
                                         <span
                                             aria-hidden="true"
-                                            className="absolute -right-[13px] top-1/2 -translate-y-1/2 w-[2px] h-3.5 rounded-full"
-                                            style={{
-                                                backgroundColor: current.accentColor,
-                                                boxShadow: `0 0 8px ${current.accentColor}`,
-                                            }}
+                                            className="absolute -right-[13px] top-1/2 -translate-y-1/2 w-[2px] h-3.5 rounded-full bg-accent-text"
                                         />
                                     )}
                                 </a>

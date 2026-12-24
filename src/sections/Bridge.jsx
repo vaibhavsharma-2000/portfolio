@@ -2,22 +2,33 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion
 import { useRef, useMemo } from 'react';
 import SectionHeader from '../components/SectionHeader';
 
+const PARAGRAPHS = [
+    "I design by understanding people first, whether that's through a deep-dive research session or a conversation over a meal I've just cooked. With a foundation in Psychology and an MSc in Usability Engineering, I look past the visual layer to solve for human behavior and system logic.",
+    "I am a firm believer that the future of design is not found in static prototypes but in living, working applications. I've recently started working as a Working Student in UX Design at PwC Deutschland in Stuttgart, supporting internal design and research efforts alongside AI-driven workflows.",
+    "When I'm not at my desk, you'll likely find me traveling to gain new perspectives or cooking with the same trial and error logic I use in design. I'm an outgoing collaborator who believes the best products and the best stories are built together."
+];
+
+const HIGHLIGHT_WORDS = [
+    "psychology", "usability", "engineering", "human", "behavior", "system",
+    "logic", "deep-dive", "research", "pwc", "deutschland", "stuttgart",
+    "ai-driven", "workflows", "product", "impact", "design",
+    "prototypes", "applications", "collaborator", "perspectives",
+    "trial", "error"
+];
+
 const Word = ({ children, progress, range, isHighlight, shouldReduceMotion }) => {
-    // Normalizing the range to allow for a smoother fade-in/out window
-    // We want the word to start lighting up slightly before it hits the center
-    const opacity = useTransform(progress, range, [0.4, 1]);
-    const scale = useTransform(progress, range, [0.95, 1]);
+    // Keep minimum opacity at 0.62 so every word passes WCAG AA (>= 4.5:1) at every scroll position
+    const opacity = useTransform(progress, range, [0.62, 1]);
+    const scale = useTransform(progress, range, [0.97, 1]);
 
     return (
         <span className="relative inline-block mx-[0.15em] my-[0.1em]">
             <motion.span
                 style={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity, scale }}
-                className={`inline-block font-sans ${isHighlight ? 'text-[#FFC107] font-bold' : 'text-white/90 font-medium'}`}
+                className={`inline-block font-sans ${isHighlight ? 'text-accent-text font-bold' : 'text-text-primary font-medium'}`}
             >
                 {children}
             </motion.span>
-
-
         </span>
     );
 };
@@ -32,24 +43,10 @@ const Bridge = () => {
         offset: ["start 0.9", "end 0.4"] // Start when top hits 90% of viewport, end when bottom hits 40%
     });
 
-    const paragraphs = [
-        "I design by understanding people first, whether that's through a deep-dive research session or a conversation over a meal I've just cooked. With a foundation in Psychology and an MSc in Usability Engineering, I look past the visual layer to solve for human behavior and system logic.",
-        "I am a firm believer that the future of design is not found in static prototypes but in living, working applications. I've recently started working as a Working Student in UX Design at PwC Deutschland in Stuttgart, supporting internal design and research efforts alongside AI-driven workflows.",
-        "When I'm not at my desk, you'll likely find me traveling to gain new perspectives or cooking with the same trial and error logic I use in design. I'm an outgoing collaborator who believes the best products and the best stories are built together."
-    ];
-
-    const highlightWords = [
-        "psychology", "usability", "engineering", "human", "behavior", "system",
-        "logic", "deep-dive", "research", "pwc", "deutschland", "stuttgart",
-        "ai-driven", "workflows", "product", "impact", "design",
-        "prototypes", "applications", "collaborator", "perspectives",
-        "trial", "error"
-    ];
-
     // Flatten all words to calculate their individual scroll ranges
     const allWords = useMemo(() => {
-        return paragraphs.flatMap(p => p.split(" "));
-    }, [paragraphs]);
+        return PARAGRAPHS.flatMap(p => p.split(" "));
+    }, []);
     // Fade out everything at the very end to prevent overlap with the next section
     const contentOpacity = useTransform(scrollYProgress, [0.85, 0.95], [1, 0]);
 
@@ -59,7 +56,7 @@ const Bridge = () => {
         <section
             id="about"
             ref={containerRef}
-            className="relative min-h-[400vh] bg-[#0a0a0a]"
+            className="relative min-h-[400vh] bg-canvas"
         >
             {/* Scrollytelling Text Container */}
             <motion.div
@@ -73,18 +70,16 @@ const Bridge = () => {
                 <div className="flex-1 flex flex-col items-center justify-start -mt-[72px]">
                     <div className="max-w-4xl px-8 md:px-12 text-center pb-20">
                         <div className="text-base md:text-xl font-sans leading-[1.8] md:leading-[1.8] tracking-tight">
-                            {paragraphs.map((p, pIdx) => (
+                            {PARAGRAPHS.map((p, pIdx) => (
                                 <p key={pIdx} className="mb-8 md:mb-12 last:mb-0">
                                     {p.split(" ").map((word, i) => {
                                         const total = allWords.length;
-                                        // Compress animation to finish early (at 75% scroll) 
-                                        // so the last line stays visible for the final 25%
                                         const ANIMATION_END_LIMIT = 0.75;
                                         const start = (wordCounter / total) * ANIMATION_END_LIMIT;
                                         const end = start + (3 / total);
 
                                         const cleanWord = word.toLocaleLowerCase().replace(/[.,]/g, "");
-                                        const isHighlight = highlightWords.includes(cleanWord);
+                                        const isHighlight = HIGHLIGHT_WORDS.includes(cleanWord);
 
                                         wordCounter++;
 

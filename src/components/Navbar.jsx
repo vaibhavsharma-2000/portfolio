@@ -96,7 +96,7 @@ const Navbar = () => {
                 initial={{ y: -100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 aria-label="Primary Navigation"
-                className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-3 py-2 md:px-2 bg-[#1a1812]/80 md:bg-white/5 backdrop-blur-xl border border-white/10 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.45)] md:shadow-2xl w-fit max-w-[92%]"
+                className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-3 py-2 md:px-2 bg-surface-elevated/95 backdrop-blur-xl border border-border-hairline rounded-full shadow-elevation-md w-fit max-w-[92%]"
             >
                 {/* Desktop Menu */}
                 <div className="hidden md:flex items-center gap-1 relative">
@@ -105,12 +105,12 @@ const Navbar = () => {
                             key={item.id}
                             type="button"
                             onClick={() => scrollToSection(item.id)}
-                            className={`relative px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full transition-colors duration-300 z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${activeTab === item.id ? 'text-brand' : 'text-neutral-400 hover:text-white'}`}
+                            className={`relative px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full transition-colors duration-300 z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${activeTab === item.id ? 'text-accent-text' : 'text-text-muted hover:text-text-primary'}`}
                         >
                             {activeTab === item.id && (
                                 <motion.div
                                     layoutId="active-pill"
-                                    className="absolute inset-0 bg-white/10 border border-white/5 rounded-full -z-10 shadow-[0_0_15px_rgba(255,193,7,0.15)]"
+                                    className="absolute inset-0 bg-accent-surface border border-accent-border rounded-full -z-10"
                                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                                 />
                             )}
@@ -122,8 +122,8 @@ const Navbar = () => {
                         href="https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt"
                         target="_blank"
                         rel="noopener noreferrer"
-                        whileHover={{ scale: 1.05 }}
-                        className="ml-2 px-5 py-2 bg-brand text-dark text-sm font-sans font-bold rounded-full hover:shadow-[0_0_20px_rgba(255,193,7,0.4)] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        whileHover={{ scale: 1.03 }}
+                        className="ml-2 px-5 py-2 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill text-sm font-sans font-bold rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                         aria-label="Download CV as PDF"
                         title="Download CV"
                     >
@@ -137,7 +137,7 @@ const Navbar = () => {
                         onClick={() => scrollToSection('home')}
                         variant="glass"
                         aria-label="Go to home section"
-                        className="hover:text-brand"
+                        className="text-text-primary hover:text-accent-text transition-colors"
                     >
                         <Home size={20} aria-hidden="true" />
                     </IconButton>
@@ -148,8 +148,8 @@ const Navbar = () => {
                         rel="noopener noreferrer"
                         variant="primary"
                         size="lg"
-                        motionProps={{ whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}
-                        className="px-6 text-sm font-sans font-bold tracking-wide"
+                        motionProps={{ whileHover: { scale: 1.03 }, whileTap: { scale: 0.97 } }}
+                        className="px-6 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill text-sm font-sans font-bold tracking-wide"
                         aria-label="Download CV as PDF"
                         title="Download CV"
                     >
@@ -178,7 +178,7 @@ const Navbar = () => {
                         initial={{ opacity: 0, y: -20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                        className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-40 bg-[#0a0a0a]/90 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden md:hidden"
+                        className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-40 bg-surface-elevated/95 backdrop-blur-2xl border border-border-hairline rounded-3xl p-6 shadow-elevation-lg overflow-hidden md:hidden"
                     >
                         <div className="flex flex-col gap-2">
                             {navItems.map((item) => (
@@ -186,7 +186,7 @@ const Navbar = () => {
                                     key={item.id}
                                     type="button"
                                     onClick={() => scrollToSection(item.id)}
-                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${activeTab === item.id ? 'text-brand bg-white/5' : 'text-white/80 hover:text-white hover:bg-white/5'}`}
+                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${activeTab === item.id ? 'text-accent-text bg-accent-surface border border-accent-border' : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'}`}
                                 >
                                     {item.label}
                                 </button>

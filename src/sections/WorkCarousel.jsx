@@ -24,7 +24,8 @@ const externalProjects = [
         image: recypeImg,
         imageWidth: 1600,
         imageHeight: 1019,
-        color: "#8076A3",
+        dotClass: "bg-status-success",
+        tagClass: "border-status-success/40 text-status-success",
         customButtons: [
             { label: "View Project", link: "https://www.behance.net/gallery/218546301/Recy-pe-AI-Solutions-for-Recyclers-(UX-Case-Study)", icon: ArrowUpRight }
         ],
@@ -39,7 +40,8 @@ const externalProjects = [
         image: portfolioImg,
         imageWidth: 1600,
         imageHeight: 878,
-        color: "#FFC107",
+        dotClass: "bg-accent-fill",
+        tagClass: "border-accent-border text-accent-text",
         customButtons: [
             { label: "View Code", link: "https://github.com/vaibhavsharma-2000/portfolio", icon: Github }
         ],
@@ -53,7 +55,8 @@ const externalProjects = [
         image: bahnAssistImg,
         imageWidth: 1008,
         imageHeight: 704,
-        color: "#EF4444",
+        dotClass: "bg-status-danger",
+        tagClass: "border-status-danger/40 text-status-danger",
         customButtons: [
             { label: "View Project", link: "https://www.behance.net/gallery/208525545/DB-BahnAssist-(UX-Research-Wireframing-Prototyping)", icon: ArrowUpRight }
         ],
@@ -118,7 +121,7 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
                 pointerEvents: isActive ? "auto" : "none",
                 transformOrigin: "center center",
             }}
-            className="absolute inset-0 flex flex-col justify-end overflow-hidden rounded-3xl border border-white/10 bg-[#141414] shadow-2xl"
+            className="absolute inset-0 flex flex-col justify-end overflow-hidden rounded-3xl border border-border-hairline bg-surface shadow-elevation-lg"
         >
             {/* Image Wrapper - Centered and Contained */}
             <div className="absolute inset-0 p-8 md:p-12 lg:p-16 flex items-center justify-center">
@@ -130,18 +133,18 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-2xl"
+                    className="max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-elevation-md"
                 />
             </div>
 
             {/* Bottom Gradient for text readability */}
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-canvas via-canvas/85 to-transparent pointer-events-none" />
 
             {/* Behance Badge */}
             {project.platform === "behance" && (
                 <div className="absolute top-5 right-5 z-20">
-                    <div className="bg-black/50 backdrop-blur-md p-2 rounded-full border border-white/20 shadow-lg">
-                        <BehanceIcon className="w-5 h-5 text-white" />
+                    <div className="bg-surface-elevated/90 backdrop-blur-md p-2 rounded-full border border-border-strong shadow-elevation-sm">
+                        <BehanceIcon className="w-5 h-5 text-text-primary" />
                     </div>
                 </div>
             )}
@@ -149,9 +152,9 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
             {/* Custom Badge */}
             {project.badge && (
                 <div className="absolute top-5 right-5 md:top-6 md:right-6 z-20">
-                    <div className="bg-black/40 backdrop-blur-md px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-white/10 flex items-center shadow-xl">
-                        <div className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full mr-2" style={{ backgroundColor: project.color }} />
-                        <span className="text-[8px] md:text-[9px] font-bold text-white/80 uppercase tracking-widest">
+                    <div className="bg-surface-elevated/90 backdrop-blur-md px-3 py-1.5 md:px-4 md:py-2 rounded-full border border-border-strong flex items-center shadow-elevation-sm">
+                        <div className={`w-1 h-1 md:w-1.5 md:h-1.5 rounded-full mr-2 ${project.dotClass}`} />
+                        <span className="text-[8px] md:text-[9px] font-bold text-text-primary uppercase tracking-widest">
                             {project.badge}
                         </span>
                     </div>
@@ -161,15 +164,13 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
             {/* Card Content */}
             <div className="relative z-20 flex flex-col md:flex-row w-full items-end justify-between p-6 md:p-10 lg:p-12 gap-6">
                 <div className="flex-1">
-
-
                     {/* Title */}
-                    <h3 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-2 leading-tight">
+                    <h3 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold text-text-primary mb-2 leading-tight">
                         {project.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-white/60 text-sm md:text-base max-w-md leading-relaxed hidden md:block">
+                    <p className="text-text-secondary text-sm md:text-base max-w-md leading-relaxed hidden md:block">
                         {project.description}
                     </p>
 
@@ -178,8 +179,7 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
                         {project.tags.map((tag, i) => (
                             <span
                                 key={i}
-                                style={{ borderColor: `${project.color}50`, color: `${project.color}` }}
-                                className="px-3 py-1 text-[8px] md:text-[9px] font-bold uppercase tracking-widest border rounded-full bg-black/30 backdrop-blur-sm"
+                                className={`px-3 py-1 text-[8px] md:text-[9px] font-bold uppercase tracking-widest border rounded-full bg-surface-elevated/90 backdrop-blur-sm ${project.tagClass}`}
                             >
                                 {tag}
                             </span>
@@ -192,7 +192,7 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
                     href={getLink()}
                     tabIndex={isActive ? 0 : -1}
                     {...linkProps}
-                    className="group/btn flex items-center gap-3 rounded-full bg-white px-6 md:px-8 py-3 md:py-4 text-sm font-bold text-black uppercase tracking-wider transition-all hover:bg-brand hover:scale-105 hover:shadow-[0_0_25px_rgba(255,193,7,0.3)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#141414]"
+                    className="group/btn flex items-center gap-3 rounded-full bg-text-primary px-6 md:px-8 py-3 md:py-4 text-sm font-bold text-canvas uppercase tracking-wider transition-all hover:bg-accent-fill hover:text-accent-on-fill hover:scale-105 shadow-elevation-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                     aria-label={`${project.customButtons ? project.customButtons[0].label : "Explore Case Study"} — ${project.title}`}
                 >
                     {project.customButtons ? project.customButtons[0].label : "Explore Case Study"}
@@ -255,12 +255,11 @@ export default function WorkCarousel() {
             id="work"
             aria-roledescription="carousel"
             aria-label="Work and Projects"
-            className="relative bg-[#0a0a0a]"
+            className="relative bg-canvas"
             style={{ height: `${(projects.length + 1) * 100}vh` }}
         >
             {/* The Sticky Viewport — locks to screen while user scrolls */}
             <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden">
-
                 {/* Section Header */}
                 <div className="absolute top-0 w-full z-30 pointer-events-none">
                     <SectionHeader title="Work & Projects" />
@@ -289,19 +288,19 @@ export default function WorkCarousel() {
                 </div>
 
                 {/* Keyboard-accessible Carousel Controls */}
-                <div className="relative z-30 mt-5 flex items-center gap-4 px-4 py-2 rounded-full bg-white/5 backdrop-blur-md border border-white/10">
+                <div className="relative z-30 mt-5 flex items-center gap-4 px-4 py-2 rounded-full bg-surface-elevated/90 backdrop-blur-md border border-border-hairline shadow-elevation-sm">
                     <button
                         type="button"
                         onClick={() => scrollToProject(activeIndex - 1)}
                         disabled={activeIndex === 0}
                         aria-label="Previous project"
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-text-secondary hover:text-text-primary hover:bg-surface-hover disabled:text-text-muted disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                     >
                         <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                         <span className="hidden sm:inline">Prev</span>
                     </button>
 
-                    <span className="text-xs font-mono text-white/60 tabular-nums" aria-hidden="true">
+                    <span className="text-xs font-mono text-text-muted tabular-nums" aria-hidden="true">
                         {activeIndex + 1} / {total}
                     </span>
 
@@ -310,7 +309,7 @@ export default function WorkCarousel() {
                         onClick={() => scrollToProject(activeIndex + 1)}
                         disabled={activeIndex === total - 1}
                         aria-label="Next project"
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-text-secondary hover:text-text-primary hover:bg-surface-hover disabled:text-text-muted disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                     >
                         <span className="hidden sm:inline">Next</span>
                         <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -336,8 +335,8 @@ export default function WorkCarousel() {
                             >
                                 <span
                                     aria-hidden="true"
-                                    className={`block w-2 h-2 rounded-full bg-brand transition-all duration-300 ${
-                                        isCurrent ? "opacity-100 scale-125 shadow-[0_0_8px_#FFC107]" : "opacity-25 scale-75 hover:opacity-60"
+                                    className={`block w-2 h-2 rounded-full bg-accent-fill transition-all duration-300 ${
+                                        isCurrent ? "opacity-100 scale-125" : "opacity-25 scale-75 hover:opacity-60"
                                     }`}
                                 />
                             </button>

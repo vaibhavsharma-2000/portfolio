@@ -24,27 +24,27 @@ const CustomNode = ({ data, selected }) => {
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
             whileHover={{ scale: 1.05 }}
-            className={`px-6 py-4 rounded-2xl bg-[#1B1B1B] border transition-all duration-300 shadow-xl ${selected || data.isHighlight
-                ? 'border-[#FFC107] shadow-[#FFC107]/20 z-50'
-                : 'border-white/10 hover:border-[#FFC107]/70'
+            className={`px-6 py-4 rounded-2xl bg-surface-elevated border transition-all duration-300 shadow-elevation-md ${selected || data.isHighlight
+                ? 'border-accent-border z-50'
+                : 'border-border-hairline hover:border-accent-border'
                 }`}
             style={{ minWidth: '220px' }}
         >
-            <Handle type="target" position={Position.Top} className="!bg-[#FFC107] !border-none !w-2 !h-2" />
+            <Handle type="target" position={Position.Top} className="!bg-accent-fill !border-none !w-2 !h-2" />
 
             <div className="flex flex-col gap-1">
-                <span className={`text-[9px] uppercase tracking-[0.25em] font-black ${data.isHighlight ? 'text-[#FFC107]' : 'text-white/30'}`}>
+                <span className={`text-[9px] uppercase tracking-[0.25em] font-black ${data.isHighlight ? 'text-accent-text' : 'text-text-muted'}`}>
                     {data.type || 'Standard Node'}
                 </span>
-                <h4 className="text-white font-bold text-base leading-tight font-sans">{data.label}</h4>
+                <h4 className="text-text-primary font-bold text-base leading-tight font-sans">{data.label}</h4>
                 {data.details && (
-                    <p className="text-white/40 text-[11px] mt-2 leading-relaxed border-t border-white/5 pt-2 font-medium">
+                    <p className="text-text-secondary text-[11px] mt-2 leading-relaxed border-t border-border-hairline pt-2 font-medium">
                         {data.details}
                     </p>
                 )}
             </div>
 
-            <Handle type="source" position={Position.Bottom} className="!bg-[#FFC107] !border-none !w-2 !h-2" />
+            <Handle type="source" position={Position.Bottom} className="!bg-accent-fill !border-none !w-2 !h-2" />
         </motion.div>
     );
 };
@@ -72,12 +72,12 @@ const AnimatedSVGEdge = ({
 
     return (
         <>
-            <BaseEdge path={edgePath} markerEnd={markerEnd} style={{ ...style, strokeWidth: 2, strokeOpacity: 0.2 }} />
+            <BaseEdge path={edgePath} markerEnd={markerEnd} style={{ ...style, strokeWidth: 2, strokeOpacity: 0.25 }} />
             <motion.path
                 id={id}
                 d={edgePath}
                 fill="none"
-                stroke="#FFC107"
+                stroke="var(--color-accent-fill)"
                 strokeWidth={2}
                 initial={{ pathLength: 0, opacity: 0 }}
                 whileInView={{ pathLength: 1, opacity: 1 }}
@@ -205,18 +205,18 @@ const UserFlow = () => {
     );
 
     const defaultEdgeOptions = useMemo(() => ({
-        style: { stroke: '#FFC107', strokeWidth: 2 },
+        style: { stroke: 'var(--color-accent-fill)', strokeWidth: 2 },
         type: 'animated',
         markerEnd: {
             type: MarkerType.ArrowClosed,
-            color: '#FFC107',
+            color: 'var(--color-accent-fill)',
             width: 20,
             height: 20,
         },
     }), []);
 
     return (
-        <div className="w-full h-[700px] md:h-[800px] bg-[#0d0d0d] rounded-[2.5rem] border border-white/5 relative group overflow-hidden shadow-inner">
+        <div className="w-full h-[700px] md:h-[800px] bg-canvas rounded-[2.5rem] border border-border-hairline relative group overflow-hidden shadow-elevation-md">
             <ReactFlow
                 nodes={nodes}
                 edges={edges}
@@ -239,12 +239,12 @@ const UserFlow = () => {
                 nodesDraggable={isInteractive}
                 preventScrolling={false}
             >
-                <Background color="#1a1a1a" gap={20} variant="dots" />
-                <Controls className="!bg-[#1B1B1B] !border-white/10 fill-white [&_button]:!border-white/5 [&_button]:!w-11 [&_button]:!h-11 [&_button]:!min-w-11 [&_button]:!min-h-11 !shadow-none" />
+                <Background color="var(--color-border-strong)" gap={20} variant="dots" />
+                <Controls className="!bg-surface-elevated !border-border-hairline fill-text-primary [&_button]:!border-border-hairline [&_button]:!w-11 [&_button]:!h-11 [&_button]:!min-w-11 [&_button]:!min-h-11 !shadow-none" />
                 <MiniMap
-                    nodeColor="#333"
-                    maskColor="rgba(0, 0, 0, 0.8)"
-                    className="!bg-[#1B1B1B] !border-white/5 rounded-xl border !shadow-none"
+                    nodeColor="var(--color-surface-hover)"
+                    maskColor="rgba(10, 10, 10, 0.8)"
+                    className="!bg-surface-elevated !border-border-hairline rounded-xl border !shadow-none"
                     zoomable
                     pannable
                 />
@@ -257,31 +257,32 @@ const UserFlow = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm pointer-events-auto"
+                        className="absolute inset-0 z-50 flex items-center justify-center bg-canvas/70 backdrop-blur-sm pointer-events-auto"
                     >
                         <motion.div
                             initial={{ scale: 0.9, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
-                            className="bg-[#1B1B1B] p-8 rounded-3xl border border-white/10 shadow-2xl text-center max-w-sm mx-4"
+                            className="bg-surface-elevated p-8 rounded-3xl border border-border-strong shadow-elevation-lg text-center max-w-sm mx-4"
                         >
-                            <div className="w-16 h-16 bg-[#FFC107]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <div className="w-16 h-16 bg-accent-surface rounded-full flex items-center justify-center mx-auto mb-6">
                                 <motion.span
                                     animate={{ scale: [1, 1.2, 1] }}
                                     transition={{ repeat: Infinity, duration: 2 }}
                                     className="text-2xl"
+                                    aria-hidden="true"
                                 >
                                     🖱️
                                 </motion.span>
                             </div>
-                            <h4 className="text-white font-serif text-2xl mb-2">Explore the Flow</h4>
-                            <p className="text-white/40 text-sm mb-8 leading-relaxed">
+                            <h4 className="text-text-primary font-serif text-2xl mb-2">Explore the Flow</h4>
+                            <p className="text-text-secondary text-sm mb-8 leading-relaxed">
                                 Click below to enable interactive panning and zooming for the Information Architecture.
                             </p>
                             <motion.button
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setIsInteractive(true)}
-                                className="w-full py-4 bg-[#FFC107] text-black font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_10px_20px_rgba(255,193,7,0.2)] hover:shadow-[0_15px_30px_rgba(255,193,7,0.3)] transition-shadow"
+                                className="w-full py-4 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill font-bold uppercase tracking-widest text-xs rounded-full shadow-elevation-md transition-colors"
                             >
                                 Enable Interaction
                             </motion.button>
@@ -298,7 +299,7 @@ const UserFlow = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
                         onClick={() => setIsInteractive(false)}
-                        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 min-h-11 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full hover:bg-white/20 transition-colors"
+                        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 min-h-11 px-6 py-3 bg-surface-elevated backdrop-blur-md border border-border-strong text-text-primary text-[10px] font-bold uppercase tracking-[0.2em] rounded-full hover:bg-surface-hover shadow-elevation-sm transition-colors"
                     >
                         Lock Scroll Focus
                     </motion.button>
@@ -306,11 +307,11 @@ const UserFlow = () => {
             </AnimatePresence>
 
             {/* Overlay Info Header */}
-            <div className={`absolute top-8 left-8 p-6 bg-black/60 backdrop-blur-xl rounded-2xl border border-white/10 pointer-events-none z-10 hidden md:block transition-opacity duration-500 ${isInteractive ? 'opacity-100' : 'opacity-0'}`}>
-                <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-1">BrewQuest User Flow</h4>
+            <div className={`absolute top-8 left-8 p-6 bg-surface/90 backdrop-blur-xl rounded-2xl border border-border-hairline pointer-events-none z-10 hidden md:block transition-opacity duration-500 ${isInteractive ? 'opacity-100' : 'opacity-0'}`}>
+                <h4 className="text-text-primary font-bold text-sm uppercase tracking-widest mb-1">BrewQuest User Flow</h4>
                 <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#FFC107] animate-pulse" />
-                    <p className="text-white/40 text-[10px] uppercase tracking-widest leading-none">Interactive Panning & Zooming</p>
+                    <span className="w-2 h-2 rounded-full bg-accent-fill animate-pulse" />
+                    <p className="text-text-secondary text-[10px] uppercase tracking-widest leading-none">Interactive Panning & Zooming</p>
                 </div>
             </div>
         </div>

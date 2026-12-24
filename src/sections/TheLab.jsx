@@ -28,7 +28,7 @@ const experiments = [
 
 const TypingEffect = ({ text }) => {
     return (
-        <div className="font-mono text-xs text-brand/80 leading-relaxed p-4">
+        <div className="font-mono text-xs text-accent-text leading-relaxed p-4">
             {text.split('\n').map((line, i) => (
                 <motion.div
                     key={i}
@@ -47,7 +47,7 @@ const BouncingShape = () => {
     return (
         <div className="flex items-center justify-center h-full">
             <motion.div
-                className="w-12 h-12 bg-brand rounded-xl"
+                className="w-12 h-12 bg-accent-fill rounded-xl"
                 animate={{
                     y: [-20, 20, -20],
                     rotate: [0, 180, 360],
@@ -63,21 +63,29 @@ const BouncingShape = () => {
     );
 };
 
+const BAR_HEIGHTS = [
+    [28, 92, 52],
+    [35, 84, 44],
+    [24, 96, 58],
+    [32, 88, 48],
+    [26, 90, 50],
+];
+
 const LiveChart = () => {
     return (
         <div className="flex items-end justify-center gap-2 h-full pb-8 px-4">
-            {[1, 2, 3, 4, 5].map((bar) => (
+            {BAR_HEIGHTS.map((heights, idx) => (
                 <motion.div
-                    key={bar}
-                    className="w-4 bg-brand/80 rounded-t-sm"
+                    key={idx}
+                    className="w-4 bg-accent-fill rounded-t-sm"
                     animate={{
-                        height: [20 + Math.random() * 20, 80 + Math.random() * 20, 40 + Math.random() * 20]
+                        height: heights
                     }}
                     transition={{
                         duration: 1.5,
                         repeat: Infinity,
                         repeatType: "reverse",
-                        delay: bar * 0.1
+                        delay: (idx + 1) * 0.1
                     }}
                 />
             ))}
@@ -90,17 +98,17 @@ const ExperimentCard = ({ data }) => {
 
     return (
         <motion.div
-            className="relative min-w-[300px] md:min-w-[350px] h-[400px] bg-white/5 border border-white/10 rounded-3xl overflow-hidden cursor-pointer group"
+            className="relative min-w-[300px] md:min-w-[350px] h-[400px] bg-surface border border-border-hairline rounded-3xl overflow-hidden cursor-pointer group shadow-elevation-sm"
             onHoverStart={() => setIsHovered(true)}
             onHoverEnd={() => setIsHovered(false)}
             whileHover={{ y: -10 }}
         >
             {/* Visual Header */}
-            <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/5 to-transparent flex items-center justify-center overflow-hidden border-b border-white/5">
-                <div className="absolute inset-0 bg-dark/50 backdrop-blur-[2px] z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-surface-elevated to-transparent flex items-center justify-center overflow-hidden border-b border-border-hairline">
+                <div className="absolute inset-0 bg-canvas/60 backdrop-blur-[2px] z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-                {/* Default State Icon/Placeholder */}
-                <div className="text-6xl font-serif text-white/10 font-bold opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+                {/* Default State Icon/Placeholder (decorative) */}
+                <div aria-hidden="true" className="text-6xl font-serif text-text-primary/15 font-bold opacity-100 group-hover:opacity-0 transition-opacity duration-300">
                     {data.id < 10 ? `0${data.id}` : data.id}
                 </div>
 
@@ -115,19 +123,19 @@ const ExperimentCard = ({ data }) => {
             {/* Content Body */}
             <div className="absolute bottom-0 left-0 w-full h-1/2 p-8 flex flex-col justify-end">
                 <div className="mb-auto">
-                    <span className="inline-block px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[10px] uppercase tracking-widest text-brand mb-4">
+                    <span className="inline-block px-3 py-1 rounded-full border border-accent-border bg-accent-surface text-[10px] uppercase tracking-widest text-accent-text mb-4">
                         {data.category}
                     </span>
                 </div>
 
-                <h3 className="text-2xl font-serif text-white mb-3 group-hover:text-brand transition-colors">
+                <h3 className="text-2xl font-serif text-text-primary mb-3 group-hover:text-accent-text transition-colors">
                     {data.title}
                 </h3>
-                <p className="text-neutral-400 text-sm leading-relaxed">
+                <p className="text-text-secondary text-sm leading-relaxed">
                     {data.description}
                 </p>
 
-                <div className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/50 group-hover:text-white transition-colors">
+                <div className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-text-muted group-hover:text-text-primary transition-colors">
                     <span>Explore Experiment</span>
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" className="transform group-hover:translate-x-1 transition-transform">
                         <path d="M1 6H11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -150,7 +158,7 @@ const TheLab = () => {
     }, []);
 
     return (
-        <section className="bg-dark pb-32 overflow-hidden">
+        <section className="bg-canvas pb-32 overflow-hidden">
             <div className="pl-6 md:pl-[max(10vw,2rem)]">
                 <motion.div
                     ref={carouselRef}

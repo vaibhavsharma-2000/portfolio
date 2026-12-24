@@ -82,7 +82,7 @@ const MagneticButton = ({ children, url }) => {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{ x, y }}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-brand text-dark font-sans font-bold rounded-full transition-shadow duration-300 hover:shadow-[0_0_25px_rgba(255,193,7,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill font-sans font-bold rounded-full shadow-elevation-md transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
         >
             {children}
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="transition-transform group-hover:translate-x-1">
@@ -97,7 +97,7 @@ const Articles = () => {
     const selectedPub = publications.find(p => p.id === selectedId);
 
     return (
-        <section className="pb-24 px-6 md:px-12 bg-dark">
+        <section className="pb-24 px-6 md:px-12 bg-canvas">
             <div className="max-w-5xl mx-auto">
                 {/* List */}
                 <div className="space-y-12">
@@ -107,27 +107,27 @@ const Articles = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="border-b border-white/5 pb-12"
+                            className="border-b border-border-hairline pb-12"
                         >
                             <button
                                 type="button"
                                 onClick={() => setSelectedId(pub.id)}
                                 aria-haspopup="dialog"
-                                className="w-full text-left group cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4 focus-visible:ring-offset-dark"
+                                className="w-full text-left group cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
                             >
                                 <span className="flex items-start gap-4">
-                                    <span aria-hidden="true" className="mt-2 w-2 h-2 rounded-full bg-brand flex-shrink-0 shadow-[0_0_8px_#FFC107]" />
+                                    <span aria-hidden="true" className="mt-2 w-2 h-2 rounded-full bg-accent-fill flex-shrink-0" />
                                     <motion.span
                                         layoutId={`title-${pub.id}`}
-                                        className="block text-[18px] md:text-[24px] font-sans font-medium text-white group-hover:text-brand group-focus-visible:text-brand transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(255,193,7,0.3)] leading-tight max-w-4xl"
+                                        className="block text-[18px] md:text-[24px] font-sans font-medium text-text-primary group-hover:text-accent-text group-focus-visible:text-accent-text transition-colors duration-300 leading-tight max-w-4xl"
                                     >
                                         {pub.title}
                                     </motion.span>
                                 </span>
-                                <span className="mt-4 ml-6 flex flex-col md:flex-row md:items-center gap-4 text-neutral-500 text-sm font-sans">
+                                <span className="mt-4 ml-6 flex flex-col md:flex-row md:items-center gap-4 text-text-muted text-sm font-sans">
                                     <span>{pub.reference.split('.')[0]}</span>
-                                    <span aria-hidden="true" className="hidden md:block w-1.5 h-1.5 rounded-full bg-white/10" />
-                                    <span className="text-neutral-600">Click to read more</span>
+                                    <span aria-hidden="true" className="hidden md:block w-1.5 h-1.5 rounded-full bg-border-strong" />
+                                    <span className="text-text-secondary">Click to read more</span>
                                 </span>
                             </button>
                         </motion.article>
@@ -148,7 +148,7 @@ const Articles = () => {
                                 <motion.h3
                                     id={`publication-title-${selectedPub.id}`}
                                     layoutId={`title-${selectedPub.id}`}
-                                    className="text-3xl md:text-4xl font-sans font-bold text-white leading-tight pr-10"
+                                    className="text-3xl md:text-4xl font-sans font-bold text-text-primary leading-tight pr-10"
                                 >
                                     {selectedPub.title}
                                 </motion.h3>
@@ -159,16 +159,16 @@ const Articles = () => {
                                     transition={{ delay: 0.2 }}
                                     className="space-y-6"
                                 >
-                                    <div className="p-4 rounded-2xl bg-white/5 border border-white/5">
-                                        <p className="text-brand font-medium text-sm mb-1 uppercase tracking-wider">Reference</p>
-                                        <p className="text-neutral-300 font-sans text-sm md:text-base leading-relaxed italic">
+                                    <div className="p-4 rounded-2xl bg-surface border border-border-hairline">
+                                        <p className="text-accent-text font-medium text-sm mb-1 uppercase tracking-wider">Reference</p>
+                                        <p className="text-text-secondary font-sans text-sm md:text-base leading-relaxed italic">
                                             {selectedPub.reference}
                                         </p>
                                     </div>
 
                                     <div className="space-y-4">
-                                        <p className="text-neutral-400 font-sans uppercase text-xs tracking-[0.2em] font-bold">Abstract</p>
-                                        <p className="text-neutral-200 font-sans text-lg md:text-xl leading-relaxed">
+                                        <p className="text-text-muted font-sans uppercase text-xs tracking-[0.2em] font-bold">Abstract</p>
+                                        <p className="text-text-primary font-sans text-lg md:text-xl leading-relaxed">
                                             {selectedPub.description}
                                         </p>
                                     </div>
