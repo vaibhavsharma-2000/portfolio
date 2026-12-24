@@ -17,6 +17,12 @@ html {
   /* Safer than mandatory */
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* Optional: Smooth transitions for all font changes */
 body {
   @apply antialiased text-white bg-dark;

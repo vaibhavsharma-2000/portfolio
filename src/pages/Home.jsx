@@ -52,24 +52,25 @@ function Home() {
             <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-brand text-dark px-4 py-2 rounded z-50 font-bold">
                 Skip to main content
             </a>
-            <main className="bg-dark selection:bg-brand selection:text-dark antialiased">
+            <main id="main-content" className="bg-dark selection:bg-brand selection:text-dark antialiased">
                 <Navbar />
                 <header id="home" role="banner">
                     <Hero />
                 </header>
 
                 {/* Skills Marquee */}
-                <div className="bg-[#0a0a0a] py-6 md:py-8">
+                <div className="bg-[#0a0a0a] py-3 md:py-4">
                     <Marquee items={skillsMarquee} speed={35} separator="·" />
                 </div>
 
+                <WorkCarousel />
+
                 <Bridge />
+
                 <section id="experience" aria-label="Experience and Qualifications">
                     <SectionHeader title="Experience & Qualifications" />
                     <Journey />
                 </section>
-
-                <WorkCarousel />
 
                 <section id="skills" aria-label="Skills and Toolkit">
                     <SectionHeader title="Skills" />

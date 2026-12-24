@@ -1,28 +1,28 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Home } from 'lucide-react';
+
+const navItems = [
+    { id: 'home', label: 'Home' },
+    { id: 'work', label: 'Work' },
+    { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'ai-process', label: 'AI' },
+    { id: 'articles', label: 'Articles' },
+    { id: 'contact', label: 'Contact' },
+];
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [activeTab, setActiveTab] = useState('home');
-
-    const navItems = [
-        { id: 'home', label: 'Home' },
-        { id: 'about', label: 'About' },
-        { id: 'experience', label: 'Experience' },
-        { id: 'work', label: 'Work' },
-        { id: 'skills', label: 'Skills' },
-        { id: 'ai-process', label: 'AI' },
-        { id: 'articles', label: 'Articles' },
-        { id: 'contact', label: 'Contact' },
-    ];
+    const prefersReducedMotion = useReducedMotion();
 
     // Refs for mobile menu click-outside
     const menuRef = useRef(null);
     const buttonRef = useRef(null);
 
     // Scroll Spy Logic — using getBoundingClientRect for reliable detection
-    // with sticky/absolute positioned sections
     useEffect(() => {
         const handleScroll = () => {
             const threshold = 200; // how far below the top of viewport to check
@@ -42,6 +42,7 @@ const Navbar = () => {
             setActiveTab(currentSection);
         };
 
+        handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -71,7 +72,7 @@ const Navbar = () => {
         if (element) {
             window.scrollTo({
                 top: element.offsetTop - 80, // Offset for fixed navbar
-                behavior: 'smooth'
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
             });
             setActiveTab(id);
             setIsOpen(false);
@@ -81,7 +82,7 @@ const Navbar = () => {
     return (
         <>
             <motion.nav
-                initial={{ y: -100, opacity: 0 }}
+                initial={prefersReducedMotion ? false : { y: -100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-2 py-2 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full shadow-2xl w-[90%] max-w-fit"
             >
@@ -95,9 +96,9 @@ const Navbar = () => {
                         >
                             {activeTab === item.id && (
                                 <motion.div
-                                    layoutId="active-pill"
+                                    layoutId={prefersReducedMotion ? undefined : "active-pill"}
                                     className="absolute inset-0 bg-white/10 border border-white/5 rounded-full -z-10 shadow-[0_0_15px_rgba(255,193,7,0.15)]"
-                                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                                    transition={prefersReducedMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 30 }}
                                 />
                             )}
                             <span className="relative z-10">{item.label}</span>
@@ -163,7 +164,7 @@ const Navbar = () => {
                         className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-40 bg-[#0a0a0a]/90 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden md:hidden"
                     >
                         <div className="flex flex-col gap-2">
-                            {navItems.map((item, i) => (
+                            {navItems.map((item) => (
                                 <button
                                     key={item.id}
                                     onClick={() => scrollToSection(item.id)}

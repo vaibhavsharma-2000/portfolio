@@ -1,116 +1,111 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
-// If using Vite and image is in src/assets:
-import heroImg from '../assets/hero section image.jpg';
+import { motion, useReducedMotion } from 'framer-motion';
+
+const CV_DOWNLOAD_URL =
+    'https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt';
 
 const Hero = () => {
-    const containerRef = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start start", "end start"]
-    });
+    const prefersReducedMotion = useReducedMotion();
 
-    const y = useTransform(scrollYProgress, [0, 0.4], ["0%", "30%"]);
-    const opacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
+    const handleViewWork = (e) => {
+        const workSection = document.getElementById('work');
+        if (workSection) {
+            e.preventDefault();
+            window.scrollTo({
+                top: workSection.offsetTop - 80,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            });
+        }
+    };
+
+    const fadeUpVariants = prefersReducedMotion
+        ? {
+              hidden: { opacity: 1, y: 0 },
+              visible: { opacity: 1, y: 0 },
+          }
+        : {
+              hidden: { opacity: 0, y: 16 },
+              visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+              },
+          };
+
+    const containerVariants = prefersReducedMotion
+        ? {
+              hidden: { opacity: 1 },
+              visible: { opacity: 1 },
+          }
+        : {
+              hidden: { opacity: 0 },
+              visible: {
+                  opacity: 1,
+                  transition: {
+                      staggerChildren: 0.08,
+                  },
+              },
+          };
 
     return (
-        <section ref={containerRef} className="relative h-[115vh] bg-dark overflow-hidden">
-            <div className="sticky top-0 h-screen w-full flex items-center justify-center">
-
-                {/* --- BACKGROUND SWEEP ANIMATION --- */}
+        <section
+            className="relative bg-dark overflow-hidden"
+            style={{
+                background:
+                    'radial-gradient(circle at 50% 25%, rgba(255, 193, 7, 0.07) 0%, rgba(10, 10, 10, 0) 62%), #0a0a0a',
+            }}
+        >
+            <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center px-6 pt-28 pb-10 sm:pt-32 sm:pb-12 text-center">
                 <motion.div
-                    initial={{ y: '-100%' }}
-                    animate={{ y: '0%' }}
-                    transition={{
-                        duration: 1.5,
-                        ease: [0.22, 1, 0.36, 1] // Expo out
-                    }}
-                    className="absolute inset-0 z-0 bg-gradient-to-b from-[#FFC107]/10 via-[#0a0a0a] to-[#0a0a0a]"
-                />
-
-                {/* --- OLD IMAGE BACKGROUND (Commented Out) --- */}
-                {/* 
-                <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
-                    <img
-                        src={heroImg}
-                        alt="Vaibhav Sharma"
-                        className="w-full h-full object-cover grayscale opacity-50 brightness-75 contrast-90"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-dark/20 via-transparent to-dark" />
-                </motion.div> 
-                */}
-
-                {/* --- HERO CONTENT --- */}
-                <div className="relative z-10 text-center px-6">
-                    <motion.div
-                        initial="hidden"
-                        animate="visible"
-                        variants={{
-                            hidden: { opacity: 0 },
-                            visible: {
-                                opacity: 1,
-                                transition: {
-                                    staggerChildren: 0.3,
-                                    delayChildren: 0.8
-                                }
-                            }
-                        }}
-                    >
-                        <motion.span
-                            variants={{
-                                hidden: { opacity: 0, y: 20 },
-                                visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
-                            }}
-                            className="inline-block mb-6 px-3 py-1 border border-brand/30 rounded-full text-[12px] uppercase tracking-widest text-brand font-bold bg-brand/5 backdrop-blur-sm"
-                        >
-                            UX Designer & Front-end Developer
-                        </motion.span>
-                        <h1 className="text-5xl md:text-8xl font-serif text-white tracking-tighter leading-none mb-2" aria-label="Vaibhav Sharma - UX Designer, Front-end Developer, and Product Manager">
-                            <motion.span
-                                className="block"
-                                variants={{
-                                    hidden: { opacity: 0, y: 40 },
-                                    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
-                                }}
-                            >
-                                Vaibhav
-                            </motion.span>
-                            <motion.span
-                                className="block"
-                                variants={{
-                                    hidden: { opacity: 0, y: 40 },
-                                    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] } }
-                                }}
-                            >
-                                Sharma
-                            </motion.span>
-                        </h1>
-                        <p className="sr-only">UX Designer, Front-end Developer, and Product Manager based in Germany. Specializing in user research, Figma, React, UI/UX design, and human-centered product design.</p>
-                    </motion.div>
-                </div>
-
-                {/* --- SCROLL INDICATOR --- */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.5, duration: 1 }}
-                    className="absolute bottom-12 left-1/2 -translate-x-1/2 text-white/30 flex flex-col items-center gap-2"
+                    initial={prefersReducedMotion ? false : 'hidden'}
+                    animate="visible"
+                    variants={containerVariants}
+                    className="flex flex-col items-center"
                 >
-                    <span className="text-[10px] uppercase tracking-[0.2em] font-light">Scroll</span>
-                    <motion.div
-                        className="w-[1px] h-12 bg-gradient-to-b from-white/0 via-white/50 to-white/0"
-                        animate={{
-                            scaleY: [1, 1.5, 1],
-                            opacity: [0.3, 1, 0.3]
-                        }}
-                        transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                        }}
-                    />
-                </motion.div>
+                    <motion.span
+                        variants={fadeUpVariants}
+                        className="mb-5 inline-flex items-center rounded-full border border-brand/40 bg-brand/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand backdrop-blur-sm"
+                    >
+                        UX Designer &amp; Front-end Developer
+                    </motion.span>
 
+                    <motion.h1
+                        variants={fadeUpVariants}
+                        className="font-serif text-5xl sm:text-6xl md:text-[4.25rem] font-semibold tracking-tight text-white leading-[1.05]"
+                        aria-label="Vaibhav Sharma - UX Designer, Front-end Developer, and Product Manager"
+                    >
+                        Vaibhav Sharma
+                    </motion.h1>
+
+                    <motion.p
+                        variants={fadeUpVariants}
+                        className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-stone-300 font-normal"
+                    >
+                        UX Designer &amp; Working Student at PwC Deutschland in Stuttgart. Designing
+                        research-backed products in Figma and React.
+                    </motion.p>
+
+                    <motion.div
+                        variants={fadeUpVariants}
+                        className="mt-7 flex flex-wrap items-center justify-center gap-3.5"
+                    >
+                        <a
+                            href="#work"
+                            onClick={handleViewWork}
+                            className="rounded-full bg-brand px-6 py-2.5 text-xs font-semibold tracking-wide text-dark transition hover:brightness-110 shadow-lg shadow-brand/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        >
+                            View Work
+                        </a>
+                        <a
+                            href={CV_DOWNLOAD_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-full border border-white/15 bg-white/[0.04] px-6 py-2.5 text-xs font-semibold tracking-wide text-stone-200 transition hover:border-white/30 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                            aria-label="Download CV as PDF"
+                        >
+                            Download CV
+                        </a>
+                    </motion.div>
+                </motion.div>
             </div>
         </section>
     );
