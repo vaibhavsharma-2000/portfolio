@@ -32,8 +32,8 @@ const Footer = () => {
         <footer className="relative bg-dark pt-0 pb-12 px-6 overflow-hidden border-t border-white/5">
 
             {/* Massive Background Text */}
-            <div className="absolute bottom-32 left-1/2 -translate-x-1/2 opacity-[0.02] whitespace-nowrap select-none pointer-events-none">
-                <h2 className="text-[13vw] font-serif font-bold text-white uppercase">Get In Touch</h2>
+            <div aria-hidden="true" className="absolute bottom-32 left-1/2 -translate-x-1/2 opacity-[0.02] whitespace-nowrap select-none pointer-events-none">
+                <p className="text-[13vw] font-serif font-bold text-white uppercase">Get In Touch</p>
             </div>
 
             <div className="max-w-7xl mx-auto relative z-10 pt-20 md:pt-28">

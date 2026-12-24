@@ -26,14 +26,14 @@ export default function CaseStudyFooter({ current, prev, next }) {
                     {/* Previous Project Card */}
                     <Link
                         to={prev.link}
-                        className="group relative flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] hover:bg-white/[0.05] transition-all duration-300 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                        className="group relative flex items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] hover:bg-white/[0.05] transition-all duration-300 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                         style={{
                             '--card-accent': prev.accentColor,
                         }}
                     >
                         <div
                             aria-hidden="true"
-                            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                            className="absolute inset-0 rounded-2xl overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                             style={{
                                 background: `radial-gradient(420px circle at 0% 50%, ${prev.accentColor}18, transparent 70%)`,
                             }}
@@ -48,7 +48,7 @@ export default function CaseStudyFooter({ current, prev, next }) {
                         </div>
                         <div className="relative z-10 min-w-0 flex-1">
                             <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-400 group-hover:text-zinc-200 transition-colors mb-1.5">
-                                <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" />
+                                <ArrowLeft className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true" />
                                 <span>Previous Project</span>
                             </div>
                             <div className="flex items-center gap-2 min-w-0">
@@ -57,11 +57,11 @@ export default function CaseStudyFooter({ current, prev, next }) {
                                     className="w-2 h-2 rounded-full shrink-0"
                                     style={{ backgroundColor: prev.accentColor }}
                                 />
-                                <h3 className="font-serif text-xl sm:text-2xl text-white truncate">
+                                <h3 className="font-serif text-xl sm:text-2xl text-white break-words">
                                     {prev.displayTitle}
                                 </h3>
                             </div>
-                            <p className="text-xs text-zinc-400 mt-1 truncate">
+                            <p className="text-xs text-zinc-400 mt-1 break-words">
                                 {prev.category}
                             </p>
                         </div>
@@ -70,7 +70,7 @@ export default function CaseStudyFooter({ current, prev, next }) {
                     {/* Next Project Card */}
                     <Link
                         to={next.link}
-                        className="group relative flex items-center justify-between gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white/[0.03] border transition-all duration-300 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                        className="group relative flex items-center justify-between gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-white/[0.03] border transition-all duration-300 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                         style={{
                             borderColor: `${next.accentColor}38`,
                             '--card-accent': next.accentColor,
@@ -78,7 +78,7 @@ export default function CaseStudyFooter({ current, prev, next }) {
                     >
                         <div
                             aria-hidden="true"
-                            className="absolute inset-0 opacity-40 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                            className="absolute inset-0 rounded-2xl overflow-hidden opacity-40 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                             style={{
                                 background: `radial-gradient(420px circle at 100% 50%, ${next.accentColor}22, transparent 70%)`,
                             }}
@@ -89,10 +89,10 @@ export default function CaseStudyFooter({ current, prev, next }) {
                                 style={{ color: next.accentColor }}
                             >
                                 <span>Next Project</span>
-                                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                                <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                             </div>
                             <div className="flex items-center gap-2 min-w-0">
-                                <h3 className="font-serif text-xl sm:text-2xl text-white truncate">
+                                <h3 className="font-serif text-xl sm:text-2xl text-white break-words">
                                     {next.displayTitle}
                                 </h3>
                                 <span
@@ -101,7 +101,7 @@ export default function CaseStudyFooter({ current, prev, next }) {
                                     style={{ backgroundColor: next.accentColor }}
                                 />
                             </div>
-                            <p className="text-xs text-zinc-400 mt-1 truncate">
+                            <p className="text-xs text-zinc-400 mt-1 break-words">
                                 {next.category}
                             </p>
                         </div>
@@ -118,10 +118,10 @@ export default function CaseStudyFooter({ current, prev, next }) {
 
                 {/* Bottom utility bar with Contact shortcut */}
                 <div className="mt-10 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-                    <p className="font-mono uppercase tracking-[0.16em] text-[11px] text-zinc-500 text-center sm:text-left">
+                    <p className="font-mono uppercase tracking-[0.16em] text-[11px] text-zinc-500 text-center sm:text-left break-words">
                         {current.title} · Designed by Vaibhav Sharma
                     </p>
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-wrap items-center justify-center gap-4">
                         <a
                             href="mailto:vb.vaibhav99@gmail.com"
                             className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1.5 py-1"

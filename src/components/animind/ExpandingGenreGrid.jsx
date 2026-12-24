@@ -5,31 +5,29 @@ export function ExpandingGenreGrid() {
         <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-[#121212] rounded-xl border border-white/10">
             {/* 1. Action Card (Collapsed State) */}
             <div className="
-            relative rounded-2xl transition-all duration-500 ease-out cursor-pointer overflow-hidden border border-white/5
+            relative rounded-2xl transition-all duration-500 ease-out cursor-pointer border border-white/5
             col-span-1 row-span-1 bg-white/5 hover:bg-[#ff4d6d]/20 hover:border-[#ff4d6d]/50 hover:scale-[1.02] active:scale-95
-            flex items-center justify-center min-h-[120px]
+            flex items-center justify-center min-h-[7.5rem] p-4 min-w-0
         ">
-                <div className="absolute inset-0 flex items-center justify-center p-4">
-                    <h3 className="text-sm md:text-xl font-bold text-white uppercase tracking-widest text-center">
-                        Action
-                    </h3>
-                </div>
+                <h3 className="text-sm md:text-xl font-bold text-white uppercase tracking-widest text-center break-words">
+                    Action
+                </h3>
             </div>
 
             {/* 2. Action Card (Expanded State) */}
             <div className="
-            relative rounded-2xl transition-all duration-500 ease-out overflow-hidden border border-white/5
-            col-span-1 md:col-span-3 row-span-1 md:row-span-2 bg-[#121212] border-[#e63946]/30 ring-1 ring-[#e63946]/20 z-10
+            @container relative rounded-2xl transition-all duration-500 ease-out border border-white/5
+            col-span-1 md:col-span-3 row-span-1 md:row-span-2 bg-[#121212] border-[#e63946]/30 ring-1 ring-[#e63946]/20 z-10 min-w-0
         ">
-                <div className="h-full flex flex-col p-3 md:p-8 pb-1">
+                <div className="h-full flex flex-col p-4 md:p-8 pb-3 min-w-0">
                     <div className="flex justify-between items-start mb-6">
-                        <div>
-                            <h2 className="text-3xl md:text-5xl font-bold text-white mb-2 font-serif">Action</h2>
+                        <div className="min-w-0">
+                            <h2 className="text-3xl md:text-5xl font-bold text-white mb-2 font-serif break-words">Action</h2>
                             <div className="h-1 w-20 bg-[#e63946] rounded-full"></div>
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-3 md:grid-cols-5 gap-4">
+                    <div className="grid grid-cols-1 @sm:grid-cols-2 @md:grid-cols-3 @lg:grid-cols-5 gap-4">
                         <AnimeCard
                             title="Demon Slayer: Kimetsu no Yaiba"
                             img="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg"
@@ -54,7 +52,7 @@ export function ExpandingGenreGrid() {
 
                     <div className="mt-auto pt-4 flex justify-end">
                         <a className="min-h-11 px-2 rounded-lg text-sm font-bold text-[#b0b0b0] hover:text-white uppercase tracking-widest inline-flex items-center gap-1 transition-colors cursor-pointer">
-                            View All Action <ChevronRight className="w-3 h-3" />
+                            View All Action <ChevronRight className="w-3 h-3 shrink-0" aria-hidden="true" />
                         </a>
                     </div>
                 </div>
@@ -65,12 +63,12 @@ export function ExpandingGenreGrid() {
 
 function AnimeCard({ title, img }) {
     return (
-        <div className="group relative rounded-lg overflow-hidden bg-[#121212] cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-[0_0_15px_#f80000] hover:ring-1 hover:ring-[#ff4d6d]">
-            <div className="aspect-[2/3] w-full relative">
+        <div className="group relative rounded-lg bg-[#181818] border border-white/5 cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_15px_#f80000] hover:ring-1 hover:ring-[#ff4d6d] flex flex-col min-w-0">
+            <div className="aspect-[2/3] w-full relative overflow-hidden rounded-t-lg">
                 <img alt={title} width={230} height={345} loading="lazy" decoding="async" className="w-full h-full object-cover" src={img} />
             </div>
-            <div className="absolute bottom-0 w-full bg-gradient-to-t from-black to-transparent p-4">
-                <h3 className="text-white font-bold truncate text-xs md:text-sm">{title}</h3>
+            <div className="p-3 bg-[#181818] rounded-b-lg flex-1 flex items-start min-w-0">
+                <h3 className="text-white font-bold text-xs md:text-sm leading-snug break-words w-full">{title}</h3>
             </div>
         </div>
     );

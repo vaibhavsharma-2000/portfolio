@@ -15,34 +15,34 @@ function OverviewView() {
     ];
 
     return (
-        <div className="p-6 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-5">
-                <div>
-                    <h4 className="text-white font-medium text-sm">Net Profit Waterfall</h4>
-                    <p className="text-white/30 text-xs mt-0.5">Gross Sales → Net Payout breakdown</p>
+        <div className="p-4 @sm:p-6 flex-1 flex flex-col min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div className="min-w-0">
+                    <h4 className="text-white font-medium text-sm break-words">Net Profit Waterfall</h4>
+                    <p className="text-white/30 text-xs mt-0.5 break-words">Gross Sales → Net Payout breakdown</p>
                 </div>
-                <div className="flex gap-3 text-[10px] text-white/40">
-                    <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-[#27F59F] inline-block" />Revenue</span>
-                    <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-[#FF4D4D] inline-block" />Deductions</span>
-                    <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-[#3B82F6] inline-block" />Net</span>
+                <div className="flex flex-wrap gap-3 text-[10px] text-white/40">
+                    <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-[#27F59F] inline-block shrink-0" />Revenue</span>
+                    <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-[#FF4D4D] inline-block shrink-0" />Deductions</span>
+                    <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-sm bg-[#3B82F6] inline-block shrink-0" />Net</span>
                 </div>
             </div>
 
             {/* Waterfall bars */}
-            <div className="flex-1 flex items-end gap-3 pb-6 relative">
+            <div className="flex-1 grid grid-cols-2 @sm:grid-cols-3 @md:grid-cols-6 items-end gap-3 pb-4 pt-6 relative">
                 {bars.map((bar, i) => (
-                    <div key={i} className="flex-1 flex flex-col items-center gap-2 relative">
+                    <div key={i} className="min-w-0 flex flex-col items-center gap-2 relative">
+                        {bar.alert && (
+                            <span className="bg-[#7B61FF] text-white text-[7px] px-1.5 py-0.5 rounded-sm font-bold uppercase text-center leading-tight">
+                                AI Alert
+                            </span>
+                        )}
                         <span
-                            className="font-mono text-[9px] font-bold"
+                            className="font-mono text-[9px] font-bold text-center break-words"
                             style={{ color: bar.type === 'pos' ? '#27F59F' : bar.type === 'final' ? '#3B82F6' : bar.color }}
                         >
                             {bar.amount}
                         </span>
-                        {bar.alert && (
-                            <span className="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#7B61FF] text-white text-[7px] px-1.5 py-0.5 rounded-sm font-bold uppercase whitespace-nowrap">
-                                AI Alert
-                            </span>
-                        )}
                         <div
                             className="w-full rounded-t-md transition-all"
                             style={{
@@ -52,11 +52,11 @@ function OverviewView() {
                                 opacity: 0.85,
                             }}
                         />
-                        <span className="text-white/30 text-[9px] text-center leading-tight">{bar.label}</span>
+                        <span className="text-white/30 text-[9px] text-center leading-tight break-words w-full">{bar.label}</span>
                     </div>
                 ))}
                 {/* AI sparkle annotation */}
-                <div className="absolute top-0 right-8 group cursor-help">
+                <div className="absolute top-0 right-2 group cursor-help" aria-hidden="true">
                     <div className="relative">
                         <div className="absolute -inset-1.5 bg-[#7B61FF]/20 rounded-full blur-sm animate-pulse" />
                         <div className="relative bg-[#1E1E1E] border border-[#7B61FF] p-1 rounded-full">
@@ -100,57 +100,56 @@ function ReachView() {
     ];
 
     return (
-        <div className="p-5 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-4">
-                <h4 className="text-white/60 text-xs uppercase tracking-widest font-bold">Winning Ad Creatives</h4>
+        <div className="p-4 @sm:p-5 flex-1 flex flex-col min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h4 className="text-white/60 text-xs uppercase tracking-widest font-bold break-words">Winning Ad Creatives</h4>
             </div>
-            <div className="flex-1 grid grid-cols-3 gap-3">
+            <div className="flex-1 grid grid-cols-1 @sm:grid-cols-2 @md:grid-cols-3 gap-3">
                 {creatives.map((c, i) => (
-                    <div key={i} className="relative rounded-xl overflow-hidden group border border-white/5">
-                        <img
-                            src={c.src}
-                            alt={c.alt}
-                            width={400}
-                            height={500}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            style={{ minHeight: '120px' }}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                    <div key={i} className="rounded-xl group border border-white/5 bg-[#141414] flex flex-col min-w-0">
+                        <div className="relative aspect-[4/3] @md:aspect-[4/5] overflow-hidden rounded-t-xl">
+                            <img
+                                src={c.src}
+                                alt={c.alt}
+                                width={400}
+                                height={500}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
 
-                        {c.status === 'good' && (
-                            <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#F59E0B] rounded-full flex items-center gap-1 text-white text-[8px] font-bold">
-                                <Trophy size={8} fill="white" />
-                                {c.tag}
-                            </div>
-                        )}
-
-                        <div className="absolute bottom-0 left-0 right-0 p-3">
-                            <div className="flex items-end justify-between">
-                                <div className="flex gap-3">
-                                    <div>
-                                        <p className="text-[8px] text-gray-400 uppercase">CTR</p>
-                                        <p className={`text-sm font-mono font-bold ${c.status === 'good' ? 'text-[#27F59F]' : c.status === 'poor' ? 'text-[#FF4D4D]' : 'text-white'}`}>{c.ctr}</p>
-                                    </div>
-                                    <div>
-                                        <p className="text-[8px] text-gray-400 uppercase">Sales</p>
-                                        <p className="text-sm font-mono font-bold text-white">{c.sales}</p>
-                                    </div>
+                            {c.status === 'good' && (
+                                <div className="absolute top-2 left-2 max-w-[calc(100%-1rem)] px-2 py-0.5 bg-[#F59E0B] rounded-full inline-flex items-center gap-1 text-white text-[8px] font-bold">
+                                    <Trophy size={8} fill="white" className="shrink-0" aria-hidden="true" />
+                                    <span>{c.tag}</span>
                                 </div>
-                                {c.status === 'poor' && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setPaused(!paused)}
-                                        className={`min-h-11 min-w-11 px-2.5 py-2 rounded text-[9px] font-bold flex items-center justify-center gap-1 transition-all ${paused
-                                            ? 'bg-[#27F59F]/20 border border-[#27F59F] text-[#27F59F]'
-                                            : 'bg-[#FF4D4D]/20 border border-[#FF4D4D] text-[#FF4D4D]'
-                                            }`}
-                                    >
-                                        {paused ? <><CheckCircle size={8} />Paused</> : <><Ban size={8} />Pause Creative</>}
-                                    </button>
-                                )}
+                            )}
+                        </div>
+
+                        <div className="p-3 flex flex-wrap items-end justify-between gap-2 mt-auto min-w-0">
+                            <div className="flex flex-wrap gap-3 min-w-0">
+                                <div className="min-w-0">
+                                    <p className="text-[8px] text-gray-400 uppercase">CTR</p>
+                                    <p className={`text-sm font-mono font-bold ${c.status === 'good' ? 'text-[#27F59F]' : c.status === 'poor' ? 'text-[#FF4D4D]' : 'text-white'}`}>{c.ctr}</p>
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="text-[8px] text-gray-400 uppercase">Sales</p>
+                                    <p className="text-sm font-mono font-bold text-white">{c.sales}</p>
+                                </div>
                             </div>
+                            {c.status === 'poor' && (
+                                <button
+                                    type="button"
+                                    onClick={() => setPaused(!paused)}
+                                    className={`min-h-11 px-2.5 py-2 rounded text-[9px] font-bold inline-flex items-center justify-center gap-1 transition-all text-center whitespace-normal max-w-full ${paused
+                                        ? 'bg-[#27F59F]/20 border border-[#27F59F] text-[#27F59F]'
+                                        : 'bg-[#FF4D4D]/20 border border-[#FF4D4D] text-[#FF4D4D]'
+                                        }`}
+                                >
+                                    {paused ? <><CheckCircle size={8} className="shrink-0" aria-hidden="true" /><span>Paused</span></> : <><Ban size={8} className="shrink-0" aria-hidden="true" /><span>Pause Creative</span></>}
+                                </button>
+                            )}
                         </div>
                     </div>
                 ))}
@@ -164,26 +163,26 @@ function CapitalView() {
     const [aiState, setAiState] = useState('active'); // active | applied | dismissed
 
     return (
-        <div className="p-6 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-5">
-                <div>
-                    <h4 className="text-white font-medium text-sm">Verity AI · Margin Intelligence</h4>
-                    <p className="text-white/30 text-xs mt-0.5">Real-time alerts with one-click corrective actions</p>
+        <div className="p-4 @sm:p-6 flex-1 flex flex-col min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div className="min-w-0">
+                    <h4 className="text-white font-medium text-sm break-words">Verity AI · Margin Intelligence</h4>
+                    <p className="text-white/30 text-xs mt-0.5 break-words">Real-time alerts with one-click corrective actions</p>
                 </div>
             </div>
 
-            <div className={`flex-1 rounded-2xl p-6 flex flex-col border transition-all duration-500 ${aiState === 'applied'
+            <div className={`flex-1 rounded-2xl p-4 @sm:p-6 flex flex-col border transition-all duration-500 min-w-0 ${aiState === 'applied'
                 ? 'bg-[#27F59F]/5 border-[#27F59F]/30 shadow-[0_0_30px_rgba(39,245,159,0.1)]'
                 : aiState === 'dismissed'
                     ? 'bg-white/[0.02] border-white/5'
                     : 'bg-[#7B61FF]/5 border-[#7B61FF]/30 shadow-[0_0_30px_rgba(123,97,255,0.15)]'
                 }`}>
-                <div className="flex items-center gap-2 mb-4">
-                    <div className={`p-1.5 rounded-lg ${aiState === 'applied' ? 'bg-[#27F59F]' : 'bg-[#7B61FF]'}`}>
-                        {aiState === 'applied' ? <CheckCircle size={14} className="text-white" /> : <Sparkles size={14} className="text-white" />}
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                    <div className={`p-1.5 rounded-lg shrink-0 ${aiState === 'applied' ? 'bg-[#27F59F]' : 'bg-[#7B61FF]'}`}>
+                        {aiState === 'applied' ? <CheckCircle size={14} className="text-white" aria-hidden="true" /> : <Sparkles size={14} className="text-white" aria-hidden="true" />}
                     </div>
                     <span className="text-white/60 text-xs font-bold uppercase tracking-wider">Verity AI</span>
-                    <span className={`ml-auto px-2 py-0.5 rounded-full text-[8px] font-bold uppercase ${aiState === 'active' ? 'bg-[#FF4D4D]/10 text-[#FF4D4D] border border-[#FF4D4D]/20' :
+                    <span className={`ml-auto px-2 py-0.5 rounded-full text-[8px] font-bold uppercase shrink-0 ${aiState === 'active' ? 'bg-[#FF4D4D]/10 text-[#FF4D4D] border border-[#FF4D4D]/20' :
                         aiState === 'applied' ? 'bg-[#27F59F]/10 text-[#27F59F] border border-[#27F59F]/20' :
                             'bg-white/5 text-white/30 border border-white/10'
                         }`}>
@@ -193,17 +192,17 @@ function CapitalView() {
 
                 {aiState === 'active' && (
                     <>
-                        <div className="mb-4">
-                            <span className="text-[#FF4D4D] text-xs font-mono font-bold uppercase flex items-center gap-1.5 mb-2">
-                                <AlertTriangle size={12} /> Margin Alert — Farfetch
+                        <div className="mb-4 min-w-0">
+                            <span className="text-[#FF4D4D] text-xs font-mono font-bold uppercase flex items-center gap-1.5 mb-2 break-words">
+                                <AlertTriangle size={12} className="shrink-0" aria-hidden="true" /> Margin Alert — Farfetch
                             </span>
-                            <p className="text-white/50 text-sm leading-relaxed">
-                                Farfetch margin on <span className="text-white/80 font-medium">'Evening Wear'</span> dropped to <span className="text-[#FF4D4D] font-mono font-bold">12%</span>, below the 15% threshold. Recommend increasing price by <span className="text-[#27F59F] font-mono font-bold">$45</span> to restore target margin.
+                            <p className="text-white/50 text-sm leading-relaxed break-words">
+                                Farfetch margin on <span className="text-white/80 font-medium">&apos;Evening Wear&apos;</span> dropped to <span className="text-[#FF4D4D] font-mono font-bold">12%</span>, below the 15% threshold. Recommend increasing price by <span className="text-[#27F59F] font-mono font-bold">$45</span> to restore target margin.
                             </p>
                         </div>
 
                         <div className="bg-white/[0.03] rounded-xl p-3 mb-4 border border-white/5">
-                            <div className="flex items-center justify-between text-[10px] text-white/30 mb-1.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-white/30 mb-1.5">
                                 <span>Current Margin</span>
                                 <span>Target</span>
                             </div>
@@ -217,11 +216,12 @@ function CapitalView() {
                             </div>
                         </div>
 
-                        <div className="flex gap-2 mt-auto">
-                            <button type="button" onClick={() => setAiState('applied')} className="flex-1 min-h-11 py-2.5 rounded-xl bg-[#7B61FF] text-white text-xs font-bold hover:bg-[#6848FF] transition-colors flex items-center justify-center gap-1.5">
-                                <Sparkles size={12} />Apply Price Update
+                        <div className="flex flex-col @sm:flex-row @sm:flex-wrap gap-3 mt-auto">
+                            <button type="button" onClick={() => setAiState('applied')} className="w-full @sm:flex-1 min-h-11 px-4 py-2.5 rounded-xl bg-[#7B61FF] text-white text-xs font-bold hover:bg-[#6848FF] transition-colors flex items-center justify-center gap-1.5 text-center">
+                                <Sparkles size={12} className="shrink-0" aria-hidden="true" />
+                                <span>Apply Price Update</span>
                             </button>
-                            <button type="button" onClick={() => setAiState('dismissed')} className="min-h-11 px-4 py-2.5 rounded-xl border border-white/10 text-white/40 text-xs hover:bg-white/5 transition-colors">
+                            <button type="button" onClick={() => setAiState('dismissed')} className="w-full @sm:w-auto min-h-11 px-4 py-2.5 rounded-xl border border-white/10 text-white/40 text-xs hover:bg-white/5 transition-colors text-center">
                                 Dismiss
                             </button>
                         </div>
@@ -278,15 +278,15 @@ function RelationsView() {
     };
 
     return (
-        <div className="p-6 h-full flex flex-col">
+        <div className="p-4 @sm:p-6 flex-1 flex flex-col min-w-0">
             <div className="flex items-center gap-2 mb-5">
-                <div className="p-1.5 rounded-lg bg-[#7B61FF]/15">
+                <div className="p-1.5 rounded-lg bg-[#7B61FF]/15 shrink-0">
                     <Gift size={14} className="text-[#7B61FF]" aria-hidden="true" />
                 </div>
-                <h4 className="text-white font-medium text-sm">Upcoming Birthdays</h4>
+                <h4 className="text-white font-medium text-sm break-words">Upcoming Birthdays</h4>
             </div>
 
-            <div className="flex-1 space-y-2 overflow-y-auto scrollbar-hide">
+            <div className="flex-1 space-y-2">
                 {users.map((user, i) => {
                     const isSelected = selectedIndex === i;
                     return (
@@ -295,20 +295,20 @@ function RelationsView() {
                             type="button"
                             onClick={() => setSelectedIndex(i)}
                             aria-pressed={isSelected}
-                            className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-colors cursor-pointer group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF] ${
+                            className={`w-full flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl transition-colors cursor-pointer group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF] ${
                                 isSelected ? 'bg-white/10 border border-[#7B61FF]/30' : 'hover:bg-white/5 border border-transparent'
                             }`}
                         >
-                            <span className="flex items-center gap-3">
+                            <span className="flex items-center gap-3 min-w-0">
                                 <span
                                     aria-hidden="true"
                                     className="w-7 h-7 rounded-full bg-gradient-to-br from-[#27F59F] to-[#7B61FF] flex items-center justify-center text-[9px] font-bold text-white shrink-0"
                                 >
                                     {user.initials}
                                 </span>
-                                <span className="text-white/80 text-sm">{user.name}</span>
+                                <span className="text-white/80 text-sm break-words">{user.name}</span>
                             </span>
-                            <span className={`text-xs font-mono ${i === 0 ? 'text-[#27F59F]' : 'text-white/30'}`}>{user.date}</span>
+                            <span className={`text-xs font-mono shrink-0 ${i === 0 ? 'text-[#27F59F]' : 'text-white/30'}`}>{user.date}</span>
                         </button>
                     );
                 })}
@@ -318,10 +318,10 @@ function RelationsView() {
                 <button
                     type="button"
                     onClick={handleSendOffer}
-                    className="w-full py-2.5 rounded-xl bg-[#7B61FF] text-white text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#6848FF] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]"
+                    className="w-full min-h-11 px-4 py-2.5 rounded-xl bg-[#7B61FF] text-white text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#6848FF] transition-colors cursor-pointer text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212]"
                 >
-                    <Sparkles size={12} aria-hidden="true" />
-                    Send Birthday Offer
+                    <Sparkles size={12} className="shrink-0" aria-hidden="true" />
+                    <span>Send Birthday Offer</span>
                 </button>
             </div>
         </div>
@@ -597,9 +597,24 @@ function FulfillmentView() {
     }, [cancelPendingClose]);
 
     return (
-        <div className="h-full flex flex-col relative group">
-            {/* Map Container */}
-            <div className="flex-1 min-h-0 relative bg-[#050505] overflow-hidden">
+        <div className="flex-1 flex flex-col relative group min-w-0">
+            {/* In-flow Map Header Bar */}
+            <div className="px-4 py-3 border-b border-white/5 bg-[#0a0a0a] flex flex-wrap justify-between items-center gap-2">
+                <h4 className="text-white/60 font-medium text-[10px] tracking-widest uppercase">Global Delivery Health</h4>
+                <div className="flex flex-wrap gap-4 text-[9px] font-mono">
+                    <div className="flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#27F59F] shadow-[0_0_5px_#27F59F]"></span>
+                        <span className="text-white/40">Healthy</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D4D] shadow-[0_0_5px_#FF4D4D]"></span>
+                        <span className="text-white/40">Critical</span>
+                    </div>
+                </div>
+            </div>
+
+            {/* Map Container — preserves minimum height only on Leaflet map canvas */}
+            <div className="flex-1 min-h-[280px] @md:min-h-[320px] relative bg-[#050505] overflow-hidden">
                 <MapContainer
                     center={[35, -10]}
                     zoom={2}
@@ -607,7 +622,7 @@ function FulfillmentView() {
                     maxZoom={6}
                     zoomControl={true}
                     attributionControl={false}
-                    style={{ height: '100%', width: '100%', background: '#0a0a0a' }}
+                    style={{ height: '100%', minHeight: '280px', width: '100%', background: '#0a0a0a' }}
                     className="z-0"
                 >
                     <TileLayer
@@ -629,21 +644,6 @@ function FulfillmentView() {
                     ))}
                 </MapContainer>
 
-                {/* Header Overlay */}
-                <div className="absolute top-4 left-14 right-5 flex justify-between items-center z-20 pointer-events-none">
-                    <h4 className="text-white/60 font-medium text-[10px] tracking-widest uppercase">Global Delivery Health</h4>
-                    <div className="flex gap-4 text-[9px] font-mono">
-                        <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#27F59F] shadow-[0_0_5px_#27F59F]"></span>
-                            <span className="text-white/40">Healthy</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D4D] shadow-[0_0_5px_#FF4D4D]"></span>
-                            <span className="text-white/40">Critical</span>
-                        </div>
-                    </div>
-                </div>
-
                 {/* Tooltips (Hoverable, focus-accessible, and Escape-dismissible) */}
                 <AnimatePresence>
                     {FULFILLMENT_LOCATIONS.map((loc) => (
@@ -658,7 +658,7 @@ function FulfillmentView() {
                                 transition={{ duration: 0.15 }}
                                 onMouseEnter={cancelPendingClose}
                                 onMouseLeave={() => handleHoverEnd(loc.id)}
-                                className={`absolute w-56 p-4 rounded-xl backdrop-blur-xl shadow-2xl z-[500] pointer-events-auto bg-black/90 border border-white/10 ${loc.tooltipPos}`}
+                                className={`absolute w-56 max-w-[calc(100%-1rem)] p-4 rounded-xl backdrop-blur-xl shadow-2xl z-[500] pointer-events-auto bg-black/90 border border-white/10 ${loc.tooltipPos}`}
                             >
                                 <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
                                     <span className="font-display font-medium text-[11px] text-white">
@@ -702,39 +702,33 @@ function FulfillmentView() {
                         )
                     ))}
                 </AnimatePresence>
-
-                {/* AI Alert Banner (Mimicking LogisticsAIInternal component) */}
-                <div className="absolute bottom-4 left-4 z-20 pointer-events-none">
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="bg-black/60 backdrop-blur-md border border-[#FF4D4D]/20 p-2.5 rounded-lg max-w-[170px]"
-                    >
-                        <p className="text-[#FF4D4D] text-[9px] font-mono font-bold mb-1 flex items-center gap-1.5">
-                            <span className="w-1 h-1 rounded-full bg-[#FF4D4D] animate-pulse" />
-                            ALERT: BERLIN HUB
-                        </p>
-                        <p className="text-white/40 text-[8px] leading-tight">
-                            Critical damage rate detected. Switching to secondary carrier recommended.
-                        </p>
-                    </motion.div>
-                </div>
             </div>
 
-            {/* Bottom: Return Reasons Donut (Compact) */}
-            <div className="h-[100px] border-t border-white/5 bg-[#121212] p-4 flex items-center justify-between">
-                <div>
+            {/* In-flow AI Alert Strip */}
+            <div className="px-4 py-2.5 border-t border-[#FF4D4D]/20 bg-[#FF4D4D]/5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p className="text-[#FF4D4D] text-[9px] font-mono font-bold flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D4D] animate-pulse shrink-0" />
+                    ALERT: BERLIN HUB
+                </p>
+                <p className="text-white/50 text-[9px] leading-snug break-words">
+                    Critical damage rate detected. Switching to secondary carrier recommended.
+                </p>
+            </div>
+
+            {/* Bottom: Return Reasons Donut (Fluid) */}
+            <div className="min-h-[6.25rem] border-t border-white/5 bg-[#121212] p-4 flex flex-wrap items-center justify-between gap-3 rounded-b-[23px]">
+                <div className="min-w-0">
                     <h5 className="text-white/60 text-[9px] uppercase tracking-wider mb-1">Carrier Performance</h5>
-                    <div className="flex items-center gap-2 text-white">
+                    <div className="flex flex-wrap items-center gap-2 text-white">
                         <span className="text-2xl font-mono font-bold">18%</span>
-                        <div className="flex flex-col">
+                        <div className="flex flex-col min-w-0">
                             <span className="text-[#FF4D4D] text-[9px] font-bold uppercase">Damage Rate</span>
                             <span className="text-white/20 text-[8px] font-mono">Berlin Hub Anomaly</span>
                         </div>
                     </div>
                 </div>
                 {/* Micro Chart SVG */}
-                <div className="w-10 h-10 relative">
+                <div className="w-10 h-10 relative shrink-0">
                     <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90" aria-hidden="true">
                         <circle cx="50" cy="50" r="40" fill="transparent" stroke="#333" strokeWidth="14" />
                         <circle cx="50" cy="50" r="40" fill="transparent" stroke="#FF4D4D" strokeWidth="14" strokeDasharray="63 251" />
@@ -755,19 +749,19 @@ function IntegrationsView() {
     ];
 
     return (
-        <div className="p-6 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-5">
-                <h4 className="text-white font-medium text-sm">Active Integrations</h4>
+        <div className="p-4 @sm:p-6 flex-1 flex flex-col min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <h4 className="text-white font-medium text-sm break-words">Active Integrations</h4>
                 <div className="px-2 py-1 rounded bg-[#27F59F]/10 border border-[#27F59F]/20 text-[#27F59F] text-[9px] font-mono">
                     All Systems Operational
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 @sm:grid-cols-2 gap-3">
                 {integrations.map((app, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group">
+                    <div key={i} className="p-3 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group min-w-0">
                         <div className="flex justify-between items-start mb-2">
-                            <div className={`p-1.5 rounded-lg bg-black/50 text-white`} style={{ color: app.color }}>
+                            <div className="p-1.5 rounded-lg bg-black/50 text-white" style={{ color: app.color }}>
                                 {app.icon}
                             </div>
                             {app.status === 'connected' ? (
@@ -776,7 +770,7 @@ function IntegrationsView() {
                                 <div className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] shadow-[0_0_4px_#F59E0B] animate-pulse" />
                             )}
                         </div>
-                        <p className="text-white text-xs font-medium">{app.name}</p>
+                        <p className="text-white text-xs font-medium break-words">{app.name}</p>
                         <p className="text-white/30 text-[9px] mt-0.5 font-mono">
                             {app.status === 'connected' ? 'Synced' : 'Action Req.'}
                         </p>
@@ -785,9 +779,10 @@ function IntegrationsView() {
             </div>
 
             {/* Add New Button */}
-            <div className="mt-3 pt-3 border-t border-white/5">
-                <button type="button" className="w-full min-h-11 py-2.5 rounded-lg border border-dashed border-white/10 text-white/40 text-[10px] hover:bg-white/5 hover:text-white transition-colors flex items-center justify-center gap-2">
-                    <Plus size={10} /> Connect New Service
+            <div className="mt-auto pt-3 border-t border-white/5">
+                <button type="button" className="w-full min-h-11 px-3 py-2.5 rounded-lg border border-dashed border-white/10 text-white/40 text-[10px] hover:bg-white/5 hover:text-white transition-colors flex items-center justify-center gap-2 text-center">
+                    <Plus size={10} className="shrink-0" aria-hidden="true" />
+                    <span>Connect New Service</span>
                 </button>
             </div>
         </div>
@@ -806,7 +801,7 @@ const views = [
 
 export function DashboardShowcase() {
     return (
-        <section className="py-32 px-8 md:px-20 bg-[#111] relative overflow-hidden">
+        <section className="py-24 md:py-32 px-4 sm:px-8 md:px-20 bg-[#111] relative overflow-x-clip">
             <div className="max-w-7xl mx-auto">
                 {/* Label */}
                 <motion.div
@@ -823,7 +818,7 @@ export function DashboardShowcase() {
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="font-serif text-4xl md:text-6xl leading-tight mb-4"
+                    className="font-serif text-4xl md:text-6xl leading-tight mb-4 break-words"
                 >
                     The System in Action.
                 </motion.h2>
@@ -850,15 +845,15 @@ export function DashboardShowcase() {
                             className={`grid grid-cols-1 md:grid-cols-12 gap-8 items-center ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}`}
                         >
                             {/* Text */}
-                            <div className={`md:col-span-4 ${i % 2 === 1 ? 'md:order-last' : ''}`}>
+                            <div className={`md:col-span-4 min-w-0 ${i % 2 === 1 ? 'md:order-last' : ''}`}>
                                 <span
                                     className="text-xs font-bold uppercase tracking-[0.3em] mb-3 block"
                                     style={{ color: ['#27F59F', '#7B61FF', '#F59E0B', '#FF4D4D', '#3B82F6', '#636366'][i] }}
                                 >
                                     {view.label}
                                 </span>
-                                <h3 className="font-serif text-2xl mb-3 text-white/90">{view.sub}</h3>
-                                <p className="text-white/40 text-sm leading-relaxed">
+                                <h3 className="font-serif text-2xl mb-3 text-white/90 break-words">{view.sub}</h3>
+                                <p className="text-white/40 text-sm leading-relaxed break-words">
                                     {[
                                         `Merchants on Shopify see Gross Sales as their headline number, but after marketplace commissions, gateway fees, and returns, Net Profit can be 30 to 50% lower. I designed the waterfall chart specifically so the true number is the last bar you see, emotionally landing after you've processed every deduction. The AI alert on the marketplace fee bar was added after users said they had no idea how much Zalando was taking.`,
                                         `Every merchant we interviewed was making pricing decisions on gut feel. The AI Insight panel actively monitors channel margins against thresholds you set. When Farfetch margin drops below 15%, Verity surfaces the exact product, the exact shortfall, and a one-click corrective price update. Click 'Apply' and the margin recovers, no spreadsheet, no guesswork, no lag.`,
@@ -871,25 +866,23 @@ export function DashboardShowcase() {
                             </div>
 
                             {/* Dashboard Widget Card */}
-                            <div className={`md:col-span-8 ${i % 2 === 1 ? 'md:order-first' : ''}`}>
-                                <div className="verity-card-dark overflow-hidden" style={{ height: '480px' }}>
+                            <div className={`md:col-span-8 min-w-0 ${i % 2 === 1 ? 'md:order-first' : ''}`}>
+                                <div className="verity-card-dark @container flex flex-col min-h-[30rem]">
                                     {/* Mini top bar */}
-                                    <div className="flex items-center gap-2 px-5 py-3 border-b border-white/6 bg-[#1a1a1a]">
-                                        <div className="flex gap-1">
+                                    <div className="flex items-center gap-2 px-4 sm:px-5 py-3 border-b border-white/6 bg-[#1a1a1a] rounded-t-[23px] min-w-0">
+                                        <div className="flex gap-1 shrink-0" aria-hidden="true">
                                             <div className="w-2 h-2 rounded-full bg-[#FF4D4D]/60" />
                                             <div className="w-2 h-2 rounded-full bg-[#F59E0B]/60" />
                                             <div className="w-2 h-2 rounded-full bg-[#27F59F]/60" />
                                         </div>
-                                        <span className="text-white/20 text-[9px] font-mono">verity.app / {view.id}</span>
+                                        <span className="text-white/20 text-[9px] font-mono truncate min-w-0" data-allow-truncate="true">verity.app / {view.id}</span>
                                     </div>
 
                                     {/* Dashboard placeholder or coded widget */}
-                                    <div className="h-[calc(100%-40px)]">
+                                    <div className="flex-1 flex flex-col min-w-0">
                                         <view.component />
                                     </div>
                                 </div>
-
-
                             </div>
                         </motion.div>
                     ))}

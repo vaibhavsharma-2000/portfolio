@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Search, Layers, Brain, Code2, Compass, Languages, Wrench } from 'lucide-react';
+import FluidCard from '../components/FluidCard';
 
 const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
     const ref = useRef(null);
@@ -38,6 +39,13 @@ const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
     // We convert the normalized x/y back to pixel coords for the gradient
     const spotlightLeft = useTransform(mouseX, [-0.5, 0.5], ["0%", "100%"]);
     const spotlightTop = useTransform(mouseY, [-0.5, 0.5], ["0%", "100%"]);
+    const spotlightBackground = useMotionTemplate`
+        radial-gradient(
+            250px circle at ${spotlightLeft} ${spotlightTop}, 
+            ${color}, 
+            transparent 80%
+        )
+    `;
 
     return (
         <motion.div
@@ -51,46 +59,42 @@ const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
             }}
             whileHover={{ scale: 1.02 }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className={`${size} relative group rounded-3xl z-0`}
+            className={`${size} relative group rounded-3xl z-0 flex flex-col min-w-0`}
         >
-            {/* Spotlight Border Container */}
-            <div className="absolute inset-0 rounded-3xl bg-white/5 overflow-hidden p-[1px]">
-                {/* The Spotlight Gradient */}
-                <motion.div
-                    style={{
-                        background: useMotionTemplate`
-                            radial-gradient(
-                                250px circle at ${spotlightLeft} ${spotlightTop}, 
-                                ${color}, 
-                                transparent 80%
-                            )
-                        `,
-                    }}
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                />
-
-                {/* Inner Card Content */}
-                <div className="relative h-full w-full bg-[#242424]/80 backdrop-blur-xl rounded-[23px] overflow-hidden p-8 flex flex-col justify-end">
-
-                    {/* Background Icon */}
-                    <Icon
-                        className="absolute bottom-[-20px] right-[-20px] text-white opacity-[0.03] group-hover:opacity-[0.07] transition-opacity duration-300 transform -rotate-12"
-                        size={200}
-                        strokeWidth={1}
-                        aria-hidden="true"
+            {/* Spotlight Border Container — in normal flow so card expands with text */}
+            <FluidCard
+                className="flex-1 w-full rounded-3xl bg-white/5 p-[1px]"
+                decorative={
+                    <motion.div
+                        style={{ background: spotlightBackground }}
+                        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     />
-
-                    {/* Content */}
-                    <div className="relative z-10">
-                        <h3 className="text-2xl font-bold text-white mb-2 font-['SF_Pro_Display',sans-serif]">
+                }
+            >
+                {/* Inner Card Content — clips only decorative icon layer */}
+                <FluidCard
+                    className="flex-1 w-full bg-[#242424]/80 backdrop-blur-xl rounded-[23px]"
+                    contentClassName="p-6 sm:p-8"
+                    decorative={
+                        <Icon
+                            className="absolute bottom-[-20px] right-[-20px] text-white opacity-[0.03] group-hover:opacity-[0.07] transition-opacity duration-300 transform -rotate-12"
+                            size={200}
+                            strokeWidth={1}
+                            aria-hidden="true"
+                        />
+                    }
+                >
+                    {/* Content aligned to bottom via mt-auto so oversized text grows downward */}
+                    <div className="mt-auto min-w-0">
+                        <h3 className="text-2xl font-bold text-white mb-2 font-['SF_Pro_Display',sans-serif] break-words">
                             {title}
                         </h3>
-                        <p className="text-neutral-500 text-sm font-['SF_Pro_Text',sans-serif] leading-relaxed">
+                        <p className="text-neutral-500 text-sm font-['SF_Pro_Text',sans-serif] leading-relaxed break-words">
                             {subtitle}
                         </p>
                     </div>
-                </div>
-            </div>
+                </FluidCard>
+            </FluidCard>
         </motion.div>
     );
 };
@@ -151,7 +155,7 @@ const BentoGrid = () => {
 
     return (
         <section className="bg-[#0a0a0a] pb-24 px-6 max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[180px]">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[minmax(11.25rem,auto)]">
                 {cards.map((card, index) => (
                     <BentoCard key={index} {...card} />
                 ))}

@@ -42,7 +42,7 @@ const Marquee = ({ items = [], speed = 50, reverse = false, separator = "·", cl
     const doubled = [...items, ...items];
 
     return (
-        <div className={`relative overflow-hidden select-none ${className}`}>
+        <div data-marquee="true" className={`relative overflow-hidden select-none ${className}`}>
             {/* Fade edges */}
             <div
                 className="absolute inset-y-0 left-0 w-20 md:w-32 z-10 pointer-events-none"
