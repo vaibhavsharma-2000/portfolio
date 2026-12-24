@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useInView } from 'framer-motion';
 import { Briefcase, GraduationCap } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import { FilterPill } from '../components/ui';
@@ -259,8 +259,8 @@ const Journey = () => {
                             <div className="hidden md:block relative h-64 w-full pl-6">
                                 <div className="absolute left-6 top-0 bottom-0 w-[1px] bg-neutral-800">
                                     <motion.div
-                                        style={{ height: useTransform(scrollYProgress, [0, 1], ["0%", "100%"]) }}
-                                        className="w-full bg-primary/40 shadow-[0_0_15px_rgba(255,193,7,0.2)]"
+                                        style={{ scaleY: scrollYProgress }}
+                                        className="w-full h-full origin-top will-change-transform bg-primary/40 shadow-[0_0_15px_rgba(255,193,7,0.2)]"
                                     />
                                 </div>
                                 
