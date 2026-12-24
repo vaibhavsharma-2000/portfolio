@@ -1,16 +1,17 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Home from './pages/Home';
-import BrewQuestPage from './pages/BrewQuestPage';
-import AnimindPage from './pages/AnimindPage';
-import VerityPage from './pages/VerityPage';
-import TeamViewerPage from './pages/TeamViewerPage';
 import NotFoundPage from './pages/NotFoundPage';
+import ErrorBoundary from './components/ErrorBoundary';
+import ScrollManager from './components/ScrollManager';
 
-function App() {
+function AppRoutes() {
+  const location = useLocation();
+
   return (
-    <MotionConfig reducedMotion="user">
-      <Router>
+    <ErrorBoundary resetKey={location.key}>
+      <Suspense fallback={routeFallback}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work/brewquest" element={<BrewQuestPage />} />
@@ -19,6 +20,26 @@ function App() {
           <Route path="/work/teamviewer" element={<TeamViewerPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+      </Suspense>
+    </ErrorBoundary>
+  );
+}
+
+const BrewQuestPage = lazy(() => import('./pages/BrewQuestPage'));
+const AnimindPage = lazy(() => import('./pages/AnimindPage'));
+const VerityPage = lazy(() => import('./pages/VerityPage'));
+const TeamViewerPage = lazy(() => import('./pages/TeamViewerPage'));
+
+const routeFallback = (
+  <div className="min-h-screen bg-dark" role="status" aria-label="Loading page" />
+);
+
+function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <ScrollManager />
+        <AppRoutes />
       </Router>
     </MotionConfig>
   );
