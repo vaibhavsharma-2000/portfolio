@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, DollarSign, TrendingUp, Users, BarChart3, Package, Target, Sparkles, Layers } from 'lucide-react';
 import { toast } from 'sonner';
 import { useComboboxKeyboard } from '../a11y/useComboboxKeyboard';
+import { getScrollBehavior } from '../../utils/motion';
 
 const suggestions = [
     { icon: DollarSign, label: "What's my true profit this week?", color: '#27F59F' },
@@ -72,7 +73,7 @@ export function AISearch() {
         const handleGlobalKeyDown = (event) => {
             if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
                 event.preventDefault();
-                inputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                inputRef.current?.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' });
                 inputRef.current?.focus();
                 setIsFocused(true);
             }

@@ -122,3 +122,12 @@
   user-select: none;
   pointer-events: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-num,
+  .flow-connector,
+  .stat-card-glow,
+  .section-line {
+    animation: none;
+  }
+}

@@ -91,3 +91,9 @@
   outline-offset: 4px;
   border-radius: 9999px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .verity-placeholder {
+    animation: none;
+  }
+}

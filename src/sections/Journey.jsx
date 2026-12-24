@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'fra
 import { Briefcase, GraduationCap } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import { FilterPill } from '../components/ui';
+import { getScrollBehavior } from '../utils/motion';
 
 const experiences = [
     {
@@ -220,7 +221,7 @@ const Journey = () => {
     const scrollToCard = (id) => {
         const element = document.getElementById(`exp-${id}`);
         if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            element.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' });
         }
     };
 

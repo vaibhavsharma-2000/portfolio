@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-mot
 import { ArrowUpRight, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
 import { INTERNAL_CASE_STUDIES } from "../data/caseStudies";
+import { getScrollBehavior } from "../utils/motion";
 // Import local assets for external projects
 import recypeImg from "../assets/RecyPeCase-study.webp";
 import bahnAssistImg from "../assets/BahnAssist-Case-study.webp";
@@ -241,7 +242,7 @@ export default function WorkCarousel() {
 
             window.scrollTo({
                 top: targetY,
-                behavior: "smooth",
+                behavior: getScrollBehavior(),
             });
         },
         [step, total, usablePerCard]

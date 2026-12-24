@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Home } from 'lucide-react';
 import { ActionPill, IconButton } from './ui';
+import { getScrollBehavior } from '../utils/motion';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -83,7 +84,7 @@ const Navbar = () => {
         if (element) {
             window.scrollTo({
                 top: element.offsetTop - 80, // Offset for fixed navbar
-                behavior: 'smooth'
+                behavior: getScrollBehavior()
             });
             setActiveTab(id);
             setIsOpen(false);

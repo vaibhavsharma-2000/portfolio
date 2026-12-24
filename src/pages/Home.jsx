@@ -13,6 +13,7 @@ import Marquee from "../components/Marquee";
 import SectionHeader from '../components/SectionHeader';
 import Footer from '../components/Footer';
 import SEOHead from '../components/SEOHead';
+import { getScrollBehavior } from '../utils/motion';
 
 const skillsMarquee = [
     "React", "Figma", "Tailwind CSS", "JavaScript", "Framer",
@@ -33,7 +34,7 @@ function Home() {
             if (element) {
                 // Short delay to ensure components are mounted and layout is stable
                 setTimeout(() => {
-                    element.scrollIntoView({ behavior: 'smooth' });
+                    element.scrollIntoView({ behavior: getScrollBehavior() });
                 }, 100);
             }
         }
@@ -60,7 +61,13 @@ function Home() {
 
                 {/* Skills Marquee */}
                 <div className="bg-[#0a0a0a] py-6 md:py-8">
-                    <Marquee items={skillsMarquee} speed={35} separator="·" />
+                    <Marquee
+                        items={skillsMarquee}
+                        speed={35}
+                        separator="·"
+                        label="Skills"
+                        className="px-4 md:px-6"
+                    />
                 </div>
 
                 <Bridge />

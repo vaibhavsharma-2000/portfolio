@@ -131,7 +131,7 @@ const AIProcess = () => {
                     <p className="text-center text-[10px] uppercase tracking-[0.3em] text-white/30 font-bold mb-4">
                         Powered by
                     </p>
-                    <Marquee items={aiTools} speed={25} separator="✦" />
+                    <Marquee items={aiTools} speed={25} separator="✦" label="AI tools" />
                 </motion.div>
             </div>
         </section>

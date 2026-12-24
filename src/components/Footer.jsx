@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import { Mail, Linkedin, Github, MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
 import siteLogo from '../assets/Vaibhav Portfolio Logo.webp';
@@ -6,6 +6,7 @@ import { IconLink } from './a11y/IconLink';
 
 const Footer = () => {
     const [tooltipOpen, setTooltipOpen] = useState(false);
+    const prefersReducedMotion = useReducedMotion();
 
     const socials = [
         {
@@ -64,11 +65,20 @@ const Footer = () => {
                         >
                             <motion.span
                                 className="absolute inset-0 rounded-full border-2 border-brand/40"
-                                animate={{
-                                    scale: [1, 1.12, 1],
-                                    opacity: [0.5, 0, 0.5],
-                                }}
-                                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                                aria-hidden="true"
+                                animate={
+                                    prefersReducedMotion
+                                        ? { scale: 1, opacity: 0.4 }
+                                        : {
+                                            scale: [1, 1.12, 1],
+                                            opacity: [0.5, 0, 0.5],
+                                        }
+                                }
+                                transition={
+                                    prefersReducedMotion
+                                        ? { duration: 0 }
+                                        : { duration: 2.5, repeat: Infinity, ease: "easeInOut" }
+                                }
                             />
                             Contact me
                             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
