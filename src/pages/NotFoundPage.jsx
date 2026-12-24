@@ -1,10 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { CV_PREVIEW_URL } from '../data/contact';
 import { INTERNAL_CASE_STUDIES } from '../data/caseStudies';
-
-const CV_DOWNLOAD_URL =
-    'https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt';
 
 const NAV_LINKS = [
     { label: 'Home', to: '/#home' },
@@ -53,11 +51,11 @@ export default function NotFoundPage() {
 
                 <div className="flex items-center gap-3 shrink-0">
                     <a
-                        href={CV_DOWNLOAD_URL}
+                        href={CV_PREVIEW_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label="Download CV as PDF"
-                        title="Download CV"
+                        aria-label="Preview CV in new tab"
+                        title="Preview CV"
                         className="inline-flex items-center justify-center bg-brand hover:bg-amber-300 text-dark text-xs uppercase tracking-[0.1em] font-bold px-4 py-1.5 rounded-full transition-all duration-200 active:scale-95 whitespace-nowrap"
                     >
                         CV

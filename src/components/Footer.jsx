@@ -1,193 +1,569 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
-import * as Popover from '@radix-ui/react-popover';
-import { Mail, Linkedin, Github, MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
-import siteLogo from '../assets/Vaibhav Portfolio Logo.webp';
+import { useState, useRef, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import {
+    Github,
+    MapPin,
+    ArrowUpRight,
+    Copy,
+    Check,
+    Loader2,
+    CheckCircle2,
+    AlertCircle,
+    Mail,
+} from 'lucide-react';
+import { toast } from 'sonner';
 import { IconLink } from './a11y/IconLink';
+import {
+    CONTACT_EMAIL,
+    CV_PREVIEW_URL,
+    AVAILABILITY_TEXT,
+    INQUIRY_TOPICS,
+    CONTACT_ENDPOINT,
+    buildMailtoHref,
+    copyEmailToClipboard,
+} from '../data/contact';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const INITIAL_FORM = {
+    name: '',
+    email: '',
+    topic: INQUIRY_TOPICS[0],
+    message: '',
+    website: '', // honeypot field
+};
+
+function validateForm(values) {
+    const errors = {};
+    if (!values.name.trim()) {
+        errors.name = 'Please enter your name.';
+    }
+    if (!values.email.trim()) {
+        errors.email = 'Please enter your email address.';
+    } else if (!EMAIL_REGEX.test(values.email.trim())) {
+        errors.email = 'Please enter a valid email address.';
+    }
+    if (!values.message.trim()) {
+        errors.message = 'Please enter a short message.';
+    } else if (values.message.trim().length < 10) {
+        errors.message = 'Please include at least 10 characters.';
+    }
+    return errors;
+}
 
 const Footer = () => {
-    const [popoverOpen, setPopoverOpen] = useState(false);
-    const [isDesktop, setIsDesktop] = useState(() =>
-        typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
-    );
+    const [form, setForm] = useState(INITIAL_FORM);
+    const [errors, setErrors] = useState({});
+    const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
+    const [errorMessage, setErrorMessage] = useState('');
+    const [copied, setCopied] = useState(false);
+    const copyTimeoutRef = useRef(null);
 
     useEffect(() => {
-        const mediaQuery = window.matchMedia('(min-width: 768px)');
-        const handleChange = (event) => setIsDesktop(event.matches);
-        mediaQuery.addEventListener('change', handleChange);
-        return () => mediaQuery.removeEventListener('change', handleChange);
+        return () => {
+            if (copyTimeoutRef.current) {
+                clearTimeout(copyTimeoutRef.current);
+            }
+        };
     }, []);
 
     const socials = [
         {
-            icon: <Linkedin size={24} />,
-            url: "https://linkedin.com/in/vaibhavsharma2000",
-            label: "LinkedIn",
-            ariaLabel: "Visit LinkedIn profile"
+            icon: <span className="text-xs font-semibold">in</span>,
+            url: 'https://linkedin.com/in/vaibhavsharma2000',
+            label: 'LinkedIn',
+            ariaLabel: 'Visit LinkedIn profile',
         },
         {
-            icon: <Github size={24} strokeWidth={2.5} />,
-            url: "https://github.com/vaibhavsharma-2000",
-            label: "GitHub",
-            ariaLabel: "Visit GitHub profile"
+            icon: <Github className="w-4 h-4" aria-hidden="true" />,
+            url: 'https://github.com/vaibhavsharma-2000',
+            label: 'GitHub',
+            ariaLabel: 'Visit GitHub profile',
         },
         {
-            icon: <span className="font-serif text-xl font-bold">Be</span>,
-            url: "https://behance.net/vaibhavsharma2000",
-            label: "Behance",
-            ariaLabel: "Be, visit Behance profile"
+            icon: <span className="text-xs font-semibold">Bē</span>,
+            url: 'https://behance.net/vaibhavsharma2000',
+            label: 'Behance',
+            ariaLabel: 'Visit Behance profile',
         },
     ];
 
-    return (
-        <footer className="relative bg-dark pt-0 pb-12 px-6 overflow-hidden border-t border-white/5">
+    const handleCopyEmail = async () => {
+        const ok = await copyEmailToClipboard();
+        if (ok) {
+            setCopied(true);
+            if (copyTimeoutRef.current) {
+                clearTimeout(copyTimeoutRef.current);
+            }
+            copyTimeoutRef.current = setTimeout(() => setCopied(false), 2000);
+        }
+    };
 
-            {/* Massive Background Text */}
-            <div className="absolute bottom-32 left-1/2 -translate-x-1/2 opacity-[0.02] whitespace-nowrap select-none pointer-events-none">
-                <h2 className="text-[13vw] font-serif font-bold text-white uppercase">Get In Touch</h2>
+    const handleFieldChange = (field, value) => {
+        setForm((prev) => ({ ...prev, [field]: value }));
+        if (errors[field]) {
+            setErrors((prev) => {
+                const next = { ...prev };
+                delete next[field];
+                return next;
+            });
+        }
+        if (status === 'error' || status === 'success') {
+            setStatus('idle');
+            setErrorMessage('');
+        }
+    };
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+
+        const validationErrors = validateForm(form);
+        if (Object.keys(validationErrors).length > 0) {
+            setErrors(validationErrors);
+            setStatus('idle');
+            return;
+        }
+
+        setErrors({});
+        setStatus('submitting');
+        setErrorMessage('');
+
+        try {
+            const response = await fetch(CONTACT_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                },
+                body: JSON.stringify({
+                    name: form.name.trim(),
+                    email: form.email.trim(),
+                    topic: form.topic,
+                    message: form.message.trim(),
+                    website: form.website,
+                }),
+            });
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                if (data?.fields && typeof data.fields === 'object') {
+                    setErrors(data.fields);
+                }
+                const message =
+                    data?.error ||
+                    'Could not send your message right now. You can use the email fallback below.';
+                setStatus('error');
+                setErrorMessage(message);
+                toast.error('Message could not be sent', {
+                    description: 'You can use the email link or Copy email button instead.',
+                });
+                return;
+            }
+
+            setForm(INITIAL_FORM);
+            setStatus('success');
+            toast.success('Message sent', {
+                description: "Thanks for reaching out — I'll reply within 24 hours.",
+            });
+        } catch {
+            const fallbackMsg =
+                'Unable to connect right now. Please send your message directly via email below.';
+            setStatus('error');
+            setErrorMessage(fallbackMsg);
+            toast.error('Connection issue', {
+                description: 'Use the email fallback link or copy the address.',
+            });
+        }
+    };
+
+    const fallbackMailto = buildMailtoHref({
+        name: form.name,
+        topic: form.topic,
+        message: form.message,
+    });
+
+    return (
+        <footer
+            role="contentinfo"
+            className="relative bg-dark pt-0 pb-10 px-6 sm:px-10 overflow-hidden border-t border-white/5"
+        >
+            {/* Subtle Editorial Background Watermark */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center items-center z-0 overflow-hidden"
+            >
+                <span className="font-serif font-bold text-[14vw] leading-none tracking-tight text-white/[0.025] whitespace-nowrap uppercase">
+                    Get In Touch
+                </span>
             </div>
 
-            <div className="max-w-7xl mx-auto relative z-10 pt-20 md:pt-28">
+            <div className="max-w-6xl mx-auto relative z-10 pt-20 md:pt-24">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                    {/* Left Column: Editorial Intro, Availability, Copy Email, Preview CV, Socials & Location */}
+                    <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
+                        <div className="space-y-5">
+                            <motion.h2
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                className="font-serif text-5xl sm:text-6xl font-normal tracking-tight leading-[1.08] text-white"
+                            >
+                                Let&apos;s build
+                                <br />
+                                <span className="text-brand">something together.</span>
+                            </motion.h2>
 
-                {/* Main content: headline + CTA on left, logo + socials on right */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20 items-start">
+                            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-md font-sans">
+                                From concept to deployed website in days, not months. Whether you need a full redesign, a new product, or a rapid prototype.
+                            </p>
+                        </div>
 
-                    {/* Left Side: Headline + CTA */}
-                    <div>
-                        <motion.h3
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            className="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight"
-                        >
-                            Let's build <br /> <span className="text-brand">something together.</span>
-                        </motion.h3>
+                        {/* Availability & Compact Action Row */}
+                        <div className="space-y-4 pt-1">
+                            <p className="text-xs text-zinc-400 tracking-wide font-sans flex items-center gap-2">
+                                <span
+                                    aria-hidden="true"
+                                    className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"
+                                />
+                                <span>{AVAILABILITY_TEXT}</span>
+                            </p>
 
-                        <p className="text-neutral-400 text-sm md:text-base mb-8 max-w-md leading-relaxed font-sans">
-                            From concept to deployed website in days, not months. Whether you need a full redesign, a new product, or a rapid prototype.
-                        </p>
+                            <div className="flex flex-wrap items-center gap-3.5">
+                                <button
+                                    type="button"
+                                    onClick={handleCopyEmail}
+                                    className="inline-flex items-center gap-2 px-4 py-2 min-h-10 rounded-full bg-zinc-900/90 border border-white/15 text-xs font-medium text-white hover:border-brand/60 hover:bg-zinc-800 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                    aria-label={`Copy email address ${CONTACT_EMAIL}`}
+                                >
+                                    {copied ? (
+                                        <Check
+                                            className="w-3.5 h-3.5 text-brand"
+                                            aria-hidden="true"
+                                        />
+                                    ) : (
+                                        <Copy
+                                            className="w-3.5 h-3.5 text-zinc-400"
+                                            aria-hidden="true"
+                                        />
+                                    )}
+                                    <span>{copied ? 'Copied' : 'Copy email'}</span>
+                                </button>
 
-                        {/* CTA Button */}
-                        <motion.a
-                            href="mailto:vb.vaibhav99@gmail.com"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.98 }}
-                            className="relative inline-flex items-center gap-3 px-8 py-4 bg-brand text-dark text-sm md:text-base font-sans font-bold rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,193,7,0.3)] group mb-8"
-                        >
-                            <motion.span
-                                className="absolute inset-0 rounded-full border-2 border-brand/40"
-                                animate={{
-                                    scale: [1, 1.12, 1],
-                                    opacity: [0.5, 0, 0.5],
-                                }}
-                                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                            />
-                            Contact me
-                            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                        </motion.a>
+                                <a
+                                    href={`mailto:${CONTACT_EMAIL}`}
+                                    className="text-sm text-zinc-300 hover:text-brand transition-colors select-all rounded px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                    aria-label={`Send email to ${CONTACT_EMAIL}`}
+                                >
+                                    {CONTACT_EMAIL}
+                                </a>
 
-                        {/* Email */}
-                        <a
-                            href="mailto:vb.vaibhav99@gmail.com"
-                            className="min-h-11 py-2 text-base md:text-lg font-sans text-neutral-500 hover:text-brand transition-colors inline-flex items-center gap-3 rounded-md"
-                            aria-label="Send email to vb.vaibhav99@gmail.com"
-                        >
-                            <Mail size={18} aria-hidden="true" /> vb.vaibhav99@gmail.com
-                        </a>
+                                <a
+                                    href={CV_PREVIEW_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 text-xs font-medium text-zinc-400 hover:text-brand transition-colors ml-1 rounded px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                    aria-label="Preview CV in new tab"
+                                >
+                                    <span>Preview CV</span>
+                                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* Social Buttons & Location */}
+                        <div className="pt-5 flex flex-wrap items-center justify-between gap-6 border-t border-white/10">
+                            <div
+                                className="flex items-center gap-3"
+                                role="list"
+                                aria-label="Social media links"
+                            >
+                                {socials.map((social) => (
+                                    <div key={social.label} role="listitem">
+                                        <IconLink
+                                            as={motion.a}
+                                            href={social.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            whileHover={{ y: -2, scale: 1.05 }}
+                                            className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-brand/50 transition-colors flex items-center justify-center p-0"
+                                            label={social.ariaLabel}
+                                            title={`${social.label} profile`}
+                                        >
+                                            {social.icon}
+                                        </IconLink>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="flex items-center gap-2 text-xs text-zinc-300 font-sans">
+                                <MapPin
+                                    className="w-4 h-4 text-brand shrink-0"
+                                    aria-hidden="true"
+                                />
+                                <span>Göppingen, Germany</span>
+                            </div>
+                        </div>
                     </div>
 
-                    {/* Right Side: Logo, Socials & Location */}
-                    <div className="flex flex-col items-start md:items-end gap-12">
-                        {/* Logo with Radix Popover */}
-                        <div className="mb-4 md:mb-0">
-                            <Popover.Root open={popoverOpen} onOpenChange={setPopoverOpen}>
-                                <Popover.Trigger asChild>
-                                    <button
-                                        type="button"
-                                        aria-label="Vaibhav Sharma logo — view design rationale"
-                                        className="relative group cursor-help text-left rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
-                                    >
-                                        <motion.img
-                                            initial={{ opacity: 0, scale: 0.9 }}
-                                            whileInView={{ opacity: 1, scale: 1 }}
-                                            src={siteLogo}
-                                            alt=""
-                                            width={128}
-                                            height={128}
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="w-16 h-16 rounded-[4px] object-cover border border-white/10 transition-colors duration-300 group-hover:border-white/20 group-focus-visible:border-white/20"
-                                        />
-                                    </button>
-                                </Popover.Trigger>
-
-                                <AnimatePresence>
-                                    {popoverOpen && (
-                                        <Popover.Portal forceMount>
-                                            <Popover.Content
-                                                asChild
-                                                forceMount
-                                                side={isDesktop ? 'left' : 'bottom'}
-                                                align={isDesktop ? 'center' : 'start'}
-                                                sideOffset={16}
-                                                collisionPadding={16}
-                                            >
-                                                <motion.div
-                                                    initial={{ opacity: 0, scale: 0.96, y: isDesktop ? 0 : 8, x: isDesktop ? -8 : 0 }}
-                                                    animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
-                                                    exit={{ opacity: 0, scale: 0.96, y: isDesktop ? 0 : 8, x: isDesktop ? -8 : 0 }}
-                                                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                                                    className="z-50 w-[260px] md:w-80 bg-[#111] border border-brand/20 rounded-xl p-4 shadow-2xl backdrop-blur-xl focus:outline-none data-[state=closed]:pointer-events-none"
-                                                >
-                                                    <p className="text-brand text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
-                                                        <Sparkles size={12} aria-hidden="true" />
-                                                        Logo Design Rationale
-                                                    </p>
-                                                    <p className="text-white/70 text-xs leading-relaxed font-sans">
-                                                        A synthesis of neural pathways and digital circuits—representing the intersection where human psychology meets front-end architecture.
-                                                        <br /><br />
-                                                        <span className="italic text-white/40">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
-                                                    </p>
-                                                    <Popover.Arrow className="fill-[#111]" width={12} height={6} />
-                                                </motion.div>
-                                            </Popover.Content>
-                                        </Popover.Portal>
-                                    )}
-                                </AnimatePresence>
-                            </Popover.Root>
-                        </div>
-
-                        <div className="flex gap-6" role="list" aria-label="Social media links">
-                            {socials.map((social, i) => (
-                                <div key={i} className="flex flex-col items-center gap-2 group" role="listitem">
-                                    <IconLink
-                                        as={motion.a}
-                                        href={social.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        whileHover={{ y: -5, scale: 1.1 }}
-                                        className="w-14 h-14 rounded-full bg-white/5 border border-white/10 text-white hover:text-brand hover:border-brand/50 transition-all flex items-center justify-center p-0"
-                                        label={social.ariaLabel}
-                                        title={`${social.label} profile`}
-                                    >
-                                        {social.icon}
-                                    </IconLink>
-                                    <span className="text-xs text-neutral-500 font-sans tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -translate-y-1 group-hover:translate-y-0" aria-hidden="true">{social.label}</span>
+                    {/* Right Column: Inline Frosted-Glass Inquiry Form */}
+                    <div className="lg:col-span-6">
+                        <div className="rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/10 p-6 sm:p-8 shadow-2xl">
+                            <form
+                                className="space-y-5"
+                                onSubmit={handleSubmit}
+                                noValidate
+                                aria-label="Send an inquiry"
+                            >
+                                {/* Hidden Honeypot Field for Spam Protection */}
+                                <div className="sr-only" aria-hidden="true">
+                                    <label htmlFor="contact-website">Website</label>
+                                    <input
+                                        id="contact-website"
+                                        name="website"
+                                        type="text"
+                                        tabIndex={-1}
+                                        autoComplete="off"
+                                        value={form.website}
+                                        onChange={(e) =>
+                                            handleFieldChange('website', e.target.value)
+                                        }
+                                    />
                                 </div>
-                            ))}
-                        </div>
-                        <div className="text-right">
-                            <p className="text-neutral-500 font-sans uppercase tracking-widest text-xs mb-2">Location</p>
-                            <p className="text-white font-sans font-medium flex items-center gap-2 justify-end">
-                                <MapPin size={16} className="text-brand" aria-hidden="true" /> Göppingen, Germany
-                            </p>
+
+                                {/* Name & Email */}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label
+                                            htmlFor="contact-name"
+                                            className="block text-[11px] uppercase tracking-[0.12em] text-zinc-400 mb-1.5 font-sans"
+                                        >
+                                            Name
+                                        </label>
+                                        <input
+                                            id="contact-name"
+                                            name="name"
+                                            type="text"
+                                            required
+                                            autoComplete="name"
+                                            placeholder="Alex Morgan"
+                                            value={form.name}
+                                            onChange={(e) =>
+                                                handleFieldChange('name', e.target.value)
+                                            }
+                                            aria-invalid={Boolean(errors.name)}
+                                            aria-describedby={
+                                                errors.name ? 'contact-name-error' : undefined
+                                            }
+                                            className={`w-full rounded-xl bg-black/40 border px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-brand focus:outline-none transition-colors ${
+                                                errors.name
+                                                    ? 'border-red-400/70'
+                                                    : 'border-white/10'
+                                            }`}
+                                        />
+                                        {errors.name && (
+                                            <p
+                                                id="contact-name-error"
+                                                role="alert"
+                                                className="mt-1.5 text-xs text-red-400"
+                                            >
+                                                {errors.name}
+                                            </p>
+                                        )}
+                                    </div>
+
+                                    <div>
+                                        <label
+                                            htmlFor="contact-email"
+                                            className="block text-[11px] uppercase tracking-[0.12em] text-zinc-400 mb-1.5 font-sans"
+                                        >
+                                            Email
+                                        </label>
+                                        <input
+                                            id="contact-email"
+                                            name="email"
+                                            type="email"
+                                            required
+                                            autoComplete="email"
+                                            placeholder="alex@company.com"
+                                            value={form.email}
+                                            onChange={(e) =>
+                                                handleFieldChange('email', e.target.value)
+                                            }
+                                            aria-invalid={Boolean(errors.email)}
+                                            aria-describedby={
+                                                errors.email ? 'contact-email-error' : undefined
+                                            }
+                                            className={`w-full rounded-xl bg-black/40 border px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-brand focus:outline-none transition-colors ${
+                                                errors.email
+                                                    ? 'border-red-400/70'
+                                                    : 'border-white/10'
+                                            }`}
+                                        />
+                                        {errors.email && (
+                                            <p
+                                                id="contact-email-error"
+                                                role="alert"
+                                                className="mt-1.5 text-xs text-red-400"
+                                            >
+                                                {errors.email}
+                                            </p>
+                                        )}
+                                    </div>
+                                </div>
+
+                                {/* Inquiry Topic Pills */}
+                                <div>
+                                    <span
+                                        id="contact-topic-label"
+                                        className="block text-[11px] uppercase tracking-[0.12em] text-zinc-400 mb-2 font-sans"
+                                    >
+                                        Topic
+                                    </span>
+                                    <div
+                                        role="group"
+                                        aria-labelledby="contact-topic-label"
+                                        className="flex flex-wrap gap-2"
+                                    >
+                                        {INQUIRY_TOPICS.map((topicOption) => {
+                                            const isSelected = form.topic === topicOption;
+                                            return (
+                                                <button
+                                                    key={topicOption}
+                                                    type="button"
+                                                    aria-pressed={isSelected}
+                                                    onClick={() =>
+                                                        handleFieldChange('topic', topicOption)
+                                                    }
+                                                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                                                        isSelected
+                                                            ? 'border-brand text-brand bg-brand/10'
+                                                            : 'border-white/10 text-zinc-400 hover:text-white hover:border-white/25'
+                                                    }`}
+                                                >
+                                                    {topicOption}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+
+                                {/* Message Textarea */}
+                                <div>
+                                    <label
+                                        htmlFor="contact-message"
+                                        className="block text-[11px] uppercase tracking-[0.12em] text-zinc-400 mb-1.5 font-sans"
+                                    >
+                                        Message
+                                    </label>
+                                    <textarea
+                                        id="contact-message"
+                                        name="message"
+                                        rows={3}
+                                        required
+                                        placeholder="Tell me a bit about your project, timeline, or role..."
+                                        value={form.message}
+                                        onChange={(e) =>
+                                            handleFieldChange('message', e.target.value)
+                                        }
+                                        aria-invalid={Boolean(errors.message)}
+                                        aria-describedby={
+                                            errors.message ? 'contact-message-error' : undefined
+                                        }
+                                        className={`w-full rounded-xl bg-black/40 border px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-brand focus:outline-none transition-colors resize-none ${
+                                            errors.message
+                                                ? 'border-red-400/70'
+                                                : 'border-white/10'
+                                        }`}
+                                    />
+                                    {errors.message && (
+                                        <p
+                                            id="contact-message-error"
+                                            role="alert"
+                                            className="mt-1.5 text-xs text-red-400"
+                                        >
+                                            {errors.message}
+                                        </p>
+                                    )}
+                                </div>
+
+                                {/* Inline Success Feedback */}
+                                {status === 'success' && (
+                                    <div
+                                        role="status"
+                                        aria-live="polite"
+                                        className="flex items-start gap-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25 px-4 py-3 text-xs text-emerald-200"
+                                    >
+                                        <CheckCircle2
+                                            className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"
+                                            aria-hidden="true"
+                                        />
+                                        <span>
+                                            Thanks for your note! Your message has been sent and I&apos;ll reply within 24 hours.
+                                        </span>
+                                    </div>
+                                )}
+
+                                {/* Inline Error Feedback with mailto: Fallback */}
+                                {status === 'error' && (
+                                    <div
+                                        role="alert"
+                                        className="rounded-xl bg-red-500/10 border border-red-400/30 px-4 py-3 text-xs text-red-200 space-y-2.5"
+                                    >
+                                        <div className="flex items-start gap-2.5">
+                                            <AlertCircle
+                                                className="w-4 h-4 text-red-400 shrink-0 mt-0.5"
+                                                aria-hidden="true"
+                                            />
+                                            <span>{errorMessage}</span>
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-3 pl-6">
+                                            <a
+                                                href={fallbackMailto}
+                                                className="inline-flex items-center gap-1.5 font-medium text-brand hover:underline"
+                                            >
+                                                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                                                <span>Open in email app</span>
+                                            </a>
+                                            <button
+                                                type="button"
+                                                onClick={handleCopyEmail}
+                                                className="inline-flex items-center gap-1.5 font-medium text-zinc-200 hover:text-white underline-offset-2 hover:underline cursor-pointer"
+                                            >
+                                                <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                                                <span>Copy {CONTACT_EMAIL}</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {/* Submit Button */}
+                                <button
+                                    type="submit"
+                                    disabled={status === 'submitting'}
+                                    className="w-full py-3 rounded-full bg-brand hover:bg-amber-400 disabled:opacity-70 disabled:cursor-not-allowed text-dark text-sm font-semibold tracking-wide transition-colors cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                >
+                                    {status === 'submitting' ? (
+                                        <>
+                                            <Loader2
+                                                className="w-4 h-4 animate-spin"
+                                                aria-hidden="true"
+                                            />
+                                            <span>Sending...</span>
+                                        </>
+                                    ) : (
+                                        <span>Send message</span>
+                                    )}
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-32 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-neutral-400 text-[10px] uppercase tracking-[0.2em] font-sans">
-                    <p>© 2026 Vaibhav Sharma — All Rights Reserved </p>
-                    <p>Designed on Figma & Coded with React and Tailwind CSS</p>
+                <div className="mt-20 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-zinc-500 text-[10px] uppercase tracking-[0.15em] font-sans">
+                    <p>© 2026 Vaibhav Sharma — All Rights Reserved</p>
+                    <p>Designed on Figma &amp; Coded with React and Tailwind CSS</p>
                 </div>
             </div>
         </footer>
