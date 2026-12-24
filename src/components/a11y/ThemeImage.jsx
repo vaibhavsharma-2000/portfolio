@@ -5,6 +5,12 @@ export function ThemeImage({
     lightSrc,
     darkAlt,
     lightAlt,
+    darkWidth,
+    darkHeight,
+    lightWidth,
+    lightHeight,
+    loading,
+    decoding,
     isDarkMode,
     className = '',
     transition = { duration: 0.5 },
@@ -15,6 +21,10 @@ export function ThemeImage({
                 src={darkSrc}
                 alt={isDarkMode ? darkAlt : ''}
                 aria-hidden={isDarkMode ? undefined : true}
+                width={darkWidth}
+                height={darkHeight}
+                loading={loading}
+                decoding={decoding}
                 className={className}
                 initial={false}
                 animate={{ opacity: isDarkMode ? 1 : 0 }}
@@ -24,6 +34,10 @@ export function ThemeImage({
                 src={lightSrc}
                 alt={!isDarkMode ? lightAlt : ''}
                 aria-hidden={!isDarkMode ? undefined : true}
+                width={lightWidth}
+                height={lightHeight}
+                loading={loading}
+                decoding={decoding}
                 className={className}
                 initial={false}
                 animate={{ opacity: isDarkMode ? 0 : 1 }}

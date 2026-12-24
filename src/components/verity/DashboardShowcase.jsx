@@ -109,7 +109,10 @@ function ReachView() {
                         <img
                             src={c.src}
                             alt={c.alt}
+                            width={400}
+                            height={500}
                             loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                             style={{ minHeight: '120px' }}
                         />
