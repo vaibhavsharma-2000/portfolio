@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { ArrowLeft, X, ExternalLink, Play, Monitor } from 'lucide-react';
 import { ActionPill } from '../ui';
 import { getScrollBehavior } from '../../utils/motion';
+import CaseStudySummary, { CaseStudySubtitle } from '../CaseStudySummary';
 
 const verityMockupImg = '/assets/verity/overview-dark.webp';
 
@@ -72,20 +73,20 @@ export function Hero() {
     return (
         <>
             {/* ── Hero Title ─────────────────────────────────────── */}
-            <section className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden">
+            <section className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative overflow-hidden">
                 {/* Background glow */}
                 <div className="absolute inset-0 pointer-events-none z-0">
                     <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-[#7B61FF]/6 rounded-full blur-[120px]" />
                     <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#27F59F]/4 rounded-full blur-[100px]" />
                 </div>
 
-                <div className="max-w-7xl mx-auto w-full z-10 mt-20">
+                <div className="max-w-7xl mx-auto w-full z-10">
                     {/* Tag */}
                     <motion.span
                         initial={{ y: 12 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="inline-block text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs mb-6 border border-[#7B61FF]/30 px-4 py-1.5 rounded-full bg-[#7B61FF]/5"
+                        className="inline-block text-[#7B61FF] font-bold tracking-[0.22em] uppercase text-[10px] sm:text-xs mb-4 border border-[#7B61FF]/35 px-3.5 py-1 rounded-full bg-[#7B61FF]/10"
                     >
                         SaaS Dashboard Design
                     </motion.span>
@@ -95,17 +96,19 @@ export function Hero() {
                         initial={{ y: 16 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-serif text-6xl md:text-8xl lg:text-9xl mb-8"
+                        className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] mb-3.5"
                     >
                         VERITY
                     </motion.h1>
+
+                    <CaseStudySubtitle slug="verity" className="mb-6" />
 
                     {/* CTA buttons */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, duration: 0.8 }}
-                        className="mb-12 flex items-center gap-4 flex-wrap"
+                        className="mb-8 flex items-center gap-3.5 flex-wrap"
                     >
                         <ActionPill
                             onClick={() => {
@@ -133,12 +136,14 @@ export function Hero() {
                         </ActionPill>
                     </motion.div>
 
+                    <CaseStudySummary slug="verity" className="mb-6" />
+
                     {/* Meta grid — exact BrewQuest structure */}
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3, duration: 0.8 }}
-                        className="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm tracking-widest uppercase text-white/60 border-t border-white/10 pt-8"
+                        className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-xs sm:text-sm tracking-widest uppercase text-white/60 border-t border-white/10 pt-6"
                     >
                         <div>
                             <h3 className="text-white mb-2">Role</h3>

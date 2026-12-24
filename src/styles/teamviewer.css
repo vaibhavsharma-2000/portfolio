@@ -32,10 +32,30 @@
 
 /* ── Animated number glow ── */
 @keyframes numPulse {
-  0%, 100% { text-shadow: 0 0 15px rgba(67,97,238,0.2), 0 0 30px rgba(67,97,238,0.1); }
-  50%       { text-shadow: 0 0 30px rgba(67,97,238,0.4), 0 0 50px rgba(67,97,238,0.15); }
+  0%, 100% { opacity: 0.25; }
+  50%       { opacity: 0.85; }
 }
-.stat-num { animation: numPulse 3s ease-in-out infinite; }
+.stat-num {
+  position: relative;
+  text-shadow: 0 0 15px rgba(67, 97, 238, 0.2), 0 0 30px rgba(67, 97, 238, 0.1);
+}
+.stat-num::after {
+  content: '';
+  position: absolute;
+  inset: -16px -24px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(67, 97, 238, 0.35) 0%, rgba(67, 97, 238, 0.14) 45%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.25;
+  animation: numPulse 3s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.stat-num[data-in-view="true"]::after,
+[data-in-view="true"] .stat-num::after {
+  animation-play-state: running;
+  will-change: opacity;
+}
 
 /* ── Toolkit pill hover ── */
 .toolkit-pill {
@@ -95,10 +115,29 @@
 
 /* ── Stat card glow loop ── */
 @keyframes statGlow {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(67,97,238,0.1), 0 0 20px rgba(67,97,238,0.04); }
-  50%       { box-shadow: 0 0 0 1px rgba(67,97,238,0.25), 0 0 40px rgba(67,97,238,0.12); }
+  0%, 100% { opacity: 0; }
+  50%       { opacity: 1; }
 }
-.stat-card-glow { animation: statGlow 3.5s ease-in-out infinite; }
+.stat-card-glow {
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(67, 97, 238, 0.1), 0 0 20px rgba(67, 97, 238, 0.04);
+}
+.stat-card-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px rgba(67, 97, 238, 0.25), 0 0 40px rgba(67, 97, 238, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  animation: statGlow 3.5s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.stat-card-glow[data-in-view="true"]::after,
+[data-in-view="true"] .stat-card-glow::after {
+  animation-play-state: running;
+  will-change: opacity;
+}
 
 /* ── Section reveal line ── */
 @keyframes lineGrow {
@@ -123,10 +162,11 @@
   pointer-events: none;
 }
 
+/* ── Reduced motion guard ── */
 @media (prefers-reduced-motion: reduce) {
-  .stat-num,
+  .stat-num::after,
+  .stat-card-glow::after,
   .flow-connector,
-  .stat-card-glow,
   .section-line {
     animation: none;
   }

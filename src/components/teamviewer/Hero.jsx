@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import CaseStudySummary, { CaseStudySubtitle } from '../CaseStudySummary';
 
 const toolkitData = [
     {
@@ -56,7 +57,7 @@ export function Hero() {
     return (
         <section
             ref={sectionRef}
-            className="min-h-screen flex flex-col justify-center px-6 md:px-20 relative overflow-hidden"
+            className="px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative overflow-hidden"
         >
             {/* Mouse-follow glow overlay */}
             <div className="hero-glow absolute inset-0 z-0" />
@@ -65,14 +66,14 @@ export function Hero() {
             <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[#4361EE]/10 blur-[180px] rounded-full pointer-events-none" />
             <div className="absolute bottom-0 left-10 w-[300px] h-[300px] bg-[#060451]/60 blur-[120px] rounded-full pointer-events-none" />
 
-            <div className="max-w-7xl mx-auto w-full z-10 pt-28 pb-16">
+            <div className="max-w-7xl mx-auto w-full z-10 pt-8 pb-12 md:pt-12 md:pb-16">
 
                 {/* Eyebrow */}
                 <motion.p
                     initial={{ x: -12 }}
                     animate={{ x: 0 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-[#4361EE] font-bold tracking-[0.35em] uppercase text-xs md:text-sm mb-6 flex items-center gap-3"
+                    className="text-[#4361EE] font-bold tracking-[0.28em] uppercase text-[11px] md:text-xs mb-4 flex items-center gap-3"
                 >
                     <span className="inline-block w-8 h-[1px] bg-[#4361EE]" />
                     UX Research Internship · TeamViewer GmbH
@@ -83,17 +84,21 @@ export function Hero() {
                     initial={{ y: 16 }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="font-serif text-[clamp(3.5rem,10vw,9rem)] leading-[0.9] tracking-tight mb-10"
+                    className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] tracking-tight mb-3.5"
                 >
                     Team<span className="text-[#4361EE]">Viewer</span>
                 </motion.h1>
+
+                <CaseStudySubtitle slug="teamviewer" className="mb-7" />
+
+                <CaseStudySummary slug="teamviewer" className="mb-6" />
 
                 {/* Metadata row */}
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
-                    className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-8 mb-16"
+                    className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-6 mb-12"
                 >
                     {meta.map(({ label, value }) => (
                         <motion.div key={label} variants={itemVariants}>
