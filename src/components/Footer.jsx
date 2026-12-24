@@ -1,11 +1,22 @@
-import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import * as Popover from '@radix-ui/react-popover';
 import { Mail, Linkedin, Github, MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
 import siteLogo from '../assets/Vaibhav Portfolio Logo.webp';
 import { IconLink } from './a11y/IconLink';
 
 const Footer = () => {
-    const [tooltipOpen, setTooltipOpen] = useState(false);
+    const [popoverOpen, setPopoverOpen] = useState(false);
+    const [isDesktop, setIsDesktop] = useState(() =>
+        typeof window !== 'undefined' ? window.matchMedia('(min-width: 768px)').matches : true
+    );
+
+    useEffect(() => {
+        const mediaQuery = window.matchMedia('(min-width: 768px)');
+        const handleChange = (event) => setIsDesktop(event.matches);
+        mediaQuery.addEventListener('change', handleChange);
+        return () => mediaQuery.removeEventListener('change', handleChange);
+    }, []);
 
     const socials = [
         {
@@ -86,70 +97,63 @@ const Footer = () => {
 
                     {/* Right Side: Logo, Socials & Location */}
                     <div className="flex flex-col items-start md:items-end gap-12">
-                        {/* Logo with tooltip */}
+                        {/* Logo with Radix Popover */}
                         <div className="mb-4 md:mb-0">
-                            <button
-                                type="button"
-                                className="relative group cursor-help text-left rounded-[6px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                                onClick={() => setTooltipOpen(!tooltipOpen)}
-                                onBlur={() => setTooltipOpen(false)}
-                            >
-                                <motion.img
-                                    initial={{ opacity: 0, scale: 0.9 }}
-                                    whileInView={{ opacity: 1, scale: 1 }}
-                                    src={siteLogo}
-                                    alt="Vaibhav Sharma Logo"
-                                    width={128}
-                                    height={128}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="w-16 h-16 rounded-[4px] object-cover border border-white/10 transition-colors duration-300 group-hover:border-white/20 group-focus:border-white/20"
-                                />
+                            <Popover.Root open={popoverOpen} onOpenChange={setPopoverOpen}>
+                                <Popover.Trigger asChild>
+                                    <button
+                                        type="button"
+                                        aria-label="Vaibhav Sharma logo — view design rationale"
+                                        className="relative group cursor-help text-left rounded-[6px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-dark"
+                                    >
+                                        <motion.img
+                                            initial={{ opacity: 0, scale: 0.9 }}
+                                            whileInView={{ opacity: 1, scale: 1 }}
+                                            src={siteLogo}
+                                            alt=""
+                                            width={128}
+                                            height={128}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="w-16 h-16 rounded-[4px] object-cover border border-white/10 transition-colors duration-300 group-hover:border-white/20 group-focus-visible:border-white/20"
+                                        />
+                                    </button>
+                                </Popover.Trigger>
 
-                                {/* Tooltip — BELOW on mobile, LEFT on desktop */}
-                                {/* Mobile: below logo */}
-                                <div className={`absolute top-full left-0 mt-4 transition-all duration-300 transform w-[260px] z-50 md:hidden
-                                    ${tooltipOpen
-                                        ? 'opacity-100 translate-y-0 pointer-events-auto'
-                                        : 'opacity-0 translate-y-2 pointer-events-none'
-                                    }`}
-                                >
-                                    <div className="bg-[#111] border border-brand/20 rounded-xl p-4 shadow-2xl backdrop-blur-xl relative">
-                                        {/* Triangle pointer — points UP toward logo */}
-                                        <div className="absolute -top-1.5 left-6 w-3 h-3 bg-[#111] border-l border-t border-brand/20 rotate-45" />
-                                        <p className="text-brand text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
-                                            <Sparkles size={12} aria-hidden="true" />
-                                            Logo Design Rationale
-                                        </p>
-                                        <p className="text-white/70 text-xs leading-relaxed font-sans">
-                                            A synthesis of neural pathways and digital circuits—representing the intersection where human psychology meets front-end architecture.
-                                            <br /><br />
-                                            <span className="italic text-white/40">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
-                                        </p>
-                                    </div>
-                                </div>
-                                {/* Desktop: left of logo */}
-                                <div className={`absolute top-1/2 -translate-y-1/2 right-full mr-6 transition-all duration-300 transform w-80 z-50 hidden md:block
-                                    ${tooltipOpen
-                                        ? 'opacity-100 translate-x-0 pointer-events-auto'
-                                        : 'opacity-0 -translate-x-4 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 group-focus:opacity-100 group-focus:translate-x-0'
-                                    }`}
-                                >
-                                    <div className="bg-[#111] border border-brand/20 rounded-xl p-4 shadow-2xl backdrop-blur-xl relative">
-                                        {/* Triangle pointer — points RIGHT toward logo */}
-                                        <div className="absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 bg-[#111] border-r border-t border-brand/20 rotate-45" />
-                                        <p className="text-brand text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
-                                            <Sparkles size={12} aria-hidden="true" />
-                                            Logo Design Rationale
-                                        </p>
-                                        <p className="text-white/70 text-xs leading-relaxed font-sans">
-                                            A synthesis of neural pathways and digital circuits—representing the intersection where human psychology meets front-end architecture.
-                                            <br /><br />
-                                            <span className="italic text-white/40">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
-                                        </p>
-                                    </div>
-                                </div>
-                            </button>
+                                <AnimatePresence>
+                                    {popoverOpen && (
+                                        <Popover.Portal forceMount>
+                                            <Popover.Content
+                                                asChild
+                                                forceMount
+                                                side={isDesktop ? 'left' : 'bottom'}
+                                                align={isDesktop ? 'center' : 'start'}
+                                                sideOffset={16}
+                                                collisionPadding={16}
+                                            >
+                                                <motion.div
+                                                    initial={{ opacity: 0, scale: 0.96, y: isDesktop ? 0 : 8, x: isDesktop ? -8 : 0 }}
+                                                    animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
+                                                    exit={{ opacity: 0, scale: 0.96, y: isDesktop ? 0 : 8, x: isDesktop ? -8 : 0 }}
+                                                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                                                    className="z-50 w-[260px] md:w-80 bg-[#111] border border-brand/20 rounded-xl p-4 shadow-2xl backdrop-blur-xl focus:outline-none data-[state=closed]:pointer-events-none"
+                                                >
+                                                    <p className="text-brand text-[10px] font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+                                                        <Sparkles size={12} aria-hidden="true" />
+                                                        Logo Design Rationale
+                                                    </p>
+                                                    <p className="text-white/70 text-xs leading-relaxed font-sans">
+                                                        A synthesis of neural pathways and digital circuits—representing the intersection where human psychology meets front-end architecture.
+                                                        <br /><br />
+                                                        <span className="italic text-white/40">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
+                                                    </p>
+                                                    <Popover.Arrow className="fill-[#111]" width={12} height={6} />
+                                                </motion.div>
+                                            </Popover.Content>
+                                        </Popover.Portal>
+                                    )}
+                                </AnimatePresence>
+                            </Popover.Root>
                         </div>
 
                         <div className="flex gap-6" role="list" aria-label="Social media links">
