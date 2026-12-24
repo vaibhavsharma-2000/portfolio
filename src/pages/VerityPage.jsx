@@ -73,11 +73,7 @@ export default function VerityPage() {
             />
 
             {/* Page Sections */}
-            <motion.article
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
-            >
+            <article>
                 <div id="overview" className="scroll-mt-20">
                     <Hero />
                 </div>
@@ -141,7 +137,7 @@ export default function VerityPage() {
                 <div id="reflection" className="scroll-mt-20">
                     <ReflectionSection />
                 </div>
-            </motion.article>
+            </article>
         </CaseStudyLayout>
     );
 }

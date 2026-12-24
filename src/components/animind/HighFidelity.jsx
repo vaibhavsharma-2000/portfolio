@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Section } from "./Section";
 import { Code, Play, Terminal, ExternalLink } from "lucide-react";
-import imgAntigravity from "../../assets/animind/a9ee5152eb2c86bb7f932a8e814bb0cbcb9cd1b7.png";
+import imgAntigravity from "../../assets/animind/a9ee5152eb2c86bb7f932a8e814bb0cbcb9cd1b7.webp";
 
 export function HighFidelity() {
     const containerRef = useRef(null);
@@ -70,12 +70,12 @@ export function HighFidelity() {
                                 "A fully responsive, deployed application that functions exactly as designed—proving that Vibe Coding is a powerful, viable pathway for designers to build the products they envision without relying solely on developer handoffs."
                             </p>
 
-                            <div className="pt-4 border-t border-white/10">
+                            <div className="pt-2 border-t border-white/10">
                                 <a
                                     href="https://animind-v2.vercel.app"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-2 text-[#e63946] text-sm font-bold uppercase tracking-widest hover:text-[#ff4d6d] transition-colors group w-fit"
+                                    className="min-h-11 py-2.5 rounded-lg inline-flex items-center gap-2 text-[#e63946] text-sm font-bold uppercase tracking-widest hover:text-[#ff4d6d] transition-colors group w-fit"
                                 >
                                     Check out the live site
                                     <ExternalLink className="w-4 h-4 transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
@@ -138,7 +138,7 @@ export function HighFidelity() {
                             <span className="text-[10px] text-white font-mono uppercase">Antigravity Editor</span>
                         </div>
                         <div className="bg-[#121212] p-1 rounded-xl border border-white/10 overflow-hidden">
-                            <img src={imgAntigravity} alt="Google Antigravity Editor" loading="lazy" className="w-full h-auto rounded-lg opacity-90 hover:opacity-100 transition-opacity" />
+                            <img src={imgAntigravity} alt="Google Antigravity Editor" width={1916} height={1157} loading="lazy" decoding="async" className="w-full h-auto rounded-lg opacity-90 hover:opacity-100 transition-opacity" />
                         </div>
                     </div>
 

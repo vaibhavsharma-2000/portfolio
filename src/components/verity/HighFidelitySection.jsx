@@ -1,20 +1,22 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
+import { ThemeImage } from '../a11y/ThemeImage';
 
 const designs = [
-    { darkSrc: '/assets/verity/overview-dark.png', lightSrc: '/assets/verity/overview-light.png', title: 'Dashboard Overview' },
-    { darkSrc: '/assets/verity/capital-dark.png', lightSrc: '/assets/verity/capital-light.png', title: 'Capital Management' },
-    { darkSrc: '/assets/verity/fulfillment-dark.png', lightSrc: '/assets/verity/fulfillment-light.png', title: 'Fulfillment Tracker' },
-    { darkSrc: '/assets/verity/reach-dark.png', lightSrc: '/assets/verity/reach-light.png', title: 'Reach & Ad Performance' },
-    { darkSrc: '/assets/verity/relation-dark.png', lightSrc: '/assets/verity/relation-light.png', title: 'Customer Relations' },
-    { darkSrc: '/assets/verity/settings-dark.png', lightSrc: '/assets/verity/settings-light.png', title: 'General Settings' },
-    { darkSrc: '/assets/verity/billings-dark.png', lightSrc: '/assets/verity/billings-light.png', title: 'Billings & Invoices' },
-    { darkSrc: '/assets/verity/intelligence-dark.png', lightSrc: '/assets/verity/intelligence-light.png', title: 'Intelligence Reports' },
+    { darkSrc: '/assets/verity/overview-dark.webp', lightSrc: '/assets/verity/overview-light.webp', darkWidth: 1920, darkHeight: 1218, lightWidth: 1920, lightHeight: 1222, title: 'Dashboard Overview' },
+    { darkSrc: '/assets/verity/capital-dark.webp', lightSrc: '/assets/verity/capital-light.webp', darkWidth: 1920, darkHeight: 1315, lightWidth: 1920, lightHeight: 1320, title: 'Capital Management' },
+    { darkSrc: '/assets/verity/fulfillment-dark.webp', lightSrc: '/assets/verity/fulfillment-light.webp', darkWidth: 1920, darkHeight: 1086, lightWidth: 1473, lightHeight: 836, title: 'Fulfillment Tracker' },
+    { darkSrc: '/assets/verity/reach-dark.webp', lightSrc: '/assets/verity/reach-light.webp', darkWidth: 1920, darkHeight: 1470, lightWidth: 1920, lightHeight: 1475, title: 'Reach & Ad Performance' },
+    { darkSrc: '/assets/verity/relation-dark.webp', lightSrc: '/assets/verity/relation-light.webp', darkWidth: 1920, darkHeight: 1249, lightWidth: 1920, lightHeight: 1254, title: 'Customer Relations' },
+    { darkSrc: '/assets/verity/settings-dark.webp', lightSrc: '/assets/verity/settings-light.webp', darkWidth: 1463, darkHeight: 1025, lightWidth: 1920, lightHeight: 1350, title: 'General Settings' },
+    { darkSrc: '/assets/verity/billings-dark.webp', lightSrc: '/assets/verity/billings-light.webp', darkWidth: 1920, darkHeight: 1620, lightWidth: 1920, lightHeight: 1626, title: 'Billings & Invoices' },
+    { darkSrc: '/assets/verity/intelligence-dark.webp', lightSrc: '/assets/verity/intelligence-light.webp', darkWidth: 1920, darkHeight: 1738, lightWidth: 1920, lightHeight: 1744, title: 'Intelligence Reports' },
 ];
 
 export function HighFidelitySection() {
     const ref = useRef(null);
     const [isDarkMode, setIsDarkMode] = useState(true);
+    const [hasLoadedLightMode, setHasLoadedLightMode] = useState(false);
     const { scrollYProgress } = useScroll({
         target: ref,
         offset: ["start end", "end start"]
@@ -51,14 +53,19 @@ export function HighFidelitySection() {
                             />
 
                             <button
+                                type="button"
                                 onClick={() => setIsDarkMode(true)}
-                                className={`relative z-10 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
+                                className={`relative z-10 min-h-11 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
                             >
                                 Dark Mode
                             </button>
                             <button
-                                onClick={() => setIsDarkMode(false)}
-                                className={`relative z-10 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${!isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
+                                type="button"
+                                onClick={() => {
+                                    setHasLoadedLightMode(true);
+                                    setIsDarkMode(false);
+                                }}
+                                className={`relative z-10 min-h-11 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${!isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
                             >
                                 Light Mode
                             </button>
@@ -82,25 +89,19 @@ export function HighFidelitySection() {
                                         ? (isDarkMode ? 'bg-[#0a0a0a]' : 'bg-[#f8f9fa]')
                                         : 'bg-transparent'
                                     }`}>
-                                    {/* Dark Mode Image */}
-                                    <motion.img
-                                        src={design.darkSrc}
-                                        alt={`${design.title} Dark`}
+                                    <ThemeImage
+                                        darkSrc={design.darkSrc}
+                                        lightSrc={design.lightSrc}
+                                        darkAlt={`${design.title} — Dark Mode`}
+                                        lightAlt={`${design.title} — Light Mode`}
+                                        darkWidth={design.darkWidth}
+                                        darkHeight={design.darkHeight}
+                                        lightWidth={design.lightWidth}
+                                        lightHeight={design.lightHeight}
+                                        isDarkMode={isDarkMode}
+                                        hasLoadedLightMode={hasLoadedLightMode}
                                         className={`absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.03] ${design.title === 'Fulfillment Tracker' ? 'object-contain' : 'object-cover object-top'
                                             }`}
-                                        initial={false}
-                                        animate={{ opacity: isDarkMode ? 1 : 0 }}
-                                        transition={{ duration: 0.5 }}
-                                    />
-                                    {/* Light Mode Image */}
-                                    <motion.img
-                                        src={design.lightSrc}
-                                        alt={`${design.title} Light`}
-                                        className={`absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.03] ${design.title === 'Fulfillment Tracker' ? 'object-contain' : 'object-cover object-top'
-                                            }`}
-                                        initial={false}
-                                        animate={{ opacity: isDarkMode ? 0 : 1 }}
-                                        transition={{ duration: 0.5 }}
                                     />
                                 </div>
 

@@ -46,6 +46,8 @@ function setLink(rel, href) {
  * @param {string} [options.image] - OG image URL
  * @param {string} [options.keywords] - Comma-separated keywords
  * @param {Object} [options.jsonLd] - JSON-LD structured data object
+ * @param {string} [options.ogType='website'] - Open Graph type
+ * @param {string} [options.robots] - Optional robots meta directive (e.g. 'noindex, nofollow')
  */
 export default function SEOHead({
     title,
@@ -55,6 +57,7 @@ export default function SEOHead({
     keywords = '',
     jsonLd = null,
     ogType = 'website',
+    robots = '',
 }) {
     useEffect(() => {
         const fullTitle = `${title} | ${SITE_NAME}`;
@@ -71,6 +74,19 @@ export default function SEOHead({
         els.push(setMeta('name', 'description', description));
         if (keywords) els.push(setMeta('name', 'keywords', keywords));
         els.push(setLink('canonical', canonicalUrl));
+
+        // Optional robots directive: update existing static tag in place to avoid conflicting directives
+        let existingRobotsEl = null;
+        let originalRobotsContent = null;
+        if (robots) {
+            existingRobotsEl = document.querySelector('meta[name="robots"]:not([data-seo="true"])');
+            if (existingRobotsEl) {
+                originalRobotsContent = existingRobotsEl.getAttribute('content');
+                existingRobotsEl.setAttribute('content', robots);
+            } else {
+                els.push(setMeta('name', 'robots', robots));
+            }
+        }
 
         // Open Graph
         els.push(setMeta('property', 'og:type', ogType));
@@ -96,13 +112,16 @@ export default function SEOHead({
             document.head.appendChild(jsonLdScript);
         }
 
-        // Cleanup: restore original title and remove injected elements
+        // Cleanup: restore original title/robots and remove injected elements
         return () => {
             document.title = originalTitle;
+            if (existingRobotsEl && originalRobotsContent !== null) {
+                existingRobotsEl.setAttribute('content', originalRobotsContent);
+            }
             els.forEach(el => el.remove());
             if (jsonLdScript) jsonLdScript.remove();
         };
-    }, [title, description, url, image, keywords, jsonLd]);
+    }, [title, description, url, image, keywords, jsonLd, ogType, robots]);
 
     return null;
 }

@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import SEOHead from '../components/SEOHead';
 import CaseStudyLayout from '../components/CaseStudyLayout';
 import { Hero } from '../components/teamviewer/Hero';
@@ -75,11 +74,7 @@ export default function TeamViewerPage() {
             />
 
             {/* Page Sections */}
-            <motion.article
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, ease: 'easeOut' }}
-            >
+            <article>
                 <div id="overview" className="scroll-mt-20">
                     <Hero />
                 </div>
@@ -95,7 +90,7 @@ export default function TeamViewerPage() {
                 <div id="reflection" className="scroll-mt-20">
                     <ReflectionSection />
                 </div>
-            </motion.article>
+            </article>
         </CaseStudyLayout>
     );
 }

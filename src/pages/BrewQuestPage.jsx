@@ -4,10 +4,11 @@ import { ArrowLeft } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import CaseStudyLayout from '../components/CaseStudyLayout';
 import UserFlow from '../components/UserFlow';
-import sketch1 from '../assets/Sketch-BrewQuest 1.png';
-import sketch2 from '../assets/Sketch-BrewQuest 2.png';
-import hifiMockups from '../assets/BrewQuest HiFi mockups.png';
-import personaImg from '../assets/Persona-BrewQuest.png';
+import { ActionPill, OverflowSafeSection } from '../components/ui';
+import sketch1 from '../assets/Sketch-BrewQuest 1.webp';
+import sketch2 from '../assets/Sketch-BrewQuest 2.webp';
+import hifiMockups from '../assets/BrewQuest HiFi mockups.webp';
+import personaImg from '../assets/Persona-BrewQuest.webp';
 
 const BREWQUEST_SECTIONS = [
     { id: 'overview', label: 'Overview' },
@@ -60,9 +61,9 @@ const BrewQuestPage = () => {
             <section id="overview" className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden scroll-mt-20">
                 <div className="max-w-7xl mx-auto w-full z-10 mt-20">
                     <motion.h1
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        initial={{ y: 16 }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-6xl md:text-8xl lg:text-9xl mb-8"
                     >
                         BrewQuest
@@ -74,14 +75,15 @@ const BrewQuestPage = () => {
                         transition={{ delay: 0.2, duration: 0.8 }}
                         className="mb-12"
                     >
-                        <a
+                        <ActionPill
                             href="https://www.behance.net/gallery/224541349/BrewQuest-UX-Design-Project"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-[#FFC107] border border-[#FFC107]/30 px-6 py-2 rounded-full hover:bg-[#FFC107]/10 transition-colors uppercase tracking-widest text-xs font-bold"
+                            variant="outline"
+                            className="text-[#FFC107] border-[#FFC107]/30 hover:bg-[#FFC107]/10 uppercase tracking-widest"
                         >
-                            View on Behance <ArrowLeft className="w-3 h-3 rotate-135" />
-                        </a>
+                            View on Behance <ArrowLeft className="w-3 h-3 rotate-135" aria-hidden="true" />
+                        </ActionPill>
                     </motion.div>
 
                     <motion.div
@@ -135,14 +137,14 @@ const BrewQuestPage = () => {
                                 >
                                     <span className="text-white/20 text-4xl mb-6">🍺</span>
                                     <p className="text-white/60 text-sm mb-6 uppercase tracking-widest">Interactive Prototype</p>
-                                    <motion.button
+                                    <ActionPill
                                         onClick={() => setIsPrototypeLoaded(true)}
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="px-6 py-3 bg-[#FFC107] text-black font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_0_20px_rgba(255,193,7,0.3)] hover:shadow-[0_0_30px_rgba(255,193,7,0.5)] transition-shadow"
+                                        variant="primary"
+                                        motionProps={{ whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}
+                                        className="bg-[#FFC107] text-black uppercase tracking-widest shadow-[0_0_20px_rgba(255,193,7,0.3)] hover:shadow-[0_0_30px_rgba(255,193,7,0.5)] transition-shadow"
                                     >
                                         Load Prototype
-                                    </motion.button>
+                                    </ActionPill>
                                 </motion.div>
                             ) : (
                                 <iframe
@@ -150,6 +152,8 @@ const BrewQuestPage = () => {
                                     title="BrewQuest Prototype"
                                     src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FWazGPjEhPbaiOhz3u1GPpu%2FARPA%3Fnode-id%3D487-748%26p%3Df%26viewport%3D401%252C421%252C0.13%26t%3DQu18AfE1HaBlRfza-0%26scaling%3Dscale-down%26content-scaling%3Dfixed%26starting-point-node-id%3D487%253A750%26show-proto-sidebar%3D1"
                                     allowFullScreen
+                                    sandbox="allow-scripts allow-same-origin allow-presentation"
+                                    referrerPolicy="no-referrer"
                                     style={{ border: 'none' }}
                                 />
                             )}
@@ -270,7 +274,10 @@ const BrewQuestPage = () => {
                             <img
                                 src={personaImg}
                                 alt="Lukas Weber - User Persona"
+                                width={1073}
+                                height={1600}
                                 loading="lazy"
+                                decoding="async"
                                 className="w-full h-95% object-cover transition-transform duration-700 group-hover:scale-105"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-[#FFC107]/20 to-transparent opacity-60" />
@@ -397,7 +404,7 @@ const BrewQuestPage = () => {
             </section>
 
             {/* SKETCHING SECTION */}
-            <section id="sketching" className="py-32 px-8 md:px-20 bg-[#111] relative scroll-mt-20">
+            <OverflowSafeSection id="sketching" className="py-32 px-8 md:px-20 bg-[#111] relative scroll-mt-20">
                 <div className="max-w-6xl mx-auto">
                     <div className="mb-12">
                         <h3 className="text-3xl md:text-4xl font-serif mb-8 text-white/90">Sketching</h3>
@@ -411,7 +418,7 @@ const BrewQuestPage = () => {
                             transition={{ duration: 0.8, ease: "easeOut" }}
                             className="bg-neutral-800 rounded-3xl overflow-hidden shadow-2xl border border-white/5"
                         >
-                            <img src={sketch1} alt="Early ideation sketch 1" loading="lazy" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
+                            <img src={sketch1} alt="Early ideation sketch 1" width={922} height={1430} loading="lazy" decoding="async" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
                         </motion.div>
 
                         <motion.div
@@ -421,7 +428,7 @@ const BrewQuestPage = () => {
                             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
                             className="bg-neutral-800 rounded-3xl overflow-hidden shadow-2xl border border-white/5"
                         >
-                            <img src={sketch2} alt="Early ideation sketch 2" loading="lazy" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
+                            <img src={sketch2} alt="Early ideation sketch 2" width={960} height={1420} loading="lazy" decoding="async" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
                         </motion.div>
                     </div>
 
@@ -435,7 +442,7 @@ const BrewQuestPage = () => {
                         Early ideation focusing on beer discovery and community logic
                     </motion.p>
                 </div>
-            </section>
+            </OverflowSafeSection>
 
             {/* HI-FI MOCKUPS SECTION */}
             <section id="mockups" className="py-32 px-8 md:px-20 bg-[#0a0a0a] scroll-mt-20">
@@ -455,7 +462,10 @@ const BrewQuestPage = () => {
                         <img
                             src={hifiMockups}
                             alt="BrewQuest High-Fidelity Mockups"
+                            width={1098}
+                            height={2400}
                             loading="lazy"
+                            decoding="async"
                             className="w-full h-auto contrast-85 brightness-95 transition-all duration-500"
                         />
                     </motion.div>

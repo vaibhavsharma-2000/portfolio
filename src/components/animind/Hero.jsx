@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
-import { Github, ExternalLink, ArrowLeft } from "lucide-react";
-import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.png";
+import { Github, ArrowLeft } from "lucide-react";
+import { ActionPill } from "../ui";
+import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.webp";
 
 export function Hero() {
     return (
@@ -9,9 +10,9 @@ export function Hero() {
             <section className="min-h-screen flex flex-col justify-center px-8 md:px-20 relative overflow-hidden">
                 <div className="max-w-7xl mx-auto w-full z-10 mt-20">
                     <motion.h1
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        initial={{ y: 16 }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-6xl md:text-8xl lg:text-9xl mb-8"
                     >
                         AniMind
@@ -23,22 +24,24 @@ export function Hero() {
                         transition={{ delay: 0.2, duration: 0.8 }}
                         className="mb-12 flex flex-wrap gap-4"
                     >
-                        <a
+                        <ActionPill
                             href="https://animind-v2.vercel.app"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-[#e63946] border border-[#e63946]/30 px-6 py-2 rounded-full hover:bg-[#e63946]/10 transition-colors uppercase tracking-widest text-xs font-bold"
+                            variant="outline"
+                            className="text-[#e63946] border-[#e63946]/30 hover:bg-[#e63946]/10 uppercase tracking-widest"
                         >
-                            View Live Project <ArrowLeft className="w-3 h-3 rotate-[135deg]" />
-                        </a>
-                        <a
+                            View Live Project <ArrowLeft className="w-3 h-3 rotate-[135deg]" aria-hidden="true" />
+                        </ActionPill>
+                        <ActionPill
                             href="https://github.com/vaibhavsharma-2000/animind"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-white/60 border border-white/20 px-6 py-2 rounded-full hover:bg-white/10 transition-colors uppercase tracking-widest text-xs font-bold"
+                            variant="secondary"
+                            className="bg-transparent text-white/60 border-white/20 hover:bg-white/10 uppercase tracking-widest"
                         >
-                            View GitHub <Github className="w-3 h-3" />
-                        </a>
+                            View GitHub <Github className="w-3 h-3" aria-hidden="true" />
+                        </ActionPill>
                     </motion.div>
 
                     <motion.div
@@ -78,6 +81,10 @@ export function Hero() {
                     <img
                         src={imgHeroDevices}
                         alt="AniMind Devices Mockup"
+                        width={1859}
+                        height={1263}
+                        decoding="async"
+                        fetchPriority="high"
                         className="max-w-5xl w-full h-auto object-contain drop-shadow-2xl"
                     />
                 </motion.div>
