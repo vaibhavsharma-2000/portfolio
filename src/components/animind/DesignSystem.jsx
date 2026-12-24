@@ -5,7 +5,7 @@ export function DesignSystem() {
     return (
         <Section className="bg-[#050505] overflow-hidden">
             <div className="mb-16 text-center">
-                <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                <h2 className="text-[var(--animind-accent-text)] text-sm font-bold tracking-widest uppercase mb-4">
                     04 — The Design System
                 </h2>
                 <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
@@ -40,7 +40,7 @@ export function DesignSystem() {
                     <div className="space-y-6">
                         <TypeSpec label="Main Headings" weight="Black (900)" style="Tight Tracking" example="ANIMIND" className="font-black tracking-tighter text-3xl text-white" />
                         <TypeSpec label="Body & Sub" weight="Light (300)" style="Regular" example="The quick brown fox jumps over the lazy dog." className="font-light text-white/80" />
-                        <TypeSpec label="UI Elements" weight="Bold (700)" style="Uppercase" example="ANALYZE VIBE" className="font-bold uppercase tracking-widest text-[#e63946]" />
+                        <TypeSpec label="UI Elements" weight="Bold (700)" style="Uppercase" example="ANALYZE VIBE" className="font-bold uppercase tracking-widest text-[var(--animind-accent-text)]" />
                     </div>
                 </div>
             </div>
@@ -67,15 +67,15 @@ export function DesignSystem() {
                     <div className="bg-[#0a0a0a] p-8 rounded-xl border border-white/5 flex flex-col justify-center items-center gap-6">
                         <span className="text-[#b0b0b0] text-xs uppercase tracking-widest self-start">Smart Search Bar</span>
                         <div className="w-full">
-                            <div className="mb-2 text-xs text-[#555]">Default</div>
-                            <div className="bg-white/5 border border-white/10 rounded-full px-4 py-2 flex items-center text-[#b0b0b0] text-sm">
+                            <div className="mb-2 text-xs text-text-muted">Default</div>
+                            <div className="bg-white/5 border border-border-control rounded-full px-4 py-2 flex items-center text-[#b0b0b0] text-sm">
                                 <Search className="w-4 h-4 mr-2" /> Search for anime...
                             </div>
                         </div>
                         <div className="w-full">
-                            <div className="mb-2 text-xs text-[#555]">Active</div>
-                            <div className="bg-black border border-[#ff4d6d] shadow-[0_0_15px_rgba(255,77,109,0.2)] rounded-full px-4 py-2 flex items-center text-white text-sm">
-                                <Search className="w-4 h-4 mr-2 text-[#ff4d6d]" /> Cyberpunk|
+                            <div className="mb-2 text-xs text-text-muted">Active</div>
+                            <div className="bg-black border border-[var(--animind-accent-text)] shadow-[0_0_15px_rgba(255,107,120,0.2)] rounded-full px-4 py-2 flex items-center text-white text-sm">
+                                <Search className="w-4 h-4 mr-2 text-[var(--animind-accent-text)]" /> Cyberpunk|
                             </div>
                         </div>
                     </div>
@@ -86,26 +86,26 @@ export function DesignSystem() {
                         <div className="flex gap-12 items-start justify-center w-full">
                             {/* Idle State */}
                             <div className="flex flex-col items-center gap-2">
-                                <div className="text-xs text-[#555]">Idle</div>
-                                <button className="p-2.5 rounded-full text-[#b0b0b0] hover:text-white hover:bg-white/10 transition-all duration-300 hover:scale-110 relative group">
+                                <div className="text-xs text-text-muted">Idle</div>
+                                <button className="p-2.5 rounded-full text-[#b0b0b0] border border-border-control hover:text-white hover:bg-white/10 transition-all duration-300 hover:scale-110 relative group" aria-label="Notifications idle state">
                                     <Bell className="w-5 h-5 transform transition-transform group-hover:rotate-12" strokeWidth={2} />
                                 </button>
                             </div>
 
                             {/* Hover State (Simulated) */}
                             <div className="flex flex-col items-center gap-2">
-                                <div className="text-xs text-[#555]">Hover</div>
-                                <button className="p-2.5 rounded-full text-white bg-white/10 scale-110 relative group cursor-default">
+                                <div className="text-xs text-text-muted">Hover</div>
+                                <button className="p-2.5 rounded-full text-white bg-white/10 border border-border-control-elevated scale-110 relative group cursor-default" aria-label="Notifications hover state">
                                     <Bell className="w-5 h-5 rotate-12" strokeWidth={2} />
                                 </button>
                             </div>
 
                             {/* Active State */}
                             <div className="flex flex-col items-center gap-2">
-                                <div className="text-xs text-[#555]">Active</div>
-                                <button className="p-2.5 rounded-full text-[#b0b0b0] hover:text-white hover:bg-white/10 transition-all duration-300 hover:scale-110 relative group">
+                                <div className="text-xs text-text-muted">Active</div>
+                                <button className="p-2.5 rounded-full text-[#b0b0b0] border border-border-control hover:text-white hover:bg-white/10 transition-all duration-300 hover:scale-110 relative group" aria-label="Notifications active state">
                                     <Bell className="w-5 h-5 transform transition-transform group-hover:rotate-12" strokeWidth={2} />
-                                    <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-[#e63946] text-white text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-[#050505]">
+                                    <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-[var(--animind-accent-bg)] text-white text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-[#050505]">
                                         2
                                     </span>
                                 </button>
@@ -118,17 +118,17 @@ export function DesignSystem() {
                         <span className="text-[#b0b0b0] text-xs uppercase tracking-widest self-start">Vision Button</span>
                         <div className="flex flex-col gap-6 w-full items-center">
                             {/* Idle State */}
-                            <div className="flex items-center gap-4 w-full justify-between px-8 border-b border-white/5 pb-4">
-                                <div className="text-xs text-[#555] w-12">Idle</div>
-                                <button className="text-sm font-medium transition-all duration-300 hover:scale-110 active:scale-95 text-gray-400 hover:text-white flex items-center gap-2">
+                            <div className="flex items-center gap-4 w-full justify-between px-8 border-b border-white/10 pb-4">
+                                <div className="text-xs text-text-muted w-12">Idle</div>
+                                <button className="text-sm font-medium transition-all duration-300 hover:scale-110 active:scale-95 text-text-muted hover:text-white flex items-center gap-2">
                                     <ScanEye className="w-[18px] h-[18px]" strokeWidth={2} />
                                     Vision
                                 </button>
                             </div>
 
                             {/* Hover State (Simulated) */}
-                            <div className="flex items-center gap-4 w-full justify-between px-8 border-b border-white/5 pb-4">
-                                <div className="text-xs text-[#555] w-12">Hover</div>
+                            <div className="flex items-center gap-4 w-full justify-between px-8 border-b border-white/10 pb-4">
+                                <div className="text-xs text-text-muted w-12">Hover</div>
                                 <button className="text-sm font-medium transition-all duration-300 scale-110 text-white flex items-center gap-2 cursor-default">
                                     <ScanEye className="w-[18px] h-[18px]" strokeWidth={2} />
                                     Vision
@@ -137,8 +137,8 @@ export function DesignSystem() {
 
                             {/* Active State */}
                             <div className="flex items-center gap-4 w-full justify-between px-8">
-                                <div className="text-xs text-[#555] w-12">Active</div>
-                                <button className="text-sm transition-all duration-300 text-[#e63946] font-bold flex items-center gap-2 cursor-default">
+                                <div className="text-xs text-text-muted w-12">Active</div>
+                                <button className="text-sm transition-all duration-300 text-[var(--animind-accent-text)] font-bold flex items-center gap-2 cursor-default">
                                     <ScanEye className="w-[18px] h-[18px]" strokeWidth={2} />
                                     Vision
                                 </button>

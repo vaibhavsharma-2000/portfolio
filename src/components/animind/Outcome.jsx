@@ -6,7 +6,7 @@ export function Outcome() {
         <Section className="bg-[#080808] border-t border-white/5">
             {/* Header Section - Full Width, Centered */}
             <div className="mb-16 text-center">
-                <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                <h2 className="text-[var(--animind-accent-text)] text-sm font-bold tracking-widest uppercase mb-4">
                     08 — Outcome & Retrospective
                 </h2>
                 <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
@@ -44,7 +44,7 @@ export function Outcome() {
                     <div>
                         <h4 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
                             Future Roadmap
-                            <Rocket className="w-5 h-5 text-[#e63946]" />
+                            <Rocket className="w-5 h-5 text-[var(--animind-accent-text)]" />
                         </h4>
                         <div className="bg-gradient-to-r from-[#121212] to-[#1a1a1a] p-6 rounded-lg border border-white/5 relative overflow-hidden group">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-[#e63946]/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2" />

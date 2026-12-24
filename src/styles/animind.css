@@ -4,6 +4,9 @@
 .animind-page {
     /* Font imports for the page */
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --animind-accent-text: #FF6B78;
+    --animind-accent-bg: #C92A37;
+    --animind-accent-bg-hover: #A81F2B;
 }
 
 /* Playfair Display for serif headings */

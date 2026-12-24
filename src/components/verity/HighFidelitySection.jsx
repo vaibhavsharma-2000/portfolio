@@ -36,7 +36,7 @@ export function HighFidelitySection() {
                     className="mb-20 text-center"
                 >
                     <h2 className="font-serif text-4xl md:text-6xl text-white mb-6">High Fidelity Designs.</h2>
-                    <p className="text-white/40 max-w-2xl mx-auto mb-10">
+                    <p className="text-text-muted max-w-2xl mx-auto mb-10">
                         A comprehensive design system applied across 8 distinct modules, ensuring consistency in data visualization and interaction patterns.
                     </p>
 

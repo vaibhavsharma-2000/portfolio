@@ -76,7 +76,7 @@ export function ProblemSection() {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
-                    className="text-white/40 text-lg max-w-2xl mb-20 leading-relaxed mx-auto"
+                    className="text-text-muted text-lg max-w-2xl mb-20 leading-relaxed mx-auto"
                 >
                     Based on real-world interviews with high-end designer clothing merchants — three critical blind spots emerged.
                 </motion.p>
@@ -110,7 +110,7 @@ export function ProblemSection() {
                                 <span className="font-mono text-5xl font-bold" style={{ color: insight.color }}>
                                     {insight.stat}
                                 </span>
-                                <p className="text-white/30 text-xs uppercase tracking-widest mt-1">{insight.statLabel}</p>
+                                <p className="text-text-muted text-xs uppercase tracking-widest mt-1">{insight.statLabel}</p>
                             </div>
 
                             <p className="text-white/50 text-sm leading-relaxed">{insight.description}</p>
@@ -125,14 +125,14 @@ export function ProblemSection() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                     >
-                        <p className="text-white/40 text-xs uppercase tracking-widest mb-3 font-bold">The True Cost of a Sale</p>
+                        <p className="text-text-muted text-xs uppercase tracking-widest mb-3 font-bold">The True Cost of a Sale</p>
                         <h3 className="font-serif text-3xl md:text-4xl mb-6 leading-tight">
                             Every sale hides a story of silent deductions.
                         </h3>
                         <p className="text-white/50 leading-relaxed text-base mb-6">
                             A merchant sees €10,000 in Shopify sales. What they <em>don't</em> see: after marketplace commissions, fraud returns, and gateway fees — their true pocket is barely €3,300.
                         </p>
-                        <p className="text-white/30 text-sm leading-relaxed">
+                        <p className="text-text-muted text-sm leading-relaxed">
                             VERITY makes this visible at a glance — before a merchant ever makes their next spending decision.
                         </p>
                     </motion.div>
@@ -144,7 +144,7 @@ export function ProblemSection() {
                         viewport={{ once: true }}
                         className="verity-card-dark p-8"
                     >
-                        <p className="text-xs text-white/30 uppercase tracking-widest font-bold mb-6">Net Profit Waterfall</p>
+                        <p className="text-xs text-text-muted uppercase tracking-widest font-bold mb-6">Net Profit Waterfall</p>
                         <div className="space-y-3">
                             {[
                                 { label: 'Gross Sales', value: '€100,000', pct: 100, color: '#27F59F', type: 'start' },
@@ -159,7 +159,7 @@ export function ProblemSection() {
                                         <div className="flex items-center gap-2">
                                             <span className="text-xs text-white/50">{row.label}</span>
                                             {row.alert && (
-                                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#7B61FF]/20 text-[#7B61FF] border border-[#7B61FF]/30 font-bold uppercase tracking-wide">
+                                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#7B61FF]/20 text-[var(--verity-accent-text)] border border-[#7B61FF]/30 font-bold uppercase tracking-wide">
                                                     AI Alert
                                                 </span>
                                             )}
@@ -187,11 +187,11 @@ export function ProblemSection() {
 
                         {/* AI annotation */}
                         <div className="mt-6 flex items-start gap-3 p-3 bg-[#7B61FF]/8 border border-[#7B61FF]/20 rounded-xl">
-                            <div className="w-5 h-5 rounded-full bg-[#7B61FF] flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="w-5 h-5 rounded-full bg-[var(--verity-accent-bg)] flex items-center justify-center shrink-0 mt-0.5">
                                 <span className="text-white text-[9px] font-bold">AI</span>
                             </div>
                             <p className="text-xs text-white/50 leading-relaxed">
-                                <span className="text-[#7B61FF] font-semibold">Insight: </span>
+                                <span className="text-[var(--verity-accent-text)] font-semibold">Insight: </span>
                                 Marketplace fees spiked 5% vs. last month due to category reclassification.
                             </p>
                         </div>

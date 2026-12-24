@@ -6,7 +6,7 @@ export function Research() {
     return (
         <Section className="relative bg-[#050505]">
             <div className="max-w-4xl mx-auto text-center mb-16">
-                <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                <h2 className="text-[var(--animind-accent-text)] text-sm font-bold tracking-widest uppercase mb-4">
                     02 — Research & Strategy
                 </h2>
                 <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">

@@ -54,8 +54,8 @@ export function AISearch() {
                     viewport={{ once: true }}
                     className="flex items-center gap-3 mb-6"
                 >
-                    <div className="w-8 h-[1px] bg-[#7B61FF]" />
-                    <span className="text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs">Intelligence Layer</span>
+                    <div className="w-8 h-[1px] bg-[var(--verity-accent-text)]" />
+                    <span className="text-[var(--verity-accent-text)] font-bold tracking-[0.3em] uppercase text-xs">Intelligence Layer</span>
                 </motion.div>
 
                 <motion.h2
@@ -72,7 +72,7 @@ export function AISearch() {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
-                    className="text-white/40 text-lg mb-16 leading-relaxed"
+                    className="text-text-muted text-lg mb-16 leading-relaxed"
                 >
                     A global command center that predicts intent. The search bar reveals AI-powered actions when focused, eliminating the need to navigate between dashboards.
                 </motion.p>
@@ -87,9 +87,9 @@ export function AISearch() {
                 >
                     {/* Context label */}
                     <div className="flex items-center justify-between mb-4">
-                        <p className="text-white/30 text-xs uppercase tracking-widest font-bold">↓ Try it: click the search bar</p>
-                        <div className="flex items-center gap-1.5 text-white/20 text-xs font-mono">
-                            <kbd className="px-2 py-0.5 rounded bg-white/5 border border-white/10">⌘K</kbd>
+                        <p className="text-text-muted text-xs uppercase tracking-widest font-bold">↓ Try it: click the search bar</p>
+                        <div className="flex items-center gap-1.5 text-text-muted text-xs font-mono">
+                            <kbd className="px-2 py-0.5 rounded bg-white/5 border border-border-control text-text-muted">⌘K</kbd>
                             <span>to focus</span>
                         </div>
                     </div>
@@ -100,7 +100,7 @@ export function AISearch() {
                             <Search
                                 size={18}
                                 className="transition-colors duration-300"
-                                style={{ color: isFocused ? '#7B61FF' : 'rgba(255,255,255,0.3)' }}
+                                style={{ color: isFocused ? 'var(--verity-accent-text)' : '#a3a3a3' }}
                             />
                         </div>
 
@@ -113,14 +113,15 @@ export function AISearch() {
                             onBlur={() => setIsFocused(false)}
                             onKeyDown={handleKeyDown}
                             placeholder="Ask Verity to analyze..."
-                            className={`w-full h-14 md:h-16 bg-[#1A1A1A] border pl-14 pr-20 text-white placeholder:text-white/25 focus:outline-none transition-all duration-300 font-mono text-base ${isFocused
-                                ? 'rounded-t-2xl rounded-b-none border-[#7B61FF]/50 border-b-transparent bg-[#1E1E1E]'
-                                : 'rounded-2xl border-white/8 hover:border-white/15'
+                            aria-label="Ask Verity AI to analyze"
+                            className={`w-full h-14 md:h-16 bg-[#1A1A1A] border pl-14 pr-20 text-white placeholder:text-text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--verity-accent-text)] transition-all duration-300 font-mono text-base ${isFocused
+                                ? 'rounded-t-2xl rounded-b-none border-[var(--verity-accent-text)] border-b-transparent bg-[#1E1E1E] ring-2 ring-[var(--verity-accent-text)]/60'
+                                : 'rounded-2xl border-border-control hover:border-white/70'
                                 }`}
                         />
 
                         <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none">
-                            <div className="px-2 py-1 rounded-lg bg-white/5 border border-white/8 text-[10px] text-white/30 font-mono">
+                            <div className="px-2 py-1 rounded-lg bg-white/5 border border-border-control text-[10px] text-text-muted font-mono">
                                 {isFocused ? 'ESC' : '⌘K'}
                             </div>
                         </div>
@@ -134,12 +135,12 @@ export function AISearch() {
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -4 }}
                                 transition={{ duration: 0.15 }}
-                                className="absolute left-0 right-0 top-full rounded-b-2xl border border-t-0 border-[#7B61FF]/50 bg-[#1E1E1E]/98 backdrop-blur-xl z-50 overflow-hidden shadow-2xl"
+                                className="absolute left-0 right-0 top-full rounded-b-2xl border border-t-0 border-[var(--verity-accent-text)] bg-[#1E1E1E]/98 backdrop-blur-xl z-50 overflow-hidden shadow-2xl"
                             >
                                 {/* Dropdown header */}
                                 <div className="px-5 pt-4 pb-2 flex items-center gap-2">
-                                    <Sparkles size={12} className="text-[#7B61FF]" />
-                                    <span className="text-[10px] text-white/30 uppercase tracking-[0.2em] font-bold">
+                                    <Sparkles size={12} className="text-[var(--verity-accent-text)]" />
+                                    <span className="text-[10px] text-text-muted uppercase tracking-[0.2em] font-bold">
                                         Try asking Verity AI
                                     </span>
                                 </div>
@@ -162,10 +163,10 @@ export function AISearch() {
                                             >
                                                 <suggestion.icon size={15} />
                                             </div>
-                                            <span className="text-sm text-white/50 group-hover/item:text-white transition-colors font-mono">
+                                            <span className="text-sm text-text-muted group-hover/item:text-white transition-colors font-mono">
                                                 {suggestion.label}
                                             </span>
-                                            <span className="ml-auto text-[10px] text-white/20 font-mono opacity-0 group-hover/item:opacity-100 transition-opacity">
+                                            <span className="ml-auto text-[10px] text-text-muted font-mono opacity-0 group-hover/item:opacity-100 transition-opacity">
                                                 Enter
                                             </span>
                                         </button>
@@ -173,16 +174,16 @@ export function AISearch() {
                                 </div>
 
                                 {/* Footer */}
-                                <div className="px-5 py-3 flex items-center justify-between border-t border-white/5 bg-white/[0.02]">
+                                <div className="px-5 py-3 flex items-center justify-between border-t border-white/10 bg-white/[0.02]">
                                     <div className="flex items-center gap-1.5">
                                         <div className="w-1.5 h-1.5 rounded-full bg-[#27F59F] animate-pulse" />
-                                        <span className="text-[10px] text-white/25 font-mono">
+                                        <span className="text-[10px] text-text-muted font-mono">
                                             Powered by Verity Intelligence
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-1.5">
-                                        <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] text-white/25 font-mono">Tab</kbd>
-                                        <span className="text-[9px] text-white/20">to navigate</span>
+                                        <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-border-control text-[9px] text-text-muted font-mono">Tab</kbd>
+                                        <span className="text-[9px] text-text-muted">to navigate</span>
                                     </div>
                                 </div>
                             </motion.div>
@@ -211,11 +212,11 @@ export function AISearch() {
                                     <div
                                         className="absolute inset-0 rounded-[12px] blur-[6px] opacity-0 group-hover:opacity-30 transition-opacity duration-500 bg-[#7B61FF]"
                                     />
-                                    {Icon && <Icon size={18} className="relative z-10 text-[#7B61FF]" />}
+                                    {Icon && <Icon size={18} className="relative z-10 text-[var(--verity-accent-text)]" />}
                                 </div>
 
                                 <h4 className="font-bold text-white/90 mb-2 text-sm uppercase tracking-[0.15em]">{item.title}</h4>
-                                <p className="text-white/40 text-xs leading-relaxed">{item.desc}</p>
+                                <p className="text-text-muted text-xs leading-relaxed">{item.desc}</p>
                             </div>
                         );
                     })}

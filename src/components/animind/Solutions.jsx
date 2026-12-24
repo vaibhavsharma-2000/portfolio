@@ -10,7 +10,7 @@ export function Solutions() {
     return (
         <Section className="bg-[#050505]">
             <div className="mb-20 text-center">
-                <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                <h2 className="text-[var(--animind-accent-text)] text-sm font-bold tracking-widest uppercase mb-4">
                     06 — Key Solutions
                 </h2>
                 <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
@@ -59,7 +59,7 @@ export function Solutions() {
                         <div className="text-center z-10">
                             <div className="w-12 h-12 bg-[#222] rounded-full mx-auto mb-3 border border-[#e63946] flex items-center justify-center relative">
                                 <div className="absolute inset-0 bg-[#e63946]/20 animate-pulse rounded-full" />
-                                <span className="relative text-[#e63946] font-bold text-xs">AI</span>
+                                <span className="relative text-[var(--animind-accent-text)] font-bold text-xs">AI</span>
                             </div>
                             <p className="text-[10px] text-[#b0b0b0] uppercase tracking-widest">2. Analyze</p>
                         </div>

@@ -33,7 +33,7 @@ export function Process() {
     return (
         <Section className="bg-[#080808] border-y border-white/5">
             <div className="text-center mb-16">
-                <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                <h2 className="text-[var(--animind-accent-text)] text-sm font-bold tracking-widest uppercase mb-4">
                     03 — The "Cyborg" Workflow
                 </h2>
                 <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
@@ -59,7 +59,7 @@ export function Process() {
                                 {step.icon}
                             </div>
                             <h4 className="text-lg font-bold text-white mb-1">{step.title}</h4>
-                            <div className="text-[#e63946] font-mono text-xs uppercase tracking-wide mb-2">
+                            <div className="text-[var(--animind-accent-text)] font-mono text-xs uppercase tracking-wide mb-2">
                                 {step.tool}
                             </div>
                             <p className="text-[#b0b0b0] text-sm font-light">

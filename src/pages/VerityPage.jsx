@@ -73,7 +73,7 @@ export default function VerityPage() {
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
+                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-border-control hover:bg-white/20 transition-colors"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
@@ -95,9 +95,9 @@ export default function VerityPage() {
                             viewport={{ once: true }}
                             className="flex items-center gap-3 mb-6 justify-center"
                         >
-                            <div className="w-8 h-[1px] bg-[#7B61FF]" />
-                            <span className="text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs">Phase 03 — Develop</span>
-                            <div className="w-8 h-[1px] bg-[#7B61FF]" />
+                            <div className="w-8 h-[1px] bg-[var(--verity-accent-text)]" />
+                            <span className="text-[var(--verity-accent-text)] font-bold tracking-[0.3em] uppercase text-xs">Phase 03 — Develop</span>
+                            <div className="w-8 h-[1px] bg-[var(--verity-accent-text)]" />
                         </motion.div>
                         <motion.h2
                             initial={{ opacity: 0, y: 30 }}
@@ -111,7 +111,7 @@ export default function VerityPage() {
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
-                            className="text-white/40 text-lg max-w-2xl leading-relaxed mx-auto"
+                            className="text-text-muted text-lg max-w-2xl leading-relaxed mx-auto"
                         >
                             From the executive dashboard to the logistics layer, every screen was built for clarity, speed, and quiet luxury.
                         </motion.p>
@@ -134,8 +134,8 @@ export default function VerityPage() {
             </article>
 
             {/* Footer strip */}
-            <div className="border-t border-white/5 py-12 px-8 md:px-20 text-center">
-                <p className="text-white/20 text-xs font-mono uppercase tracking-widest">
+            <div className="border-t border-white/10 py-12 px-8 md:px-20 text-center">
+                <p className="text-text-muted text-xs font-mono uppercase tracking-widest">
                     VERITY — Designed by Vaibhav Sharma · 2026
                 </p>
             </div>

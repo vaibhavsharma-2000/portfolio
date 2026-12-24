@@ -16,7 +16,7 @@ const steps = [
         title: "Design",
         description: "Crafting bespoke interfaces where human creativity meets algorithmic speed. AI powers my rapid explorations, giving me the freedom to perfect every pixel.",
         icon: Palette,
-        color: "#7B61FF",
+        color: "#9D88FF",
     },
     {
         number: "03",
@@ -62,7 +62,8 @@ const StepCard = ({ step, index }) => {
                 {/* Step number */}
                 <div className="relative z-10">
                     <span
-                        className="text-5xl md:text-6xl font-serif font-bold opacity-10 group-hover:opacity-20 transition-opacity duration-500 absolute -top-2 -left-1"
+                        aria-hidden="true"
+                        className="text-5xl md:text-6xl font-serif font-bold opacity-80 group-hover:opacity-100 transition-opacity duration-500 absolute -top-2 -left-1"
                         style={{ color: step.color }}
                     >
                         {step.number}
@@ -128,7 +129,7 @@ const AIProcess = () => {
                     viewport={{ once: true }}
                     transition={{ delay: 0.4 }}
                 >
-                    <p className="text-center text-[10px] uppercase tracking-[0.3em] text-white/30 font-bold mb-4">
+                    <p className="text-center text-[10px] uppercase tracking-[0.3em] text-text-muted font-bold mb-4">
                         Powered by
                     </p>
                     <Marquee items={aiTools} speed={25} separator="✦" />

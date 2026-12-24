@@ -28,7 +28,7 @@ export function ReflectionSection() {
                     </div>
 
                     <div className="space-y-4">
-                        <h4 className="text-xs font-bold uppercase tracking-widest text-white/30 mb-5">What I'd Explore Next</h4>
+                        <h4 className="text-xs font-bold uppercase tracking-widest text-text-muted mb-5">What I'd Explore Next</h4>
                         {[
                             { title: 'Diary Study with Merchants', desc: 'Two-week longitudinal study to validate daily usage patterns and uncover latent needs', color: '#27F59F', icon: BookOpen },
                             { title: 'Accessibility Audit', desc: 'WCAG 2.1 AA compliance pass covering contrast ratios, screen reader flows, and keyboard navigation', color: '#7B61FF', icon: Search },
@@ -47,7 +47,7 @@ export function ReflectionSection() {
                                     </div>
                                     <div>
                                         <p className="text-white/70 font-semibold text-sm">{next.title}</p>
-                                        <p className="text-white/35 text-xs mt-1">{next.desc}</p>
+                                        <p className="text-text-muted text-xs mt-1">{next.desc}</p>
                                     </div>
                                 </div>
                             );
@@ -65,13 +65,13 @@ export function ReflectionSection() {
                 >
                     <div className="text-center md:text-left">
                         <p className="font-serif text-2xl mb-1 text-white">Experience the interface</p>
-                        <p className="text-white/40 text-sm">Interactive prototype active on the live site</p>
+                        <p className="text-text-muted text-sm">Interactive prototype active on the live site</p>
                     </div>
                     <a
                         href="https://yang-dull-27767610.figma.site/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-3 px-8 py-4 bg-[#7B61FF] text-white font-bold rounded-full hover:bg-[#6848FF] transition-all duration-300 shadow-[0_4px_24px_rgba(123,97,255,0.4)] hover:shadow-[0_4px_40px_rgba(123,97,255,0.6)] whitespace-nowrap"
+                        className="inline-flex items-center gap-3 px-8 py-4 bg-[var(--verity-accent-bg)] text-white font-bold rounded-full hover:bg-[#5338D4] transition-all duration-300 shadow-[0_4px_24px_rgba(123,97,255,0.4)] hover:shadow-[0_4px_40px_rgba(123,97,255,0.6)] whitespace-nowrap"
                     >
                         Open live site
                         <span>↗</span>

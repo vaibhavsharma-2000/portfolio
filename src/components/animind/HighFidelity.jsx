@@ -21,7 +21,7 @@ export function HighFidelity() {
         <Section className="bg-[#050505]">
             {/* Header Section - Moved out and centered */}
             <div className="mb-20 text-center">
-                <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                <h2 className="text-[var(--animind-accent-text)] text-sm font-bold tracking-widest uppercase mb-4">
                     07 — High-Fidelity Prototyping
                 </h2>
                 <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
@@ -65,7 +65,7 @@ export function HighFidelity() {
                         </div>
 
                         <div className="bg-[#121212] p-6 rounded-lg border border-white/10">
-                            <h4 className="text-[#e63946] font-bold text-sm uppercase tracking-widest mb-2">The Result</h4>
+                            <h4 className="text-[var(--animind-accent-text)] font-bold text-sm uppercase tracking-widest mb-2">The Result</h4>
                             <p className="text-white/90 font-light text-sm italic mb-4">
                                 "A fully responsive, deployed application that functions exactly as designed—proving that Vibe Coding is a powerful, viable pathway for designers to build the products they envision without relying solely on developer handoffs."
                             </p>
@@ -75,7 +75,7 @@ export function HighFidelity() {
                                     href="https://animind-v2.vercel.app"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-2 text-[#e63946] text-sm font-bold uppercase tracking-widest hover:text-[#ff4d6d] transition-colors group w-fit"
+                                    className="flex items-center gap-2 text-[var(--animind-accent-text)] text-sm font-bold uppercase tracking-widest hover:text-white transition-colors group w-fit"
                                 >
                                     Check out the live site
                                     <ExternalLink className="w-4 h-4 transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />

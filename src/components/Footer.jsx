@@ -47,7 +47,7 @@ const Footer = () => {
                             Let's build <br /> <span className="text-brand">something together.</span>
                         </motion.h3>
 
-                        <p className="text-white/40 text-sm md:text-base mb-8 max-w-md leading-relaxed font-sans">
+                        <p className="text-text-muted text-sm md:text-base mb-8 max-w-md leading-relaxed font-sans">
                             From concept to deployed website in days, not months. Whether you need a full redesign, a new product, or a rapid prototype.
                         </p>
 
@@ -73,7 +73,7 @@ const Footer = () => {
                         {/* Email */}
                         <a
                             href="mailto:vb.vaibhav99@gmail.com"
-                            className="text-base md:text-lg font-sans text-neutral-500 hover:text-brand transition-colors flex items-center gap-3"
+                            className="text-base md:text-lg font-sans text-text-muted hover:text-brand transition-colors flex items-center gap-3"
                             aria-label="Send email to vb.vaibhav99@gmail.com"
                         >
                             <Mail size={18} aria-hidden="true" /> vb.vaibhav99@gmail.com
@@ -85,7 +85,7 @@ const Footer = () => {
                         {/* Logo with tooltip */}
                         <div className="mb-4 md:mb-0">
                             <button
-                                className="relative group cursor-help text-left outline-none"
+                                className="relative group cursor-help text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand rounded-[4px]"
                                 onClick={() => setTooltipOpen(!tooltipOpen)}
                                 onBlur={() => setTooltipOpen(false)}
                             >
@@ -94,7 +94,7 @@ const Footer = () => {
                                     whileInView={{ opacity: 1, scale: 1 }}
                                     src={siteLogo}
                                     alt="Vaibhav Sharma Logo"
-                                    className="w-16 h-16 rounded-[4px] object-cover border border-white/10 transition-colors duration-300 group-hover:border-white/20 group-focus:border-white/20"
+                                    className="w-16 h-16 rounded-[4px] object-cover border border-border-control transition-colors duration-300 group-hover:border-white group-focus-visible:border-brand"
                                 />
 
                                 {/* Tooltip — BELOW on mobile, LEFT on desktop */}
@@ -115,7 +115,7 @@ const Footer = () => {
                                         <p className="text-white/70 text-xs leading-relaxed font-sans">
                                             A synthesis of neural pathways and digital circuits—representing the intersection where human psychology meets front-end architecture.
                                             <br /><br />
-                                            <span className="italic text-white/40">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
+                                            <span className="italic text-text-muted">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
                                         </p>
                                     </div>
                                 </div>
@@ -136,7 +136,7 @@ const Footer = () => {
                                         <p className="text-white/70 text-xs leading-relaxed font-sans">
                                             A synthesis of neural pathways and digital circuits—representing the intersection where human psychology meets front-end architecture.
                                             <br /><br />
-                                            <span className="italic text-white/40">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
+                                            <span className="italic text-text-muted">...and definitely not just my initials 'V' and 'S' layered on top of each other.</span>
                                         </p>
                                     </div>
                                 </div>
@@ -151,18 +151,18 @@ const Footer = () => {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         whileHover={{ y: -5, scale: 1.1 }}
-                                        className="w-14 h-14 rounded-full bg-white/5 border border-white/10 text-white hover:text-brand hover:border-brand/50 transition-all flex items-center justify-center p-0"
+                                        className="w-14 h-14 rounded-full bg-white/5 border border-border-control text-white hover:text-brand hover:border-brand focus-visible:border-brand transition-all flex items-center justify-center p-0"
                                         aria-label={`Visit ${social.label} profile`}
                                         title={`${social.label} profile`}
                                     >
                                         <span aria-hidden="true">{social.icon}</span>
                                     </motion.a>
-                                    <span className="text-xs text-neutral-500 font-sans tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -translate-y-1 group-hover:translate-y-0" aria-hidden="true">{social.label}</span>
+                                    <span className="text-xs text-text-muted font-sans tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform -translate-y-1 group-hover:translate-y-0" aria-hidden="true">{social.label}</span>
                                 </div>
                             ))}
                         </div>
                         <div className="text-right">
-                            <p className="text-neutral-500 font-sans uppercase tracking-widest text-xs mb-2">Location</p>
+                            <p className="text-text-muted font-sans uppercase tracking-widest text-xs mb-2">Location</p>
                             <p className="text-white font-sans font-medium flex items-center gap-2 justify-end">
                                 <MapPin size={16} className="text-brand" /> Göppingen, Germany
                             </p>
@@ -171,7 +171,7 @@ const Footer = () => {
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-32 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-neutral-600 text-[10px] uppercase tracking-[0.2em] font-sans">
+                <div className="mt-32 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-text-muted text-[10px] uppercase tracking-[0.2em] font-sans">
                     <p>© 2026 Vaibhav Sharma — All Rights Reserved </p>
                     <p>Designed on Figma & Coded with React and Tailwind CSS</p>
                 </div>

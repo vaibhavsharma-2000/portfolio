@@ -10,6 +10,7 @@
   --tv-blue-mid: #2A35CC;
   --tv-blue-glow: rgba(67, 97, 238, 0.18);
   --tv-blue-subtle: rgba(67, 97, 238, 0.07);
+  --tv-border-control: var(--color-border-control, #737373);
 }
 
 /* Selection color */

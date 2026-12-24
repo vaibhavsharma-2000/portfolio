@@ -48,7 +48,7 @@ function StatCard({ value, label, sub, suffix, delay }) {
 
             {/* Foreground number */}
             <div
-                className="stat-num relative z-10 text-7xl md:text-8xl lg:text-9xl font-black text-[#4361EE] leading-none"
+                className="stat-num relative z-10 text-7xl md:text-8xl lg:text-9xl font-black text-[var(--tv-blue-light)] leading-none"
                 style={{ fontVariantNumeric: 'tabular-nums' }}
             >
                 {count}{suffix}
@@ -57,7 +57,7 @@ function StatCard({ value, label, sub, suffix, delay }) {
             {/* Labels */}
             <div className="relative z-10 mt-6 md:mt-8">
                 <p className="text-white text-sm md:text-base font-bold tracking-widest uppercase">{label}</p>
-                <p className="text-white/40 text-xs md:text-sm tracking-widest uppercase mt-1.5">{sub}</p>
+                <p className="text-text-muted text-xs md:text-sm tracking-widest uppercase mt-1.5">{sub}</p>
             </div>
 
             {/* Bottom accent line */}
@@ -78,8 +78,8 @@ export function BriefSection() {
                     viewport={{ once: true }}
                     className="flex items-center gap-3 mb-14"
                 >
-                    <div className="section-line w-8 h-[1px] bg-[#4361EE]" />
-                    <span className="text-[#4361EE] font-bold tracking-[0.3em] uppercase text-xs">The Brief</span>
+                    <div className="section-line w-8 h-[1px] bg-[var(--tv-blue-light)]" />
+                    <span className="text-[var(--tv-blue-light)] font-bold tracking-[0.3em] uppercase text-xs">The Brief</span>
                 </motion.div>
 
                 {/* Pull Quote */}
@@ -92,7 +92,7 @@ export function BriefSection() {
                 >
                     <p className="font-serif text-3xl md:text-5xl lg:text-6xl leading-tight text-white/90">
                         Bridging rigorous qualitative research with{' '}
-                        <span className="text-[#4361EE]">scalable AI operations</span>.
+                        <span className="text-[var(--tv-blue-light)]">scalable AI operations</span>.
                     </p>
                 </motion.div>
 

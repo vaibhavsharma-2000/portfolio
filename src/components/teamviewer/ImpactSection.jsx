@@ -34,8 +34,8 @@ export function ImpactSection() {
                     viewport={{ once: true }}
                     className="flex items-center gap-3 mb-6"
                 >
-                    <div className="section-line w-8 h-[1px] bg-[#4361EE]" />
-                    <span className="text-[#4361EE] font-bold tracking-[0.3em] uppercase text-xs">Overall Impact</span>
+                    <div className="section-line w-8 h-[1px] bg-[var(--tv-blue-light)]" />
+                    <span className="text-[var(--tv-blue-light)] font-bold tracking-[0.3em] uppercase text-xs">Overall Impact</span>
                 </motion.div>
 
                 <motion.h2
@@ -68,7 +68,7 @@ export function ImpactSection() {
                             <div className="relative z-10">
                                 <span className="text-3xl mb-4 block">{item.icon}</span>
                                 <h3 className="text-lg font-bold text-white mb-2">{item.headline}</h3>
-                                <p className="text-white/45 text-sm leading-relaxed">{item.detail}</p>
+                                <p className="text-text-muted text-sm leading-relaxed">{item.detail}</p>
                             </div>
                         </motion.div>
                     ))}

@@ -79,7 +79,7 @@ export function Hero() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
-                        className="inline-block text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs mb-6 border border-[#7B61FF]/30 px-4 py-1.5 rounded-full bg-[#7B61FF]/5"
+                        className="inline-block text-[var(--verity-accent-text)] font-bold tracking-[0.3em] uppercase text-xs mb-6 border border-[var(--verity-accent-text)]/50 px-4 py-1.5 rounded-full bg-[#7B61FF]/5"
                     >
                         SaaS Dashboard Design
                     </motion.span>
@@ -108,7 +108,7 @@ export function Hero() {
                             }}
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
-                            className="inline-flex items-center gap-2 px-6 py-3 bg-[#7B61FF] text-white font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_0_20px_rgba(123,97,255,0.35)] hover:shadow-[0_0_32px_rgba(123,97,255,0.55)] transition-shadow"
+                            className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--verity-accent-bg)] text-white font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_0_20px_rgba(101,73,232,0.35)] hover:shadow-[0_0_32px_rgba(101,73,232,0.55)] transition-shadow"
                         >
                             <Play className="w-3 h-3 fill-white" />
                             Try Interactive Prototype
@@ -120,7 +120,7 @@ export function Hero() {
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
-                            className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 text-white font-bold uppercase tracking-widest text-xs rounded-full hover:bg-white/10 hover:border-white/20 transition-all"
+                            className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-border-control text-white font-bold uppercase tracking-widest text-xs rounded-full hover:bg-white/10 hover:border-white/70 transition-all"
                         >
                             <ExternalLink className="w-3 h-3 text-white" />
                             Visit Live Website
@@ -166,7 +166,7 @@ export function Hero() {
                     {/* Browser chrome */}
                     <div className="rounded-[20px] overflow-hidden border border-white/10 shadow-[0_40px_100px_rgba(0,0,0,0.6)]">
                         {/* Top bar */}
-                        <div className="flex items-center gap-2 px-5 py-3.5 bg-[#1a1a1a] border-b border-white/8">
+                        <div className="flex items-center gap-2 px-5 py-3.5 bg-[#1a1a1a] border-b border-border-control">
                             <div className="flex gap-1.5">
                                 <div className="w-3 h-3 rounded-full bg-[#FF4D4D]/70" />
                                 <div className="w-3 h-3 rounded-full bg-[#F59E0B]/70" />
@@ -174,13 +174,13 @@ export function Hero() {
                             </div>
                             <div className="flex-1 mx-4 bg-black/30 rounded-lg px-4 py-1.5 flex items-center gap-2">
                                 <div className="w-2 h-2 rounded-full bg-[#27F59F]" />
-                                <span className="text-white/30 text-xs">yang-dull-27767610.figma.site</span>
+                                <span className="text-text-muted text-xs">yang-dull-27767610.figma.site</span>
                             </div>
                             <a
                                 href={FIGMA_SITE}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 text-white/30 hover:text-white/70 transition-colors text-xs"
+                                className="flex items-center gap-1.5 text-text-muted hover:text-white transition-colors text-xs"
                             >
                                 <ExternalLink size={12} />
                                 Open
@@ -199,19 +199,19 @@ export function Hero() {
                                     <div className="absolute inset-0 bg-[#7B61FF]/4" />
 
                                     <span className="relative text-5xl">✦</span>
-                                    <p className="relative text-white/40 text-sm uppercase tracking-widest">
+                                    <p className="relative text-text-muted text-sm uppercase tracking-widest">
                                         Interactive Prototype
                                     </p>
                                     <motion.button
                                         onClick={() => setProtoOpen(true)}
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="relative inline-flex items-center gap-2 px-7 py-3.5 bg-[#7B61FF] text-white font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_0_24px_rgba(123,97,255,0.4)] hover:shadow-[0_0_40px_rgba(123,97,255,0.6)] transition-shadow"
+                                        className="relative inline-flex items-center gap-2 px-7 py-3.5 bg-[var(--verity-accent-bg)] text-white font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_0_24px_rgba(101,73,232,0.4)] hover:shadow-[0_0_40px_rgba(101,73,232,0.6)] transition-shadow"
                                     >
                                         <Play className="w-3 h-3 fill-white" />
                                         Launch Site
                                     </motion.button>
-                                    <p className="relative text-white/20 text-[10px] uppercase tracking-widest">
+                                    <p className="relative text-text-muted text-[10px] uppercase tracking-widest">
                                         Loads an embedded Figma site
                                     </p>
                                 </motion.div>
@@ -247,7 +247,7 @@ export function Hero() {
                         </div>
                     </div>
 
-                    <p className="text-center text-white/20 text-xs uppercase tracking-widest mt-4">
+                    <p className="text-center text-text-muted text-xs uppercase tracking-widest mt-4">
                         {protoOpen
                             ? 'Interact directly above — or close to continue reading'
                             : 'Click Launch Site to interact with the full prototype'}

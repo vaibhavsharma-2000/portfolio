@@ -84,7 +84,7 @@ const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
                         <h3 className="text-2xl font-bold text-white mb-2 font-['SF_Pro_Display',sans-serif]">
                             {title}
                         </h3>
-                        <p className="text-neutral-500 text-sm font-['SF_Pro_Text',sans-serif] leading-relaxed">
+                        <p className="text-text-muted text-sm font-['SF_Pro_Text',sans-serif] leading-relaxed">
                             {subtitle}
                         </p>
                     </div>

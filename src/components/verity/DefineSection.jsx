@@ -20,7 +20,7 @@ const jobs = [
     {
         number: '03',
         domain: 'Relations',
-        color: '#7B61FF',
+        color: '#9D88FF',
         situation: "When a VIP customer's birthday or anniversary is approaching,",
         motivation: 'I want to be proactively alerted with a one-click offer trigger,',
         outcome: 'so I can retain high-value clients through personal moments, not generic email blasts.',
@@ -57,7 +57,7 @@ export function DefineSection() {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
-                    className="text-white/40 text-lg max-w-2xl mb-24 leading-relaxed mx-auto"
+                    className="text-text-muted text-lg max-w-2xl mb-24 leading-relaxed mx-auto"
                 >
                     From interviews with luxury merchants, three recurring frustrations emerged. Each became a design brief.
                 </motion.p>
@@ -76,8 +76,9 @@ export function DefineSection() {
                             {/* Left: Number + Domain tag */}
                             <div className="md:col-span-2 flex md:flex-col items-center md:items-start gap-4 md:gap-3 md:pt-1">
                                 <span
+                                    aria-hidden="true"
                                     className="text-5xl font-serif font-bold leading-none"
-                                    style={{ color: `${job.color}50` }}
+                                    style={{ color: `${job.color}CC` }}
                                 >
                                     {job.number}
                                 </span>

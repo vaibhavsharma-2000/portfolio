@@ -14,7 +14,7 @@ export function ProblemSpace() {
                         viewport={{ once: true }}
                         className="sticky top-32"
                     >
-                        <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                        <h2 className="text-[var(--animind-accent-text)] text-sm font-bold tracking-widest uppercase mb-4">
                             01 — The Problem Space
                         </h2>
                         <h3 className="text-4xl md:text-5xl font-bold text-white leading-tight mb-8">
@@ -29,7 +29,7 @@ export function ProblemSpace() {
                 {/* Content Cards */}
                 <div className="md:col-span-7 space-y-8">
                     <ProblemCard
-                        icon={<Globe className="w-6 h-6 text-[#e63946]" />}
+                        icon={<Globe className="w-6 h-6 text-[var(--animind-accent-text)]" />}
                         title="The Platform Bias"
                         description="Streaming algorithms are designed to keep you inside their app. Netflix won't recommend a Crunchyroll exclusive, creating a 'Walled Garden.' Users need an unbiased, platform-agnostic guide that recommends the best content regardless of who owns the license."
                     />
@@ -41,7 +41,7 @@ export function ProblemSpace() {
                     />
 
                     <ProblemCard
-                        icon={<Instagram className="w-6 h-6 text-[#e63946]" />}
+                        icon={<Instagram className="w-6 h-6 text-[var(--animind-accent-text)]" />}
                         title="The 'Instagram Reel' Gap"
                         description="Social media feeds users striking anime clips without context. Users find an art style they love but lack the vocabulary to search for it, leading to a discovery dead end."
                     />

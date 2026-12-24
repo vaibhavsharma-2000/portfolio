@@ -9,6 +9,14 @@
 
   --color-brand: #ffc107;
   --color-dark: #0a0a0a;
+  --color-text-muted: #a3a3a3;
+  --color-border-control: #737373;
+  --color-border-control-elevated: #767676;
+}
+
+:where(a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }
 
 html {

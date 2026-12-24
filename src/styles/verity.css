@@ -4,15 +4,21 @@
 
 .verity-page {
   --verity-accent: #7B61FF;
+  --verity-accent-bg: #6549E8;
+  --verity-accent-text: #9D88FF;
   --verity-green: #27F59F;
   --verity-red: #FF4D4D;
   --verity-amber: #F59E0B;
+  --verity-light-success: #0D7A5F;
+  --verity-light-alert: #C53030;
+  --verity-light-muted: #595959;
+  --verity-light-border: #767676;
 }
 
-/* Glass card — dark */
+/* Glass card — dark (opaque fallback surface preserves contrast if blur is unavailable) */
 .verity-card-dark {
-  background: rgba(26, 26, 26, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(26, 26, 26, 0.92);
+  border: 1px solid var(--color-border-control, #737373);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-radius: 24px;
@@ -21,7 +27,7 @@
 /* Soft card — light preview */
 .verity-card-light {
   background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--verity-light-border, #767676);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
   border-radius: 24px;
 }

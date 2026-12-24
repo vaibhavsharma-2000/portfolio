@@ -9,14 +9,14 @@ export function Footer() {
 
                     <div className="text-center md:text-left">
                         <h2 className="text-2xl font-black text-white tracking-tighter mb-2">ANIMIND</h2>
-                        <p className="text-[#555] text-sm">© 2026. Designed & Built by Vaibhav Sharma.</p>
+                        <p className="text-text-muted text-sm">© 2026. Designed & Built by Vaibhav Sharma.</p>
                     </div>
 
                     <div className="flex flex-col md:flex-row gap-6 items-center">
-                        <a href="https://animind-v2.vercel.app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-[#e63946] hover:bg-[#ff4d6d] text-white font-bold uppercase tracking-widest text-sm rounded-full transition-colors">
+                        <a href="https://animind-v2.vercel.app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-[var(--animind-accent-bg)] hover:bg-[var(--animind-accent-bg-hover)] text-white font-bold uppercase tracking-widest text-sm rounded-full transition-colors">
                             View Live Project <ExternalLink className="w-4 h-4" />
                         </a>
-                        <a href="https://github.com/vaibhavsharma-2000/animind" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-widest text-sm rounded-full transition-colors border border-white/10">
+                        <a href="https://github.com/vaibhavsharma-2000/animind" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-widest text-sm rounded-full transition-colors border border-border-control">
                             View GitHub <Github className="w-4 h-4" />
                         </a>
                     </div>

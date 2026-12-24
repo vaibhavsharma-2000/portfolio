@@ -150,7 +150,7 @@ const ExperienceCard = ({ exp }) => {
             <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-4">
                     <p className="font-mono text-xs md:text-sm uppercase tracking-widest flex items-center gap-2 transition-colors duration-500"
-                        style={{ color: isInView ? config.accent : '#71717A' }}>
+                        style={{ color: isInView ? config.accent : '#a3a3a3' }}>
                         {isInView && <motion.span
                             layoutId={`dot-${exp.id}`}
                             className="w-2 h-2 rounded-full bg-primary animate-pulse"
@@ -167,29 +167,29 @@ const ExperienceCard = ({ exp }) => {
                     </span>
                 </div>
 
-                <h3 className={`font-serif text-xl md:text-3xl font-medium mb-2 tracking-tight transition-colors duration-500 ${isInView ? 'text-white' : 'text-neutral-600'
+                <h3 className={`font-serif text-xl md:text-3xl font-medium mb-2 tracking-tight transition-colors duration-500 ${isInView ? 'text-white' : 'text-text-muted'
                     }`}>
                     {exp.role}
                 </h3>
-                <h4 className={`text-sm md:text-base mb-6 font-sans font-normal transition-colors duration-500 ${isInView ? 'text-neutral-400' : 'text-neutral-700'
+                <h4 className={`text-sm md:text-base mb-6 font-sans font-normal transition-colors duration-500 ${isInView ? 'text-neutral-300' : 'text-text-muted'
                     }`}>
-                    {exp.org}{exp.location && <span className="text-neutral-500 ml-1"> · {exp.location}</span>}{exp.context && <span className="text-neutral-500 ml-1">· {exp.context}</span>}
+                    {exp.org}{exp.location && <span className="text-text-muted ml-1"> · {exp.location}</span>}{exp.context && <span className="text-text-muted ml-1">· {exp.context}</span>}
                 </h4>
 
-                <div className={`space-y-4 mb-8 max-w-2xl transition-all duration-700 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-30 translate-y-2'}`}>
+                <div className={`space-y-4 mb-8 max-w-2xl transition-all duration-700 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-80 translate-y-2'}`}>
                     {exp.highlights.map((point, i) => (
-                        <p key={i} className="text-neutral-400 text-sm md:text-lg leading-relaxed flex items-start gap-4">
-                            <span className="mt-2.5 w-1.5 h-1.5 rounded-full flex-shrink-0 transition-colors duration-500" style={{ background: isInView ? config.accent : '#404040' }} />
+                        <p key={i} className="text-text-muted text-sm md:text-lg leading-relaxed flex items-start gap-4">
+                            <span className="mt-2.5 w-1.5 h-1.5 rounded-full flex-shrink-0 transition-colors duration-500" style={{ background: isInView ? config.accent : '#737373' }} />
                             {point}
                         </p>
                     ))}
                 </div>
 
-                <div className={`flex flex-wrap gap-2 transition-all duration-700 ${isInView ? 'opacity-100' : 'opacity-20'}`}>
+                <div className={`flex flex-wrap gap-2 transition-all duration-700 ${isInView ? 'opacity-100' : 'opacity-80'}`}>
                     {exp.tags.map((tag, i) => (
                         <span
                             key={i}
-                            className="px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[10px] md:text-xs text-neutral-400 font-mono hover:border-primary/50 transition-colors"
+                            className="px-4 py-1.5 bg-white/5 border border-border-control rounded-full text-[10px] md:text-xs text-text-muted font-mono hover:border-brand transition-colors"
                         >
                             {tag}
                         </span>
@@ -233,7 +233,7 @@ const Journey = () => {
                         <div className="md:sticky md:top-48 space-y-16">
                             {/* Filter Nav */}
                             <div className="space-y-6">
-                                <p className="hidden md:block text-[10px] font-mono text-neutral-600 uppercase tracking-[0.2em] mb-4">
+                                <p className="hidden md:block text-[10px] font-mono text-text-muted uppercase tracking-[0.2em] mb-4">
                                     Navigation / Filters
                                 </p>
                                 <nav className="flex md:flex-col gap-2 overflow-x-auto pb-4 md:pb-0 scrollbar-hide -mx-6 px-6 md:mx-0 md:px-0">
@@ -244,9 +244,9 @@ const Journey = () => {
                                                 setFilter(f);
                                                 setActiveIndex(0);
                                             }}
-                                            className={`group relative flex items-center px-4 md:px-5 py-2.5 md:py-3 rounded-full text-left font-mono text-[10px] md:text-xs tracking-widest uppercase transition-all duration-500 whitespace-nowrap ${filter === f
-                                                ? 'text-white'
-                                                : 'text-neutral-500 hover:text-neutral-200'
+                                            className={`group relative flex items-center px-4 md:px-5 py-2.5 md:py-3 rounded-full text-left font-mono text-[10px] md:text-xs tracking-widest uppercase transition-all duration-500 whitespace-nowrap border ${filter === f
+                                                ? 'text-white border-border-control-elevated'
+                                                : 'text-text-muted border-border-control hover:text-white hover:border-white/70'
                                                 }`}
                                         >
                                             <span className="relative z-10 transition-colors duration-500">
@@ -255,7 +255,7 @@ const Journey = () => {
                                             {filter === f && (
                                                 <motion.div
                                                     layoutId="filter-pill"
-                                                    className="absolute inset-0 bg-white/10 rounded-full border border-white/10"
+                                                    className="absolute inset-0 bg-white/10 rounded-full border border-border-control-elevated"
                                                     transition={{ type: "spring", stiffness: 350, damping: 30 }}
                                                 />
                                             )}
@@ -279,7 +279,7 @@ const Journey = () => {
                                         <button
                                             key={`dot-${exp.id}`}
                                             onClick={() => scrollToCard(exp.id)}
-                                            className="group relative cursor-pointer outline-none"
+                                            className="group relative cursor-pointer rounded-full"
                                             aria-label={`Scroll to ${exp.role}`}
                                         >
                                             <motion.div
@@ -287,7 +287,7 @@ const Journey = () => {
                                                     scale: activeIndex === idx ? 1.4 : 1,
                                                     backgroundColor: activeIndex === idx 
                                                         ? (exp.type === 'work' ? '#ffc107' : '#38bdf8')
-                                                        : '#262626'
+                                                        : '#737373'
                                                 }}
                                                 className={`w-3.5 h-3.5 rounded-full border-[3px] border-[#0a0a0a] shadow-xl transition-colors duration-500`}
                                             />
@@ -320,7 +320,7 @@ const Journey = () => {
                                     <motion.p
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
-                                        className="text-neutral-500 font-mono text-center pt-20"
+                                        className="text-text-muted font-mono text-center pt-20"
                                     >
                                         No recent items found in this category.
                                     </motion.p>

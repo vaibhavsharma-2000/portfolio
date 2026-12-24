@@ -79,7 +79,7 @@ export default function TeamViewerPage() {
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
+                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-border-control hover:bg-white/20 transition-colors"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>

@@ -275,7 +275,7 @@ function ProjectBody({ project, onImageClick }) {
             {/* Flow Diagram */}
             {project.flowNodes && (
                 <div className="mt-8 mb-12">
-                    <p className="text-white/30 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-5">Pipeline Architecture</p>
+                    <p className="text-text-muted text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-5">Pipeline Architecture</p>
                     <div className="bg-[#06040f] rounded-3xl border border-white/5 px-6 py-4 overflow-x-auto shadow-2xl">
                         <HorizFlow nodes={project.flowNodes} />
                     </div>
@@ -283,7 +283,7 @@ function ProjectBody({ project, onImageClick }) {
             )}
             {project.useKnowledgeDiagram && (
                 <div className="mt-8 mb-12">
-                    <p className="text-white/30 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-5">System Architecture</p>
+                    <p className="text-text-muted text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-5">System Architecture</p>
                     <div className="bg-[#06040f] rounded-3xl border border-white/5 px-6 py-6 shadow-2xl">
                         <KnowledgeAgentDiagram />
                     </div>
@@ -292,7 +292,7 @@ function ProjectBody({ project, onImageClick }) {
 
             {/* Steps */}
             <div>
-                <p className="text-white/30 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-8">Strategy & Execution</p>
+                <p className="text-text-muted text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-8">Strategy & Execution</p>
                 <div className="space-y-12 relative">
                     {/* Vertical timeline line */}
                     <div className="absolute left-[20px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#4361EE]/40 via-[#4361EE]/20 to-transparent" />
@@ -345,7 +345,7 @@ function ProjectBody({ project, onImageClick }) {
             {/* Heuristic failures */}
             {project.heuristicFailures && (
                 <div>
-                    <p className="text-white/30 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-6">Top Heuristic Failures</p>
+                    <p className="text-text-muted text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-6">Top Heuristic Failures</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {project.heuristicFailures.map((f, i) => (
                             <div key={i} className="flex items-center gap-4 px-5 py-4 bg-white/[0.04] rounded-2xl border border-white/5 shadow-md">
@@ -409,7 +409,7 @@ function ProjectBody({ project, onImageClick }) {
 
             {/* Impact */}
             <div className="pt-8">
-                <p className="text-white/30 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-6">The Impact</p>
+                <p className="text-text-muted text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-6">The Impact</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     {project.impact.map((item, i) => (
                         <motion.div
@@ -418,11 +418,11 @@ function ProjectBody({ project, onImageClick }) {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.08 }}
-                            className="stat-card-glow p-6 md:p-8 bg-white/[0.04] rounded-3xl border border-white/5 shadow-xl"
+                            className="stat-card-glow p-6 md:p-8 bg-white/[0.04] rounded-3xl border border-white/10 shadow-xl"
                         >
                             <span className="text-3xl lg:text-4xl mb-4 block opacity-90">{item.icon}</span>
                             <p className="text-white font-semibold text-base lg:text-lg mb-2">{item.headline}</p>
-                            <p className="text-white/45 text-sm leading-relaxed">{item.detail}</p>
+                            <p className="text-text-muted text-sm leading-relaxed">{item.detail}</p>
                         </motion.div>
                     ))}
                 </div>
@@ -465,8 +465,8 @@ export function ProjectShowcase() {
                     viewport={{ once: true }}
                     className="flex items-center gap-3 mb-8"
                 >
-                    <div className="section-line w-8 h-[1px] bg-[#4361EE]" />
-                    <span className="text-[#4361EE] font-bold tracking-[0.3em] uppercase text-xs">Key Initiatives & Projects</span>
+                    <div className="section-line w-8 h-[1px] bg-[var(--tv-blue-light)]" />
+                    <span className="text-[var(--tv-blue-light)] font-bold tracking-[0.3em] uppercase text-xs">Key Initiatives & Projects</span>
                 </motion.div>
 
                 <motion.h2
@@ -491,25 +491,25 @@ export function ProjectShowcase() {
                                     onClick={() => toggleOpen(i)}
                                     className={`w-full flex items-center gap-5 md:gap-8 p-6 md:p-8 rounded-[2rem] text-left group transition-all duration-300 border ${
                                         isOpen 
-                                            ? 'bg-[#4361EE]/10 border-[#4361EE]/40 shadow-[0_0_30px_rgba(67,97,238,0.15)]' 
-                                            : 'bg-[#111111] border-white/10 hover:border-white/20 hover:bg-[#161616]'
+                                            ? 'bg-[#4361EE]/10 border-[var(--tv-blue-light)] shadow-[0_0_30px_rgba(67,97,238,0.15)]' 
+                                            : 'bg-[#111111] border-border-control hover:border-white/70 hover:bg-[#161616]'
                                     }`}
                                     aria-expanded={isOpen}
                                 >
                                     {/* Big ghost number */}
                                     <span
                                         className="font-black text-4xl md:text-6xl tabular-nums shrink-0 transition-colors duration-300"
-                                        style={{ color: isOpen ? '#4361EE' : 'rgba(255,255,255,0.1)' }}
+                                        style={{ color: isOpen ? 'var(--tv-blue-light)' : '#737373' }}
                                     >
                                         {project.num}
                                     </span>
 
                                     {/* Title + tags */}
                                     <div className="flex-1 min-w-0">
-                                        <h3 className={`font-serif text-xl md:text-3xl lg:text-4xl leading-tight transition-colors duration-300 ${isOpen ? 'text-white' : 'text-white/70 group-hover:text-white/90'}`}>
+                                        <h3 className={`font-serif text-xl md:text-3xl lg:text-4xl leading-tight transition-colors duration-300 ${isOpen ? 'text-white' : 'text-white/85 group-hover:text-white'}`}>
                                             {project.title}
                                         </h3>
-                                        <p className="text-white/40 text-sm md:text-base mt-2 leading-relaxed">
+                                        <p className="text-text-muted text-sm md:text-base mt-2 leading-relaxed">
                                             {project.teaser}
                                         </p>
 
@@ -524,7 +524,7 @@ export function ProjectShowcase() {
                                                     className="flex flex-wrap gap-2.5 mt-4 overflow-hidden"
                                                 >
                                                     {project.skills.map((s, si) => (
-                                                        <span key={si} className="px-3 py-1.5 text-[11px] md:text-xs font-medium text-white/45 border border-white/10 rounded-full bg-white/[0.04]">
+                                                        <span key={si} className="px-3 py-1.5 text-[11px] md:text-xs font-medium text-text-muted border border-border-control rounded-full bg-white/[0.04]">
                                                             {s}
                                                         </span>
                                                     ))}
@@ -536,8 +536,8 @@ export function ProjectShowcase() {
                                     {/* Expand icon */}
                                     <div className={`shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full border-2 flex items-center justify-center transition-all duration-500 shadow-xl ${
                                         isOpen
-                                            ? 'border-[#4361EE] bg-[#4361EE] text-white shadow-[#4361EE]/40'
-                                            : 'border-white/10 text-white/30 group-hover:border-white/30 group-hover:text-white/50 bg-[#0a0a0a]'
+                                            ? 'border-[var(--tv-blue-light)] bg-[#4361EE] text-white shadow-[#4361EE]/40'
+                                            : 'border-border-control text-text-muted group-hover:border-white group-hover:text-white bg-[#0a0a0a]'
                                     }`}>
                                         <AnimatePresence mode="wait">
                                             {isOpen ? (

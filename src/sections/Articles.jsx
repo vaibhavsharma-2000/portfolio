@@ -118,10 +118,10 @@ const Articles = () => {
                                     {pub.title}
                                 </motion.h3>
                             </div>
-                            <div className="mt-4 ml-6 flex flex-col md:flex-row md:items-center gap-4 text-neutral-500 text-sm font-sans">
+                            <div className="mt-4 ml-6 flex flex-col md:flex-row md:items-center gap-4 text-text-muted text-sm font-sans">
                                 <span>{pub.reference.split('.')[0]}</span>
                                 <span className="hidden md:block w-1.5 h-1.5 rounded-full bg-white/10" />
-                                <span className="text-neutral-600">Click to read more</span>
+                                <span className="text-text-muted">Click to read more</span>
                             </div>
                         </motion.div>
                     ))}

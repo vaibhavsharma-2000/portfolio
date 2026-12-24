@@ -51,7 +51,7 @@ const BrewQuestPage = () => {
                     <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/10 hover:bg-white/20 transition-colors"
+                        className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-border-control hover:bg-white/20 transition-colors"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         <span className="text-sm font-bold tracking-widest uppercase">Back to Work</span>
@@ -136,7 +136,7 @@ const BrewQuestPage = () => {
                                     animate={{ opacity: 1 }}
                                     className="flex flex-col items-center p-8 text-center"
                                 >
-                                    <span className="text-white/20 text-4xl mb-6">🍺</span>
+                                    <span className="text-text-muted text-4xl mb-6" aria-hidden="true">🍺</span>
                                     <p className="text-white/60 text-sm mb-6 uppercase tracking-widest">Interactive Prototype</p>
                                     <motion.button
                                         onClick={() => setIsPrototypeLoaded(true)}
@@ -191,9 +191,21 @@ const BrewQuestPage = () => {
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.8, type: "spring" }}
                                 viewport={{ once: true }}
-                                className="text-[12rem] font-bold text-white/5 leading-none"
+                                aria-hidden="true"
+                                className="select-none pointer-events-none"
                             >
-                                8.4
+                                <svg viewBox="0 0 320 192" className="w-72 md:w-80 h-44 md:h-48 overflow-visible" role="presentation">
+                                    <text
+                                        x="50%"
+                                        y="82%"
+                                        textAnchor="middle"
+                                        fill="rgba(255, 255, 255, 0.05)"
+                                        className="font-bold"
+                                        style={{ fontSize: '192px', fontFamily: 'inherit' }}
+                                    >
+                                        8.4
+                                    </text>
+                                </svg>
                             </motion.div>
                             <motion.div
                                 initial={{ opacity: 0 }}
@@ -203,7 +215,7 @@ const BrewQuestPage = () => {
                             >
                                 8.4B
                             </motion.div>
-                            <p className="text-center text-white/40 mt-4 tracking-widest uppercase">Liters / Year</p>
+                            <p className="text-center text-text-muted mt-4 tracking-widest uppercase">Liters / Year</p>
                         </div>
                     </div>
                 </div>
@@ -433,7 +445,7 @@ const BrewQuestPage = () => {
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ delay: 1 }}
-                        className="text-white/40 text-sm mt-8 text-center italic font-medium"
+                        className="text-text-muted text-sm mt-8 text-center italic font-medium"
                     >
                         Early ideation focusing on beer discovery and community logic
                     </motion.p>

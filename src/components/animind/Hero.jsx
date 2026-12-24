@@ -27,7 +27,7 @@ export function Hero() {
                             href="https://animind-v2.vercel.app"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-[#e63946] border border-[#e63946]/30 px-6 py-2 rounded-full hover:bg-[#e63946]/10 transition-colors uppercase tracking-widest text-xs font-bold"
+                            className="inline-flex items-center gap-2 text-[var(--animind-accent-text)] border border-[var(--animind-accent-text)]/70 px-6 py-2 rounded-full hover:bg-[#e63946]/10 transition-colors uppercase tracking-widest text-xs font-bold"
                         >
                             View Live Project <ArrowLeft className="w-3 h-3 rotate-[135deg]" />
                         </a>
@@ -35,7 +35,7 @@ export function Hero() {
                             href="https://github.com/vaibhavsharma-2000/animind"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-white/60 border border-white/20 px-6 py-2 rounded-full hover:bg-white/10 transition-colors uppercase tracking-widest text-xs font-bold"
+                            className="inline-flex items-center gap-2 text-text-muted border border-border-control px-6 py-2 rounded-full hover:bg-white/10 hover:text-white transition-colors uppercase tracking-widest text-xs font-bold"
                         >
                             View GitHub <Github className="w-3 h-3" />
                         </a>

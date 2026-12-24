@@ -27,7 +27,7 @@ const projects = [
         title: "ANIMIND",
         description: "A social sanctuary to catalog, review, and curate your personal anime odyssey.",
         image: animindImg,
-        color: "#ba0000",
+        color: "#FF6B78",
         link: "/work/animind",
         tags: ['UX Design', 'Front-end', 'UX Research'],
         category: "UX & Engineering",
@@ -38,7 +38,7 @@ const projects = [
         description: "Bridging qualitative research with scalable AI operations as a UX Research Intern.",
         badge: "Internship Report",
         image: teamviewerCoverImg,
-        color: "#4361EE",
+        color: "#7B8FFF",
         link: "/work/teamviewer",
         tags: ['UX Research', 'AI Prompt Engineering', 'Heuristic Evaluation'],
         category: "UX Research",
@@ -48,7 +48,7 @@ const projects = [
         title: "VERITY",
         description: "The Dashboard for Quiet Luxury. An AI-driven decision engine for high-end fashion merchants.",
         image: verityImg,
-        color: "#7B61FF",
+        color: "#9D88FF",
         link: "/work/verity",
         tags: ['UX Design', 'SaaS Dashboard', 'AI'],
         category: "Full-Stack Design",
@@ -68,7 +68,7 @@ const projects = [
         title: "RECY-PE",
         description: "AI algorithms optimizing recycled material sourcing.",
         image: recypeImg,
-        color: "#8076A3",
+        color: "#A69CC9",
         customButtons: [
             { label: "View Project", link: "https://www.behance.net/gallery/218546301/Recy-pe-AI-Solutions-for-Recyclers-(UX-Case-Study)", icon: ArrowUpRight }
         ],
@@ -205,8 +205,8 @@ const RolodexCard = ({ project, index, scrollYProgress, total }) => {
                         {project.tags.map((tag, i) => (
                             <span
                                 key={i}
-                                style={{ borderColor: `${project.color}50`, color: `${project.color}` }}
-                                className="px-3 py-1 text-[8px] md:text-[9px] font-bold uppercase tracking-widest border rounded-full bg-black/30 backdrop-blur-sm"
+                                style={{ borderColor: `${project.color}99`, color: `${project.color}` }}
+                                className="px-3 py-1 text-[8px] md:text-[9px] font-bold uppercase tracking-widest border rounded-full bg-black/40 backdrop-blur-sm"
                             >
                                 {tag}
                             </span>

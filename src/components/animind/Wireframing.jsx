@@ -8,7 +8,7 @@ export function Wireframing() {
     return (
         <Section className="bg-[#0a0a0a] border-t border-white/5">
             <div className="mb-20 text-center">
-                <h2 className="text-[#e63946] text-sm font-bold tracking-widest uppercase mb-4">
+                <h2 className="text-[var(--animind-accent-text)] text-sm font-bold tracking-widest uppercase mb-4">
                     05 — Wireframing & Refinement
                 </h2>
                 <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
@@ -27,7 +27,7 @@ export function Wireframing() {
                     viewport={{ once: true }}
                     className="bg-[#121212] p-8 rounded-xl border border-white/5 flex flex-col h-full"
                 >
-                    <div className="w-12 h-12 rounded-full bg-[#1a1a1a] flex items-center justify-center text-[#e63946] mb-6 border border-white/10 shrink-0">
+                    <div className="w-12 h-12 rounded-full bg-[#1a1a1a] flex items-center justify-center text-[var(--animind-accent-text)] mb-6 border border-white/10 shrink-0">
                         <Layout className="w-6 h-6" />
                     </div>
 
@@ -68,7 +68,7 @@ export function Wireframing() {
                     viewport={{ once: true }}
                     className="bg-[#121212] p-8 rounded-xl border border-white/5 flex flex-col h-full"
                 >
-                    <div className="w-12 h-12 rounded-full bg-[#1a1a1a] flex items-center justify-center text-[#e63946] mb-6 border border-white/10 shrink-0">
+                    <div className="w-12 h-12 rounded-full bg-[#1a1a1a] flex items-center justify-center text-[var(--animind-accent-text)] mb-6 border border-white/10 shrink-0">
                         <Palette className="w-6 h-6" />
                     </div>
 

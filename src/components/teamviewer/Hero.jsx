@@ -72,9 +72,9 @@ export function Hero() {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="text-[#4361EE] font-bold tracking-[0.35em] uppercase text-xs md:text-sm mb-6 flex items-center gap-3"
+                    className="text-[var(--tv-blue-light)] font-bold tracking-[0.35em] uppercase text-xs md:text-sm mb-6 flex items-center gap-3"
                 >
-                    <span className="inline-block w-8 h-[1px] bg-[#4361EE]" />
+                    <span className="inline-block w-8 h-[1px] bg-[var(--tv-blue-light)]" />
                     UX Research Internship · TeamViewer GmbH
                 </motion.p>
 
@@ -85,7 +85,7 @@ export function Hero() {
                     transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
                     className="font-serif text-[clamp(3.5rem,10vw,9rem)] leading-[0.9] tracking-tight mb-10"
                 >
-                    Team<span className="text-[#4361EE]">Viewer</span>
+                    Team<span className="text-[var(--tv-blue-light)]">Viewer</span>
                 </motion.h1>
 
                 {/* Metadata row */}
@@ -97,9 +97,9 @@ export function Hero() {
                 >
                     {meta.map(({ label, value }) => (
                         <motion.div key={label} variants={itemVariants}>
-                            <p className="text-[#4361EE]/80 text-[10px] font-bold tracking-[0.25em] uppercase mb-2">{label}</p>
+                            <p className="text-[var(--tv-blue-light)] text-[10px] font-bold tracking-[0.25em] uppercase mb-2">{label}</p>
                             {value.split('\n').map((line, i) => (
-                                <p key={i} className="text-white/70 text-sm tracking-wide">{line}</p>
+                                <p key={i} className="text-white/80 text-sm tracking-wide">{line}</p>
                             ))}
                         </motion.div>
                     ))}
@@ -112,7 +112,7 @@ export function Hero() {
                     transition={{ delay: 0.55, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 >
                     <div className="flex items-center gap-4 mb-8">
-                        <span className="text-white/30 text-xs font-bold tracking-[0.3em] uppercase">UX Toolkit</span>
+                        <span className="text-text-muted text-xs font-bold tracking-[0.3em] uppercase">UX Toolkit</span>
                         <div className="flex-1 h-[1px] bg-gradient-to-r from-white/10 to-transparent" />
                     </div>
 
@@ -128,7 +128,7 @@ export function Hero() {
                                 {/* Category label */}
                                 <div className="flex items-center gap-2 sm:min-w-[210px] md:min-w-[240px]">
                                     <span className="text-xl md:text-2xl">{group.icon}</span>
-                                    <span className="text-[#4361EE] text-base md:text-lg font-bold tracking-wide">
+                                    <span className="text-[var(--tv-blue-light)] text-base md:text-lg font-bold tracking-wide">
                                         {group.category}
                                     </span>
                                 </div>

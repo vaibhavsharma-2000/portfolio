@@ -33,12 +33,12 @@ const CustomNode = ({ data, selected }) => {
             <Handle type="target" position={Position.Top} className="!bg-[#FFC107] !border-none !w-2 !h-2" />
 
             <div className="flex flex-col gap-1">
-                <span className={`text-[9px] uppercase tracking-[0.25em] font-black ${data.isHighlight ? 'text-[#FFC107]' : 'text-white/30'}`}>
+                <span className={`text-[9px] uppercase tracking-[0.25em] font-black ${data.isHighlight ? 'text-[#FFC107]' : 'text-text-muted'}`}>
                     {data.type || 'Standard Node'}
                 </span>
                 <h4 className="text-white font-bold text-base leading-tight font-sans">{data.label}</h4>
                 {data.details && (
-                    <p className="text-white/40 text-[11px] mt-2 leading-relaxed border-t border-white/5 pt-2 font-medium">
+                    <p className="text-text-muted text-[11px] mt-2 leading-relaxed border-t border-white/10 pt-2 font-medium">
                         {data.details}
                     </p>
                 )}
@@ -274,7 +274,7 @@ const UserFlow = () => {
                                 </motion.span>
                             </div>
                             <h4 className="text-white font-serif text-2xl mb-2">Explore the Flow</h4>
-                            <p className="text-white/40 text-sm mb-8 leading-relaxed">
+                            <p className="text-text-muted text-sm mb-8 leading-relaxed">
                                 Click below to enable interactive panning and zooming for the Information Architecture.
                             </p>
                             <motion.button
@@ -298,7 +298,7 @@ const UserFlow = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
                         onClick={() => setIsInteractive(false)}
-                        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full hover:bg-white/20 transition-colors"
+                        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-white/10 backdrop-blur-md border border-border-control text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full hover:bg-white/20 transition-colors"
                     >
                         Lock Scroll Focus
                     </motion.button>
@@ -310,7 +310,7 @@ const UserFlow = () => {
                 <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-1">BrewQuest User Flow</h4>
                 <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#FFC107] animate-pulse" />
-                    <p className="text-white/40 text-[10px] uppercase tracking-widest leading-none">Interactive Panning & Zooming</p>
+                    <p className="text-text-muted text-[10px] uppercase tracking-widest leading-none">Interactive Panning & Zooming</p>
                 </div>
             </div>
         </div>

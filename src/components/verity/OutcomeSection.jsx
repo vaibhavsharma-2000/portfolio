@@ -87,7 +87,7 @@ const OutcomeCard = ({ outcome, delay }) => {
                 </p>
             </div>
 
-            <p className="text-white/40 text-sm leading-relaxed">{outcome.description}</p>
+            <p className="text-text-muted text-sm leading-relaxed">{outcome.description}</p>
         </motion.div>
     );
 };
@@ -132,7 +132,7 @@ export function OutcomeSection() {
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
-                    className="text-white/40 text-lg mb-20 max-w-2xl leading-relaxed mx-auto text-center"
+                    className="text-text-muted text-lg mb-20 max-w-2xl leading-relaxed mx-auto text-center"
                 >
                     Measured against the three Jobs to Be Done that defined the design brief.
                 </motion.p>
