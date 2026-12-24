@@ -1,22 +1,24 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Home } from 'lucide-react';
 import { ActionPill, IconButton } from './ui';
+import { CV_VIEW_URL } from './ResumePreviewModal';
 
-const Navbar = () => {
+const NAV_ITEMS = [
+    { id: 'home', label: 'Home' },
+    { id: 'work', label: 'Work' },
+    { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'ai-process', label: 'AI' },
+    { id: 'articles', label: 'Articles' },
+    { id: 'contact', label: 'Contact' },
+];
+
+const Navbar = ({ onOpenCvPreview }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [activeTab, setActiveTab] = useState('home');
-
-    const navItems = [
-        { id: 'home', label: 'Home' },
-        { id: 'about', label: 'About' },
-        { id: 'experience', label: 'Experience' },
-        { id: 'work', label: 'Work' },
-        { id: 'skills', label: 'Skills' },
-        { id: 'ai-process', label: 'AI' },
-        { id: 'articles', label: 'Articles' },
-        { id: 'contact', label: 'Contact' },
-    ];
+    const shouldReduceMotion = useReducedMotion();
 
     // Refs for mobile menu click-outside
     const menuRef = useRef(null);
@@ -29,12 +31,12 @@ const Navbar = () => {
             const threshold = 200; // how far below the top of viewport to check
             let currentSection = 'home';
 
-            for (let i = navItems.length - 1; i >= 0; i--) {
-                const section = document.getElementById(navItems[i].id);
+            for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+                const section = document.getElementById(NAV_ITEMS[i].id);
                 if (section) {
                     const rect = section.getBoundingClientRect();
                     if (rect.top <= threshold) {
-                        currentSection = navItems[i].id;
+                        currentSection = NAV_ITEMS[i].id;
                         break;
                     }
                 }
@@ -81,36 +83,47 @@ const Navbar = () => {
     const scrollToSection = (id) => {
         const element = document.getElementById(id);
         if (element) {
+            const top = Math.max(0, element.getBoundingClientRect().top + window.scrollY - 80);
             window.scrollTo({
-                top: element.offsetTop - 80, // Offset for fixed navbar
-                behavior: 'smooth'
+                top,
+                behavior: shouldReduceMotion ? 'auto' : 'smooth',
             });
             setActiveTab(id);
             setIsOpen(false);
         }
     };
 
+    const handleCvPreview = () => {
+        setIsOpen(false);
+        if (onOpenCvPreview) {
+            onOpenCvPreview();
+        } else {
+            window.open(CV_VIEW_URL, '_blank', 'noopener,noreferrer');
+        }
+    };
+
     return (
         <>
             <motion.nav
-                initial={{ y: -100, opacity: 0 }}
+                initial={shouldReduceMotion ? false : { y: -100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 aria-label="Primary Navigation"
                 className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-3 py-2 md:px-2 bg-[#1a1812]/80 md:bg-white/5 backdrop-blur-xl border border-white/10 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.45)] md:shadow-2xl w-fit max-w-[92%]"
             >
                 {/* Desktop Menu */}
                 <div className="hidden md:flex items-center gap-1 relative">
-                    {navItems.map((item) => (
+                    {NAV_ITEMS.map((item) => (
                         <button
                             key={item.id}
                             type="button"
                             onClick={() => scrollToSection(item.id)}
-                            className={`relative px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full transition-colors duration-300 z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${activeTab === item.id ? 'text-brand' : 'text-neutral-400 hover:text-white'}`}
+                            aria-current={activeTab === item.id ? 'page' : undefined}
+                            className={`relative px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full transition-colors duration-300 z-10 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${activeTab === item.id ? 'text-brand' : 'text-neutral-400 hover:text-white'}`}
                         >
                             {activeTab === item.id && (
                                 <motion.div
                                     layoutId="active-pill"
-                                    className="absolute inset-0 bg-white/10 border border-white/5 rounded-full -z-10 shadow-[0_0_15px_rgba(255,193,7,0.15)]"
+                                    className="absolute inset-0 bg-white/10 border border-brand/25 rounded-full -z-10 shadow-[0_0_15px_rgba(255,193,7,0.15)]"
                                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                                 />
                             )}
@@ -118,17 +131,16 @@ const Navbar = () => {
                         </button>
                     ))}
 
-                    <motion.a
-                        href="https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        whileHover={{ scale: 1.05 }}
-                        className="ml-2 px-5 py-2 bg-brand text-dark text-sm font-sans font-bold rounded-full hover:shadow-[0_0_20px_rgba(255,193,7,0.4)] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                        aria-label="Download CV as PDF"
-                        title="Download CV"
+                    <motion.button
+                        type="button"
+                        onClick={handleCvPreview}
+                        whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                        className="ml-2 px-5 py-2 bg-brand text-dark text-sm font-sans font-bold rounded-full hover:shadow-[0_0_20px_rgba(255,193,7,0.4)] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        aria-label="Preview CV"
+                        title="Preview CV"
                     >
                         CV
-                    </motion.a>
+                    </motion.button>
                 </div>
 
                 {/* Mobile Header (44x44px Home + 44px CV Pill + 44x44px Menu Toggle) */}
@@ -143,15 +155,13 @@ const Navbar = () => {
                     </IconButton>
 
                     <ActionPill
-                        href="https://drive.google.com/uc?export=download&id=12n5l42mpqFmr74iw_JX_Sy4fkp2iIoSt"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        onClick={handleCvPreview}
                         variant="primary"
                         size="lg"
-                        motionProps={{ whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}
+                        motionProps={shouldReduceMotion ? undefined : { whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }}
                         className="px-6 text-sm font-sans font-bold tracking-wide"
-                        aria-label="Download CV as PDF"
-                        title="Download CV"
+                        aria-label="Preview CV"
+                        title="Preview CV"
                     >
                         CV
                     </ActionPill>
@@ -175,18 +185,18 @@ const Navbar = () => {
                     <motion.div
                         id="mobile-navigation-menu"
                         ref={menuRef}
-                        initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                        exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -20, scale: 0.95 }}
                         className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-sm z-40 bg-[#0a0a0a]/90 backdrop-blur-2xl border border-white/10 rounded-3xl p-6 shadow-2xl overflow-hidden md:hidden"
                     >
                         <div className="flex flex-col gap-2">
-                            {navItems.map((item) => (
+                            {NAV_ITEMS.map((item) => (
                                 <button
                                     key={item.id}
                                     type="button"
                                     onClick={() => scrollToSection(item.id)}
-                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${activeTab === item.id ? 'text-brand bg-white/5' : 'text-white/80 hover:text-white hover:bg-white/5'}`}
+                                    className={`p-4 text-center text-lg font-serif rounded-2xl transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${activeTab === item.id ? 'text-brand bg-white/5' : 'text-white/80 hover:text-white hover:bg-white/5'}`}
                                 >
                                     {item.label}
                                 </button>

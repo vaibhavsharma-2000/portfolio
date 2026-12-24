@@ -1,11 +1,66 @@
-import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { Mail, Linkedin, Github, MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { useState, useRef, useEffect } from 'react';
+import { Mail, Linkedin, Github, MapPin, Sparkles, ArrowUpRight, Copy, Check } from 'lucide-react';
 import siteLogo from '../assets/Vaibhav Portfolio Logo.webp';
 import { IconLink } from './a11y/IconLink';
 
+const CONTACT_EMAIL = 'vb.vaibhav99@gmail.com';
+
 const Footer = () => {
     const [tooltipOpen, setTooltipOpen] = useState(false);
+    const [copied, setCopied] = useState(false);
+    const [copyAnnouncement, setCopyAnnouncement] = useState('');
+    const copyTimerRef = useRef(null);
+    const shouldReduceMotion = useReducedMotion();
+
+    useEffect(() => {
+        return () => {
+            if (copyTimerRef.current) {
+                clearTimeout(copyTimerRef.current);
+            }
+        };
+    }, []);
+
+    const handleCopyEmail = async () => {
+        let didCopy = false;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+                await navigator.clipboard.writeText(CONTACT_EMAIL);
+                didCopy = true;
+            } catch {
+                didCopy = false;
+            }
+        }
+
+        if (!didCopy) {
+            const textarea = document.createElement('textarea');
+            textarea.value = CONTACT_EMAIL;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                didCopy = document.execCommand('copy');
+            } catch {
+                didCopy = false;
+            }
+            document.body.removeChild(textarea);
+        }
+
+        if (didCopy) {
+            setCopied(true);
+            setCopyAnnouncement(`Email address ${CONTACT_EMAIL} copied to clipboard.`);
+            if (copyTimerRef.current) {
+                clearTimeout(copyTimerRef.current);
+            }
+            copyTimerRef.current = setTimeout(() => {
+                setCopied(false);
+                setCopyAnnouncement('');
+            }, 2500);
+        }
+    };
 
     const socials = [
         {
@@ -29,7 +84,7 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="relative bg-dark pt-0 pb-12 px-6 overflow-hidden border-t border-white/5">
+        <div className="relative bg-dark pt-0 pb-12 px-6 overflow-hidden border-t border-white/5">
 
             {/* Massive Background Text */}
             <div className="absolute bottom-32 left-1/2 -translate-x-1/2 opacity-[0.02] whitespace-nowrap select-none pointer-events-none">
@@ -41,11 +96,23 @@ const Footer = () => {
                 {/* Main content: headline + CTA on left, logo + socials on right */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20 items-start">
 
-                    {/* Left Side: Headline + CTA */}
+                    {/* Left Side: Availability + Headline + CTA */}
                     <div>
+                        {/* Availability Status Cue */}
+                        <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-1.5 text-xs font-medium text-emerald-300 mb-6">
+                            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                                {!shouldReduceMotion && (
+                                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                                )}
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                            </span>
+                            <span>Available for UX Design &amp; Research collaborations · Stuttgart, Germany</span>
+                        </div>
+
                         <motion.h3
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
                             className="text-5xl md:text-7xl font-serif text-white mb-6 leading-tight"
                         >
                             Let's build <br /> <span className="text-brand">something together.</span>
@@ -55,33 +122,57 @@ const Footer = () => {
                             From concept to deployed website in days, not months. Whether you need a full redesign, a new product, or a rapid prototype.
                         </p>
 
-                        {/* CTA Button */}
-                        <motion.a
-                            href="mailto:vb.vaibhav99@gmail.com"
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.98 }}
-                            className="relative inline-flex items-center gap-3 px-8 py-4 bg-brand text-dark text-sm md:text-base font-sans font-bold rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,193,7,0.3)] group mb-8"
-                        >
-                            <motion.span
-                                className="absolute inset-0 rounded-full border-2 border-brand/40"
-                                animate={{
-                                    scale: [1, 1.12, 1],
-                                    opacity: [0.5, 0, 0.5],
-                                }}
-                                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                            />
-                            Contact me
-                            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-                        </motion.a>
+                        {/* Primary Email CTA + Copy Email Action */}
+                        <div className="flex flex-wrap items-center gap-4 mb-5">
+                            <motion.a
+                                href={`mailto:${CONTACT_EMAIL}`}
+                                whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                                whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                                className="relative inline-flex min-h-12 items-center gap-3 px-8 py-3.5 bg-brand text-dark text-sm md:text-base font-sans font-bold rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,193,7,0.3)] group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                            >
+                                {!shouldReduceMotion && (
+                                    <motion.span
+                                        className="absolute inset-0 rounded-full border-2 border-brand/40"
+                                        animate={{
+                                            scale: [1, 1.12, 1],
+                                            opacity: [0.5, 0, 0.5],
+                                        }}
+                                        transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                                    />
+                                )}
+                                Contact me
+                                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                            </motion.a>
 
-                        {/* Email */}
-                        <a
-                            href="mailto:vb.vaibhav99@gmail.com"
-                            className="min-h-11 py-2 text-base md:text-lg font-sans text-neutral-500 hover:text-brand transition-colors inline-flex items-center gap-3 rounded-md"
-                            aria-label="Send email to vb.vaibhav99@gmail.com"
-                        >
-                            <Mail size={18} aria-hidden="true" /> vb.vaibhav99@gmail.com
-                        </a>
+                            <button
+                                type="button"
+                                onClick={handleCopyEmail}
+                                aria-label={`Copy email address ${CONTACT_EMAIL}`}
+                                className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm md:text-base font-sans font-medium text-white hover:bg-white/[0.09] hover:border-brand/40 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                            >
+                                {copied ? (
+                                    <>
+                                        <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                                        <span className="text-emerald-300 font-semibold">Copied</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Copy className="w-4 h-4 text-brand" aria-hidden="true" />
+                                        <span>Copy email</span>
+                                    </>
+                                )}
+                            </button>
+                        </div>
+
+                        <div className="flex items-center gap-2.5 text-sm md:text-base font-sans text-neutral-400">
+                            <Mail size={16} className="text-brand/80 shrink-0" aria-hidden="true" />
+                            <span>{CONTACT_EMAIL}</span>
+                        </div>
+
+                        {/* Screen reader live region for copy confirmation */}
+                        <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+                            {copyAnnouncement}
+                        </span>
                     </div>
 
                     {/* Right Side: Logo, Socials & Location */}
@@ -95,8 +186,9 @@ const Footer = () => {
                                 onBlur={() => setTooltipOpen(false)}
                             >
                                 <motion.img
-                                    initial={{ opacity: 0, scale: 0.9 }}
+                                    initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
                                     whileInView={{ opacity: 1, scale: 1 }}
+                                    viewport={{ once: true }}
                                     src={siteLogo}
                                     alt="Vaibhav Sharma Logo"
                                     width={128}
@@ -160,7 +252,7 @@ const Footer = () => {
                                         href={social.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        whileHover={{ y: -5, scale: 1.1 }}
+                                        whileHover={shouldReduceMotion ? undefined : { y: -5, scale: 1.1 }}
                                         className="w-14 h-14 rounded-full bg-white/5 border border-white/10 text-white hover:text-brand hover:border-brand/50 transition-all flex items-center justify-center p-0"
                                         label={social.ariaLabel}
                                         title={`${social.label} profile`}
@@ -171,22 +263,22 @@ const Footer = () => {
                                 </div>
                             ))}
                         </div>
-                        <div className="text-right">
+                        <div className="text-left md:text-right">
                             <p className="text-neutral-500 font-sans uppercase tracking-widest text-xs mb-2">Location</p>
-                            <p className="text-white font-sans font-medium flex items-center gap-2 justify-end">
-                                <MapPin size={16} className="text-brand" aria-hidden="true" /> Göppingen, Germany
+                            <p className="text-white font-sans font-medium flex items-center gap-2 md:justify-end">
+                                <MapPin size={16} className="text-brand" aria-hidden="true" /> Stuttgart / Göppingen, Germany
                             </p>
                         </div>
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-32 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-neutral-400 text-[10px] uppercase tracking-[0.2em] font-sans">
+                <div className="mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-neutral-400 text-[10px] uppercase tracking-[0.2em] font-sans">
                     <p>© 2026 Vaibhav Sharma — All Rights Reserved </p>
                     <p>Designed on Figma & Coded with React and Tailwind CSS</p>
                 </div>
             </div>
-        </footer>
+        </div>
     );
 };
 

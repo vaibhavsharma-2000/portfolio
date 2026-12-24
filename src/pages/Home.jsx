@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Hero from '../sections/Hero';
@@ -13,6 +13,7 @@ import Marquee from "../components/Marquee";
 import SectionHeader from '../components/SectionHeader';
 import Footer from '../components/Footer';
 import SEOHead from '../components/SEOHead';
+import ResumePreviewModal from '../components/ResumePreviewModal';
 
 const skillsMarquee = [
     "React", "Figma", "Tailwind CSS", "JavaScript", "Framer",
@@ -25,15 +26,22 @@ const skillsMarquee = [
 
 function Home() {
     const { hash } = useLocation();
+    const [isCvModalOpen, setIsCvModalOpen] = useState(false);
+    const openCvPreview = useCallback(() => setIsCvModalOpen(true), []);
+    const closeCvPreview = useCallback(() => setIsCvModalOpen(false), []);
 
     useEffect(() => {
         if (hash) {
             const id = hash.replace('#', '');
             const element = document.getElementById(id);
             if (element) {
-                // Short delay to ensure components are mounted and layout is stable
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 setTimeout(() => {
-                    element.scrollIntoView({ behavior: 'smooth' });
+                    const top = Math.max(0, element.getBoundingClientRect().top + window.scrollY - 80);
+                    window.scrollTo({
+                        top,
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                    });
                 }, 100);
             }
         }
@@ -52,10 +60,10 @@ function Home() {
             <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-brand text-dark px-4 py-2 rounded z-50 font-bold">
                 Skip to main content
             </a>
-            <main className="bg-dark selection:bg-brand selection:text-dark antialiased">
-                <Navbar />
+            <main id="main-content" className="bg-dark selection:bg-brand selection:text-dark antialiased">
+                <Navbar onOpenCvPreview={openCvPreview} />
                 <header id="home" role="banner">
-                    <Hero />
+                    <Hero onOpenCvPreview={openCvPreview} />
                 </header>
 
                 {/* Skills Marquee */}
@@ -63,17 +71,18 @@ function Home() {
                     <Marquee items={skillsMarquee} speed={35} separator="·" />
                 </div>
 
+                <WorkCarousel />
+
                 <Bridge />
+
                 <section id="experience" aria-label="Experience and Qualifications">
                     <SectionHeader title="Experience & Qualifications" />
                     <Journey />
                 </section>
 
-                <WorkCarousel />
-
                 <section id="skills" aria-label="Skills and Toolkit">
                     <SectionHeader title="Skills" />
-                    <div id="toolkit" role="main" aria-label="Main content">
+                    <div id="toolkit">
                         <BentoGrid />
                     </div>
                 </section>
@@ -89,6 +98,11 @@ function Home() {
                 <footer id="contact" role="contentinfo">
                     <Footer />
                 </footer>
+
+                <ResumePreviewModal
+                    isOpen={isCvModalOpen}
+                    onClose={closeCvPreview}
+                />
             </main>
         </>
     );

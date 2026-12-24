@@ -256,7 +256,7 @@ export default function WorkCarousel() {
             aria-roledescription="carousel"
             aria-label="Work and Projects"
             className="relative bg-[#0a0a0a]"
-            style={{ height: `${(projects.length + 1) * 100}vh` }}
+            style={{ height: `${Math.max(240, projects.length * 40)}vh` }}
         >
             {/* The Sticky Viewport — locks to screen while user scrolls */}
             <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden">

@@ -118,7 +118,7 @@ const colorConfig = {
 
 const ExperienceCard = ({ exp }) => {
     const cardRef = useRef(null);
-    const isInView = useInView(cardRef, { margin: "-40% 0px -40% 0px" });
+    const isInView = useInView(cardRef, { margin: "-25% 0px -25% 0px" });
     const config = colorConfig[exp.type];
 
     return (
@@ -129,7 +129,7 @@ const ExperienceCard = ({ exp }) => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className={`relative pl-6 md:pl-10 py-10 md:py-8 border-l-2 transition-all duration-700 group ${isInView ? 'border-primary' : 'border-neutral-800'
+            className={`relative pl-6 md:pl-10 py-6 md:py-6 border-l-2 transition-all duration-700 group ${isInView ? 'border-primary' : 'border-neutral-800'
                 }`}
             style={{
                 borderColor: isInView ? config.accent : undefined
@@ -225,8 +225,8 @@ const Journey = () => {
     };
 
     return (
-        <section id="experience" ref={containerRef} className="relative bg-[#0a0a0a] pt-8 md:pt-12">
-            <div className="max-w-6xl mx-auto px-6 pb-32 relative z-10">
+        <div ref={containerRef} className="relative bg-[#0a0a0a] pt-4 md:pt-8">
+            <div className="max-w-6xl mx-auto px-6 pb-20 relative z-10">
                 <div className="flex flex-col md:flex-row gap-12 md:gap-24">
 
                     {/* Left: Sticky Filter & Timeline */}
@@ -297,8 +297,8 @@ const Journey = () => {
                     </div>
 
                     {/* Right: Scrolling Experience List */}
-                    <div className="flex-1 md:pt-0 pt-8">
-                        <div className="flex flex-col gap-24 md:gap-48">
+                    <div className="flex-1 md:pt-0 pt-6">
+                        <div className="flex flex-col gap-8 md:gap-12">
                             <AnimatePresence mode="popLayout">
                                 {filteredExperiences.length > 0 ? (
                                     filteredExperiences.map((exp, idx) => (
@@ -322,7 +322,7 @@ const Journey = () => {
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
     );
 };
 
