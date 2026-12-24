@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus } from 'lucide-react';
 
@@ -72,9 +72,30 @@ function OverviewView() {
 function ReachView() {
     const [paused, setPaused] = useState(false);
     const creatives = [
-        { src: 'https://images.unsplash.com/photo-1610048616223-4499c1afc20b?w=400&q=80', ctr: '3.5%', sales: '$4,200', tag: 'Top Winner', status: 'good' },
-        { src: 'https://images.unsplash.com/photo-1685527012908-394504c2a230?w=400&q=80', ctr: '1.2%', sales: '$500', tag: null, status: 'average' },
-        { src: 'https://images.unsplash.com/photo-1632613714614-e817d3814a8e?w=400&q=80', ctr: '0.9%', sales: '$200', tag: 'Low Perf.', status: 'poor' },
+        {
+            src: 'https://images.unsplash.com/photo-1610048616223-4499c1afc20b?w=400&q=80',
+            alt: 'Top winner ad creative with 3.5% CTR and $4,200 in sales',
+            ctr: '3.5%',
+            sales: '$4,200',
+            tag: 'Top Winner',
+            status: 'good',
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1685527012908-394504c2a230?w=400&q=80',
+            alt: 'Average-performing ad creative with 1.2% CTR and $500 in sales',
+            ctr: '1.2%',
+            sales: '$500',
+            tag: null,
+            status: 'average',
+        },
+        {
+            src: 'https://images.unsplash.com/photo-1632613714614-e817d3814a8e?w=400&q=80',
+            alt: 'Low-performing ad creative with 0.9% CTR and $200 in sales',
+            ctr: '0.9%',
+            sales: '$200',
+            tag: 'Low Perf.',
+            status: 'poor',
+        },
     ];
 
     return (
@@ -87,7 +108,7 @@ function ReachView() {
                     <div key={i} className="relative rounded-xl overflow-hidden group border border-white/5">
                         <img
                             src={c.src}
-                            alt="Ad Creative"
+                            alt={c.alt}
                             width={400}
                             height={500}
                             loading="lazy"
@@ -287,11 +308,11 @@ import 'leaflet/dist/leaflet.css';
 const DARK_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 const LIGHT_TILES = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
 
-function createPulseIcon(color) {
-    return L.divIcon({
+function createPulseIcon(color, ariaLabel) {
+    const icon = L.divIcon({
         className: '',
         html: `
-      <div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;">
+      <div style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;" aria-hidden="true">
         <div style="position:relative;width:14px;height:14px;">
           <div style="position:absolute;inset:0;background:${color};border-radius:50%;box-shadow:0 0 12px ${color};animation:pulse 2s infinite;"></div>
           <div style="position:absolute;inset:2px;background:${color};border-radius:50%;filter:brightness(1.5);"></div>
@@ -301,101 +322,125 @@ function createPulseIcon(color) {
         iconSize: [44, 44],
         iconAnchor: [22, 22],
     });
+
+    if (ariaLabel) {
+        const originalCreateIcon = icon.createIcon.bind(icon);
+        icon.createIcon = (oldIcon) => {
+            const el = originalCreateIcon(oldIcon);
+            el.setAttribute('aria-label', ariaLabel);
+            return el;
+        };
+    }
+
+    return icon;
 }
 
-const healthyIcon = createPulseIcon('#27F59F');
-const criticalIcon = createPulseIcon('#FF4D4D');
+const FULFILLMENT_LOCATIONS = [
+    {
+        id: 'newyork',
+        name: 'New York, US',
+        lat: 40.7128,
+        lng: -74.006,
+        status: 'healthy',
+        carrier: 'FedEx Ground',
+        metric: 'On-Time Rate',
+        metricValue: '99.2%',
+        statusLabel: 'On Time',
+        badge: 'OPTIMAL',
+        tooltipPos: 'left-[26%] top-[38%]',
+        color: '#27F59F'
+    },
+    {
+        id: 'berlin',
+        name: 'Berlin, DE',
+        lat: 52.52,
+        lng: 13.405,
+        status: 'critical',
+        carrier: 'DHL Express',
+        metric: 'Damage Rate',
+        metricValue: '18%',
+        statusLabel: 'High Damage',
+        badge: 'CRITICAL',
+        tooltipPos: 'left-[53%] top-[30%]',
+        color: '#FF4D4D'
+    },
+    {
+        id: 'london',
+        name: 'London, UK',
+        lat: 51.5074,
+        lng: -0.1278,
+        status: 'healthy',
+        carrier: 'Royal Mail',
+        metric: 'On-Time Rate',
+        metricValue: '97.8%',
+        statusLabel: 'On Time',
+        badge: 'OPTIMAL',
+        tooltipPos: 'left-[46%] top-[28%]',
+        color: '#27F59F'
+    },
+    {
+        id: 'dubai',
+        name: 'Dubai, AE',
+        lat: 25.2048,
+        lng: 55.2708,
+        status: 'healthy',
+        carrier: 'Aramex',
+        metric: 'On-Time Rate',
+        metricValue: '96.5%',
+        statusLabel: 'On Time',
+        badge: 'OPTIMAL',
+        tooltipPos: 'left-[62%] top-[48%]',
+        color: '#27F59F'
+    },
+    {
+        id: 'tokyo',
+        name: 'Tokyo, JP',
+        lat: 35.6762,
+        lng: 139.6503,
+        status: 'healthy',
+        carrier: 'Yamato Transport',
+        metric: 'On-Time Rate',
+        metricValue: '99.8%',
+        statusLabel: 'On Time',
+        badge: 'OPTIMAL',
+        tooltipPos: 'left-[78%] top-[38%]',
+        color: '#27F59F'
+    },
+    {
+        id: 'saopaulo',
+        name: 'São Paulo, BR',
+        lat: -23.5505,
+        lng: -46.6333,
+        status: 'critical',
+        carrier: 'Correios',
+        metric: 'Delay Rate',
+        metricValue: '24%',
+        statusLabel: 'Customs Hold',
+        badge: 'DELAYED',
+        tooltipPos: 'left-[32%] top-[65%]',
+        color: '#FF4D4D'
+    },
+];
 
 function FulfillmentView() {
     const [hoveredRegion, setHoveredRegion] = useState(null);
     const theme = 'dark'; // Hardcoded for Verity case study's dark aesthetic
 
-    const locations = [
-        {
-            id: 'newyork',
-            name: 'New York, US',
-            lat: 40.7128,
-            lng: -74.006,
-            status: 'healthy',
-            carrier: 'FedEx Ground',
-            metric: 'On-Time Rate',
-            metricValue: '99.2%',
-            statusLabel: 'On Time',
-            badge: 'OPTIMAL',
-            tooltipPos: 'left-[26%] top-[38%]',
-            color: '#27F59F'
-        },
-        {
-            id: 'berlin',
-            name: 'Berlin, DE',
-            lat: 52.52,
-            lng: 13.405,
-            status: 'critical',
-            carrier: 'DHL Express',
-            metric: 'Damage Rate',
-            metricValue: '18%',
-            statusLabel: 'High Damage',
-            badge: 'CRITICAL',
-            tooltipPos: 'left-[53%] top-[30%]',
-            color: '#FF4D4D'
-        },
-        {
-            id: 'london',
-            name: 'London, UK',
-            lat: 51.5074,
-            lng: -0.1278,
-            status: 'healthy',
-            carrier: 'Royal Mail',
-            metric: 'On-Time Rate',
-            metricValue: '97.8%',
-            statusLabel: 'On Time',
-            badge: 'OPTIMAL',
-            tooltipPos: 'left-[46%] top-[28%]',
-            color: '#27F59F'
-        },
-        {
-            id: 'dubai',
-            name: 'Dubai, AE',
-            lat: 25.2048,
-            lng: 55.2708,
-            status: 'healthy',
-            carrier: 'Aramex',
-            metric: 'On-Time Rate',
-            metricValue: '96.5%',
-            statusLabel: 'On Time',
-            badge: 'OPTIMAL',
-            tooltipPos: 'left-[62%] top-[48%]',
-            color: '#27F59F'
-        },
-        {
-            id: 'tokyo',
-            name: 'Tokyo, JP',
-            lat: 35.6762,
-            lng: 139.6503,
-            status: 'healthy',
-            carrier: 'Yamato Transport',
-            metric: 'On-Time Rate',
-            metricValue: '99.8%',
-            statusLabel: 'On Time',
-            badge: 'OPTIMAL',
-            tooltipPos: 'left-[78%] top-[38%]',
-            color: '#27F59F'
-        },
-        {
-            id: 'saopaulo',
-            name: 'São Paulo, BR',
-            lat: -23.5505,
-            lng: -46.6333,
-            status: 'critical',
-            carrier: 'Correios',
-            metric: 'Delay Rate',
-            metricValue: '24%',
-            statusLabel: 'Customs Hold',
-            badge: 'DELAYED',
-            tooltipPos: 'left-[32%] top-[65%]',
-            color: '#FF4D4D'
-        },
-    ];
+    const locations = FULFILLMENT_LOCATIONS;
+
+    const markerIcons = useMemo(
+        () =>
+            Object.fromEntries(
+                FULFILLMENT_LOCATIONS.map((loc) => [
+                    loc.id,
+                    createPulseIcon(
+                        loc.color,
+                        `${loc.name} hub — ${loc.statusLabel} (${loc.metric}: ${loc.metricValue})`
+                    ),
+                ])
+            ),
+        []
+    );
 
     return (
         <div className="h-full flex flex-col relative group">
@@ -415,17 +460,22 @@ function FulfillmentView() {
                         attribution='&copy; <a href="https://carto.com/">CARTO</a>'
                         url={theme === 'light' ? LIGHT_TILES : DARK_TILES}
                     />
-                    {locations.map((loc) => (
-                        <Marker
-                            key={loc.id}
-                            position={[loc.lat, loc.lng]}
-                            icon={loc.status === 'healthy' ? healthyIcon : criticalIcon}
-                            eventHandlers={{
-                                mouseover: () => setHoveredRegion(loc.id),
-                                mouseout: () => setHoveredRegion(null),
-                            }}
-                        />
-                    ))}
+                    {locations.map((loc) => {
+                        const markerLabel = `${loc.name} hub — ${loc.statusLabel} (${loc.metric}: ${loc.metricValue})`;
+                        return (
+                            <Marker
+                                key={loc.id}
+                                position={[loc.lat, loc.lng]}
+                                icon={markerIcons[loc.id]}
+                                title={markerLabel}
+                                alt={markerLabel}
+                                eventHandlers={{
+                                    mouseover: () => setHoveredRegion(loc.id),
+                                    mouseout: () => setHoveredRegion(null),
+                                }}
+                            />
+                        );
+                    })}
                 </MapContainer>
 
                 {/* Header Overlay */}
@@ -529,7 +579,7 @@ function FulfillmentView() {
                 </div>
                 {/* Micro Chart SVG */}
                 <div className="w-10 h-10 relative">
-                    <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+                    <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90" aria-hidden="true">
                         <circle cx="50" cy="50" r="40" fill="transparent" stroke="#333" strokeWidth="14" />
                         <circle cx="50" cy="50" r="40" fill="transparent" stroke="#FF4D4D" strokeWidth="14" strokeDasharray="63 251" />
                     </svg>

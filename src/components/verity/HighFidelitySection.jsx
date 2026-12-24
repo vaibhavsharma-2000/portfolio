@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
+import { ThemeImage } from '../a11y/ThemeImage';
 
 const designs = [
     { darkSrc: '/assets/verity/overview-dark.webp', lightSrc: '/assets/verity/overview-light.webp', darkWidth: 1920, darkHeight: 1218, lightWidth: 1920, lightHeight: 1222, title: 'Dashboard Overview' },
@@ -15,6 +16,7 @@ const designs = [
 export function HighFidelitySection() {
     const ref = useRef(null);
     const [isDarkMode, setIsDarkMode] = useState(true);
+    const [hasLoadedLightMode, setHasLoadedLightMode] = useState(false);
     const { scrollYProgress } = useScroll({
         target: ref,
         offset: ["start end", "end start"]
@@ -59,7 +61,10 @@ export function HighFidelitySection() {
                             </button>
                             <button
                                 type="button"
-                                onClick={() => setIsDarkMode(false)}
+                                onClick={() => {
+                                    setHasLoadedLightMode(true);
+                                    setIsDarkMode(false);
+                                }}
                                 className={`relative z-10 min-h-11 px-6 py-2.5 rounded-full text-sm font-medium transition-colors duration-300 w-32 ${!isDarkMode ? 'text-white' : 'text-white/50 hover:text-white/80'}`}
                             >
                                 Light Mode
@@ -84,33 +89,19 @@ export function HighFidelitySection() {
                                         ? (isDarkMode ? 'bg-[#0a0a0a]' : 'bg-[#f8f9fa]')
                                         : 'bg-transparent'
                                     }`}>
-                                    {/* Dark Mode Image */}
-                                    <motion.img
-                                        src={design.darkSrc}
-                                        alt={`${design.title} Dark`}
-                                        width={design.darkWidth}
-                                        height={design.darkHeight}
-                                        loading="lazy"
-                                        decoding="async"
+                                    <ThemeImage
+                                        darkSrc={design.darkSrc}
+                                        lightSrc={design.lightSrc}
+                                        darkAlt={`${design.title} — Dark Mode`}
+                                        lightAlt={`${design.title} — Light Mode`}
+                                        darkWidth={design.darkWidth}
+                                        darkHeight={design.darkHeight}
+                                        lightWidth={design.lightWidth}
+                                        lightHeight={design.lightHeight}
+                                        isDarkMode={isDarkMode}
+                                        hasLoadedLightMode={hasLoadedLightMode}
                                         className={`absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.03] ${design.title === 'Fulfillment Tracker' ? 'object-contain' : 'object-cover object-top'
                                             }`}
-                                        initial={false}
-                                        animate={{ opacity: isDarkMode ? 1 : 0 }}
-                                        transition={{ duration: 0.5 }}
-                                    />
-                                    {/* Light Mode Image */}
-                                    <motion.img
-                                        src={design.lightSrc}
-                                        alt={`${design.title} Light`}
-                                        width={design.lightWidth}
-                                        height={design.lightHeight}
-                                        loading="lazy"
-                                        decoding="async"
-                                        className={`absolute inset-0 w-full h-full transition-transform duration-700 group-hover:scale-[1.03] ${design.title === 'Fulfillment Tracker' ? 'object-contain' : 'object-cover object-top'
-                                            }`}
-                                        initial={false}
-                                        animate={{ opacity: isDarkMode ? 0 : 1 }}
-                                        transition={{ duration: 0.5 }}
                                     />
                                 </div>
 
