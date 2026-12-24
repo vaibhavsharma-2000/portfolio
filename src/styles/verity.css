@@ -75,3 +75,41 @@
   outline-offset: 4px;
   border-radius: 9999px;
 }
+/* Verity dark Leaflet Popup */
+.verity-page .verity-leaflet-popup .leaflet-popup-content-wrapper {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-elevation-lg);
+  padding: 0;
+}
+
+.verity-page .verity-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: 224px !important;
+}
+
+.verity-page .verity-leaflet-popup .leaflet-popup-tip {
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border-strong);
+  box-shadow: none;
+}
+
+.verity-page .verity-leaflet-popup a.leaflet-popup-close-button {
+  color: var(--color-text-muted);
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  line-height: 22px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.verity-page .verity-leaflet-popup a.leaflet-popup-close-button:hover,
+.verity-page .verity-leaflet-popup a.leaflet-popup-close-button:focus-visible {
+  color: var(--color-text-primary);
+  background: var(--color-surface-hover);
+}

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import AccessibleDialog from '../a11y/AccessibleDialog';
 import psaMatrixImg from '../../assets/teamviewer/problem-solution-matrix.webp';
@@ -252,6 +252,9 @@ const projects = [
    Expanded Project Content
    ═══════════════════════════════════════════ */
 function ProjectBody({ project, onImageClick }) {
+    const impactGridRef = useRef(null);
+    const isImpactInView = useInView(impactGridRef);
+
     return (
         <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -429,7 +432,11 @@ function ProjectBody({ project, onImageClick }) {
             {/* Impact */}
             <div className="pt-8">
                 <p className="text-text-muted text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-6">The Impact</p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div
+                    ref={impactGridRef}
+                    data-in-view={isImpactInView ? 'true' : 'false'}
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-6"
+                >
                     {project.impact.map((item, i) => (
                         <motion.div
                             key={i}

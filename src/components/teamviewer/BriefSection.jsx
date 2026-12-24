@@ -31,6 +31,7 @@ const stats = [
 
 function StatCard({ value, label, sub, suffix, delay }) {
     const { count, ref } = useCounter(value);
+    const isInView = useInView(ref);
 
     return (
         <motion.div
@@ -50,6 +51,7 @@ function StatCard({ value, label, sub, suffix, delay }) {
             <div
                 className="relative z-10 text-7xl md:text-8xl lg:text-9xl font-black text-accent-text leading-none"
                 style={{ fontVariantNumeric: 'tabular-nums' }}
+                data-in-view={isInView ? 'true' : 'false'}
             >
                 {count}{suffix}
             </div>

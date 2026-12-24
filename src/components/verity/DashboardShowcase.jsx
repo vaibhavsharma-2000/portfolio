@@ -1,13 +1,39 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus } from 'lucide-react';
-import { MapContainer, TileLayer, Marker } from 'react-leaflet';
+import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus, CreditCard, Mail, Truck, X } from 'lucide-react';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { toast } from 'sonner';
 
 // ── Overview View: Net Profit Waterfall ──────────────────────
 function OverviewView() {
+    const [showFeeInsight, setShowFeeInsight] = useState(false);
+    const insightContainerRef = useRef(null);
+
+    useEffect(() => {
+        if (!showFeeInsight) return undefined;
+
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') {
+                setShowFeeInsight(false);
+            }
+        };
+
+        const handlePointerDown = (event) => {
+            if (!insightContainerRef.current?.contains(event.target)) {
+                setShowFeeInsight(false);
+            }
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+        document.addEventListener('mousedown', handlePointerDown);
+        return () => {
+            document.removeEventListener('keydown', handleKeyDown);
+            document.removeEventListener('mousedown', handlePointerDown);
+        };
+    }, [showFeeInsight]);
+
     const bars = [
         { label: 'Gross Sales', amount: '$100k', pct: 100, textClass: 'text-status-success', barClass: 'bg-status-success', type: 'pos' },
         { label: 'Returns', amount: '-$20k', pct: 64, textClass: 'text-status-danger', barClass: 'bg-status-danger', type: 'neg' },
@@ -50,11 +76,52 @@ function OverviewView() {
                         <span className="text-text-muted text-[10px] text-center leading-tight">{bar.label}</span>
                     </div>
                 ))}
-                {/* AI sparkle annotation */}
-                <div className="absolute top-0 right-8 group cursor-help" aria-hidden="true">
-                    <div className="relative bg-surface-elevated border border-accent-border p-1.5 rounded-full">
-                        <Sparkles size={10} className="text-accent-text" />
-                    </div>
+                {/* AI sparkle annotation button + toggleable tooltip */}
+                <div ref={insightContainerRef} className="absolute top-0 right-4 z-20">
+                    <button
+                        type="button"
+                        onClick={() => setShowFeeInsight((prev) => !prev)}
+                        aria-expanded={showFeeInsight}
+                        aria-controls="overview-fee-spike-tooltip"
+                        aria-label="Inspect AI marketplace fee spike insight"
+                        className="relative flex items-center justify-center w-8 h-8 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text"
+                    >
+                        <span className="relative bg-surface-elevated border border-accent-border p-1.5 rounded-full flex items-center justify-center hover:bg-accent-surface transition-colors">
+                            <Sparkles size={11} className="text-accent-text" aria-hidden="true" />
+                        </span>
+                    </button>
+
+                    <AnimatePresence>
+                        {showFeeInsight && (
+                            <motion.div
+                                id="overview-fee-spike-tooltip"
+                                role="tooltip"
+                                initial={{ opacity: 0, y: -4, scale: 0.96 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                exit={{ opacity: 0, y: -4, scale: 0.96 }}
+                                transition={{ duration: 0.15 }}
+                                className="absolute right-0 top-full mt-2 w-60 p-3 rounded-xl bg-surface-elevated border border-accent-border shadow-elevation-lg text-left"
+                            >
+                                <div className="flex items-center justify-between gap-2 mb-1.5">
+                                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-accent-text flex items-center gap-1">
+                                        <Sparkles size={10} aria-hidden="true" />
+                                        Marketplace Fee Spike
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowFeeInsight(false)}
+                                        aria-label="Close marketplace fee insight"
+                                        className="text-text-muted hover:text-text-primary transition-colors p-0.5 rounded"
+                                    >
+                                        <X size={11} aria-hidden="true" />
+                                    </button>
+                                </div>
+                                <p className="text-[11px] text-text-secondary leading-relaxed">
+                                    Zalando commission fees jumped <span className="text-status-danger font-mono font-bold">+3.4%</span> this week, cutting net payout by <span className="text-text-primary font-mono font-semibold">$4.2k</span>.
+                                </p>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
                 </div>
             </div>
         </div>
@@ -259,9 +326,14 @@ function RelationsView() {
         { name: 'Maria Garcia', date: 'Oct 28', initials: 'MG' },
     ];
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const [sentOffers, setSentOffers] = useState([]);
+    const [lastDispatched, setLastDispatched] = useState(null);
     const selectedUser = users[selectedIndex];
+    const isSelectedSent = sentOffers.includes(selectedUser.name);
 
     const handleSendOffer = () => {
+        setSentOffers((prev) => (prev.includes(selectedUser.name) ? prev : [...prev, selectedUser.name]));
+        setLastDispatched(selectedUser.name);
         toast('Birthday offer scheduled', {
             description: `Personalized VIP offer queued for ${selectedUser.name}.`,
             duration: 3000,
@@ -270,16 +342,22 @@ function RelationsView() {
 
     return (
         <div className="p-6 h-full flex flex-col">
-            <div className="flex items-center gap-2 mb-5">
-                <div className="p-1.5 rounded-lg bg-accent-surface border border-accent-border">
-                    <Gift size={14} className="text-accent-text" aria-hidden="true" />
+            <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2">
+                    <div className="p-1.5 rounded-lg bg-accent-surface border border-accent-border">
+                        <Gift size={14} className="text-accent-text" aria-hidden="true" />
+                    </div>
+                    <h4 className="text-text-primary font-medium text-sm">Upcoming Birthdays</h4>
                 </div>
-                <h4 className="text-text-primary font-medium text-sm">Upcoming Birthdays</h4>
+                <span className="text-[10px] font-mono text-text-muted">
+                    Selected: <span className="text-text-secondary">{selectedUser.name}</span>
+                </span>
             </div>
 
-            <div className="flex-1 space-y-2 overflow-y-auto scrollbar-hide">
+            <div className="flex-1 min-h-0 space-y-2 overflow-y-auto scrollbar-hide">
                 {users.map((user, i) => {
                     const isSelected = selectedIndex === i;
+                    const hasSentOffer = sentOffers.includes(user.name);
                     return (
                         <button
                             key={user.name}
@@ -290,34 +368,57 @@ function RelationsView() {
                                 isSelected ? 'bg-surface-hover border border-accent-border' : 'hover:bg-surface-hover border border-transparent'
                             }`}
                         >
-                            <span className="flex items-center gap-3">
+                            <span className="flex items-center gap-3 min-w-0">
                                 <span
                                     aria-hidden="true"
                                     className="w-7 h-7 rounded-full bg-accent-fill flex items-center justify-center text-[10px] font-bold text-accent-on-fill shrink-0"
                                 >
                                     {user.initials}
                                 </span>
-                                <span className="text-text-primary text-sm">{user.name}</span>
+                                <span className="text-text-primary text-sm truncate">{user.name}</span>
                             </span>
-                            <span className={`text-xs font-mono ${i === 0 ? 'text-status-success' : 'text-text-muted'}`}>{user.date}</span>
+                            <span className="flex items-center gap-2 shrink-0">
+                                {hasSentOffer && (
+                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-surface-elevated border border-status-success/40 text-[9px] font-mono text-status-success">
+                                        <CheckCircle size={9} aria-hidden="true" />
+                                        Sent
+                                    </span>
+                                )}
+                                <span className={`text-xs font-mono ${i === 0 ? 'text-status-success' : 'text-text-muted'}`}>{user.date}</span>
+                            </span>
                         </button>
                     );
                 })}
             </div>
 
-            <div className="mt-4 pt-4 border-t border-border-hairline">
+            <div className="mt-3 pt-3 border-t border-border-hairline space-y-2">
+                {lastDispatched && (
+                    <p
+                        role="status"
+                        aria-live="polite"
+                        className="text-[11px] font-mono text-status-success flex items-center justify-center gap-1.5"
+                    >
+                        <CheckCircle size={11} aria-hidden="true" />
+                        Offer queued for {lastDispatched}
+                    </p>
+                )}
                 <button
                     type="button"
                     onClick={handleSendOffer}
-                    className="w-full min-h-11 py-2.5 rounded-xl bg-accent-fill text-accent-on-fill text-xs font-bold flex items-center justify-center gap-2 hover:bg-accent-fill-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className={`w-full min-h-11 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
+                        isSelectedSent
+                            ? 'bg-surface-elevated border border-status-success/40 text-status-success hover:bg-surface-hover'
+                            : 'bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill'
+                    }`}
                 >
-                    <Sparkles size={12} aria-hidden="true" />
-                    Send Birthday Offer
+                    {isSelectedSent ? <CheckCircle size={12} aria-hidden="true" /> : <Sparkles size={12} aria-hidden="true" />}
+                    {isSelectedSent ? `Send Birthday Offer Again (${selectedUser.initials})` : 'Send Birthday Offer'}
                 </button>
             </div>
         </div>
     );
 }
+
 
 // ── Fulfillment View: Global Logistics ────────────────────────
 const DARK_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
@@ -336,6 +437,7 @@ function createPulseIcon(cssVar, accessibleLabel) {
     `,
         iconSize: [44, 44],
         iconAnchor: [22, 22],
+        popupAnchor: [0, -14],
     });
 
     if (accessibleLabel) {
@@ -350,7 +452,7 @@ function createPulseIcon(cssVar, accessibleLabel) {
     return icon;
 }
 
-function AccessibleHubMarker({ loc, icon, accessibleLabel, onHoverStart, onHoverEnd, onFocusHub, onBlurHub, onEscape }) {
+function AccessibleHubMarker({ loc, icon, accessibleLabel }) {
     const markerRef = useRef(null);
 
     const attachAccessibility = useCallback(
@@ -358,31 +460,32 @@ function AccessibleHubMarker({ loc, icon, accessibleLabel, onHoverStart, onHover
             const el = marker?.getElement();
             if (!el) return null;
             el.setAttribute('aria-label', accessibleLabel);
-            el.setAttribute('aria-describedby', `fulfillment-tooltip-${loc.id}`);
+            el.setAttribute('data-hub-id', loc.id);
 
-            const handleFocus = () => onFocusHub(loc.id);
-            const handleBlur = () => onBlurHub(loc.id);
+            const handleFocus = () => {
+                if (el.matches(':focus-visible')) {
+                    marker.openPopup();
+                }
+            };
             const handleKeyDown = (event) => {
                 if (event.key === 'Escape') {
                     event.preventDefault();
-                    onEscape();
+                    marker.closePopup();
                 } else if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    onFocusHub(loc.id);
+                    marker.openPopup();
                 }
             };
 
             el.addEventListener('focus', handleFocus);
-            el.addEventListener('blur', handleBlur);
             el.addEventListener('keydown', handleKeyDown);
 
             return () => {
                 el.removeEventListener('focus', handleFocus);
-                el.removeEventListener('blur', handleBlur);
                 el.removeEventListener('keydown', handleKeyDown);
             };
         },
-        [accessibleLabel, loc.id, onBlurHub, onEscape, onFocusHub]
+        [accessibleLabel, loc.id]
     );
 
     useEffect(() => {
@@ -402,14 +505,60 @@ function AccessibleHubMarker({ loc, icon, accessibleLabel, onHoverStart, onHover
                     const el = e.target.getElement();
                     if (el) {
                         el.setAttribute('aria-label', accessibleLabel);
-                        el.setAttribute('aria-describedby', `fulfillment-tooltip-${loc.id}`);
+                        el.setAttribute('data-hub-id', loc.id);
                     }
                 },
-                mouseover: () => onHoverStart(loc.id),
-                mouseout: () => onHoverEnd(loc.id),
-                click: () => onFocusHub(loc.id),
             }}
-        />
+        >
+            <Popup
+                className="verity-leaflet-popup"
+                autoPan={true}
+                autoPanPaddingTopLeft={[16, 36]}
+                autoPanPaddingBottomRight={[16, 16]}
+                closeButton={true}
+            >
+                <div className="p-3.5" data-popup-hub-id={loc.id}>
+                    <div className="flex items-center justify-between gap-2 mb-2.5 border-b border-border-hairline pb-2 pr-4">
+                        <span className="font-display font-medium text-[11px] text-text-primary">
+                            {loc.name}
+                        </span>
+                        <span
+                            className={`px-1.5 py-0.5 rounded text-[8px] font-mono border ${loc.status === 'critical'
+                                ? 'bg-canvas text-status-danger border-status-danger/40'
+                                : 'bg-canvas text-status-success border-status-success/40'
+                                }`}
+                        >
+                            {loc.badge}
+                        </span>
+                    </div>
+                    <div className="space-y-1.5 text-[10px] font-mono">
+                        <div className="flex justify-between">
+                            <span className="text-text-muted">Carrier:</span>
+                            <span className="text-text-primary">{loc.carrier}</span>
+                        </div>
+                        <div className="flex justify-between">
+                            <span className="text-text-muted">Status:</span>
+                            <span
+                                className={`flex items-center gap-1 ${loc.status === 'critical' ? 'text-status-danger' : 'text-status-success'
+                                    }`}
+                            >
+                                {loc.status === 'critical' ? <AlertTriangle size={8} aria-hidden="true" /> : <CheckCircle size={8} aria-hidden="true" />}
+                                {loc.statusLabel}
+                            </span>
+                        </div>
+                        <div className="flex justify-between items-center mt-2 pt-2 border-t border-border-hairline">
+                            <span className="text-text-muted">{loc.metric}:</span>
+                            <span
+                                className={`text-sm font-bold ${loc.status === 'critical' ? 'text-status-danger' : 'text-status-success'
+                                    }`}
+                            >
+                                {loc.metricValue}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </Popup>
+        </Marker>
     );
 }
 
@@ -425,7 +574,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '99.2%',
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
-        tooltipPos: 'left-[26%] top-[38%]',
         cssVar: '--color-status-success',
     },
     {
@@ -439,7 +587,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '18%',
         statusLabel: 'High Damage',
         badge: 'CRITICAL',
-        tooltipPos: 'left-[53%] top-[30%]',
         cssVar: '--color-status-danger',
     },
     {
@@ -453,7 +600,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '97.8%',
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
-        tooltipPos: 'left-[46%] top-[28%]',
         cssVar: '--color-status-success',
     },
     {
@@ -467,7 +613,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '96.5%',
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
-        tooltipPos: 'left-[62%] top-[48%]',
         cssVar: '--color-status-success',
     },
     {
@@ -481,7 +626,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '99.8%',
         statusLabel: 'On Time',
         badge: 'OPTIMAL',
-        tooltipPos: 'left-[78%] top-[38%]',
         cssVar: '--color-status-success',
     },
     {
@@ -495,7 +639,6 @@ const FULFILLMENT_LOCATIONS = [
         metricValue: '24%',
         statusLabel: 'Customs Hold',
         badge: 'DELAYED',
-        tooltipPos: 'left-[32%] top-[65%]',
         cssVar: '--color-status-danger',
     },
 ];
@@ -508,79 +651,6 @@ const LOCATION_ICONS = Object.fromEntries(
 );
 
 function FulfillmentView() {
-    const [activeRegion, setActiveRegion] = useState(null);
-    const focusedRegionRef = useRef(null);
-    const closeTimerRef = useRef(null);
-
-    const cancelPendingClose = useCallback(() => {
-        if (closeTimerRef.current) {
-            clearTimeout(closeTimerRef.current);
-            closeTimerRef.current = null;
-        }
-    }, []);
-
-    const handleHoverStart = useCallback(
-        (id) => {
-            cancelPendingClose();
-            setActiveRegion(id);
-        },
-        [cancelPendingClose]
-    );
-
-    const handleHoverEnd = useCallback(
-        (id) => {
-            cancelPendingClose();
-            closeTimerRef.current = setTimeout(() => {
-                if (focusedRegionRef.current !== id) {
-                    setActiveRegion((prev) => (prev === id ? null : prev));
-                }
-            }, 220);
-        },
-        [cancelPendingClose]
-    );
-
-    const handleFocusHub = useCallback(
-        (id) => {
-            cancelPendingClose();
-            focusedRegionRef.current = id;
-            setActiveRegion(id);
-        },
-        [cancelPendingClose]
-    );
-
-    const handleBlurHub = useCallback(
-        (id) => {
-            if (focusedRegionRef.current === id) {
-                focusedRegionRef.current = null;
-            }
-            setActiveRegion((prev) => (prev === id ? null : prev));
-        },
-        []
-    );
-
-    const handleDismissTooltip = useCallback(() => {
-        cancelPendingClose();
-        focusedRegionRef.current = null;
-        setActiveRegion(null);
-    }, [cancelPendingClose]);
-
-    useEffect(() => {
-        if (!activeRegion) return undefined;
-
-        const handleKeyDown = (event) => {
-            if (event.key === 'Escape') {
-                handleDismissTooltip();
-            }
-        };
-
-        document.addEventListener('keydown', handleKeyDown, true);
-        return () => document.removeEventListener('keydown', handleKeyDown, true);
-    }, [activeRegion, handleDismissTooltip]);
-
-    useEffect(() => {
-        return () => cancelPendingClose();
-    }, [cancelPendingClose]);
-
     return (
         <div className="h-full flex flex-col relative group">
             {/* Map Container */}
@@ -605,11 +675,6 @@ function FulfillmentView() {
                             loc={loc}
                             icon={LOCATION_ICONS[loc.id].icon}
                             accessibleLabel={LOCATION_ICONS[loc.id].label}
-                            onHoverStart={handleHoverStart}
-                            onHoverEnd={handleHoverEnd}
-                            onFocusHub={handleFocusHub}
-                            onBlurHub={handleBlurHub}
-                            onEscape={handleDismissTooltip}
                         />
                     ))}
                 </MapContainer>
@@ -628,65 +693,6 @@ function FulfillmentView() {
                         </div>
                     </div>
                 </div>
-
-                {/* Tooltips (Hoverable, focus-accessible, and Escape-dismissible) */}
-                <AnimatePresence>
-                    {FULFILLMENT_LOCATIONS.map((loc) => (
-                        activeRegion === loc.id && (
-                            <motion.div
-                                key={loc.id}
-                                id={`fulfillment-tooltip-${loc.id}`}
-                                role="tooltip"
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.15 }}
-                                onMouseEnter={cancelPendingClose}
-                                onMouseLeave={() => handleHoverEnd(loc.id)}
-                                className={`absolute w-56 p-4 rounded-xl shadow-elevation-lg z-[500] pointer-events-auto bg-surface-elevated border border-border-strong ${loc.tooltipPos}`}
-                            >
-                                <div className="flex items-center justify-between mb-3 border-b border-border-hairline pb-2">
-                                    <span className="font-display font-medium text-[11px] text-text-primary">
-                                        {loc.name}
-                                    </span>
-                                    <span
-                                        className={`px-1.5 py-0.5 rounded text-[9px] font-mono border ${loc.status === 'critical'
-                                            ? 'bg-canvas text-status-danger border-status-danger/40'
-                                            : 'bg-canvas text-status-success border-status-success/40'
-                                            }`}
-                                    >
-                                        {loc.badge}
-                                    </span>
-                                </div>
-                                <div className="space-y-2 text-[10px] font-mono">
-                                    <div className="flex justify-between">
-                                        <span className="text-text-muted">Carrier:</span>
-                                        <span className="text-text-primary">{loc.carrier}</span>
-                                    </div>
-                                    <div className="flex justify-between">
-                                        <span className="text-text-muted">Status:</span>
-                                        <span
-                                            className={`flex items-center gap-1 ${loc.status === 'critical' ? 'text-status-danger' : 'text-status-success'
-                                                }`}
-                                        >
-                                            {loc.status === 'critical' ? <AlertTriangle size={8} aria-hidden="true" /> : <CheckCircle size={8} aria-hidden="true" />}
-                                            {loc.statusLabel}
-                                        </span>
-                                    </div>
-                                    <div className="flex justify-between items-center mt-2 pt-2 border-t border-border-hairline">
-                                        <span className="text-text-muted">{loc.metric}:</span>
-                                        <span
-                                            className={`text-sm font-bold ${loc.status === 'critical' ? 'text-status-danger' : 'text-status-success'
-                                                }`}
-                                        >
-                                            {loc.metricValue}
-                                        </span>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        )
-                    ))}
-                </AnimatePresence>
 
                 {/* AI Alert Banner */}
                 <div className="absolute bottom-4 left-4 z-20 pointer-events-none">
@@ -730,49 +736,138 @@ function FulfillmentView() {
     );
 }
 
+const INITIAL_INTEGRATIONS = [
+    { id: 'shopify', name: 'Shopify', status: 'connected', iconClass: 'text-status-success', icon: <ShoppingBag size={14} aria-hidden="true" /> },
+    { id: 'google-ads', name: 'Google Ads', status: 'connected', iconClass: 'text-status-info', icon: <Globe size={14} aria-hidden="true" /> },
+    { id: 'meta-ads', name: 'Meta Ads', status: 'connected', iconClass: 'text-accent-text', icon: <span className="font-bold text-[10px]" aria-hidden="true">f</span> },
+    { id: 'dhl', name: 'DHL', status: 'warning', iconClass: 'text-status-warning', icon: <Package size={14} aria-hidden="true" /> },
+];
+
+const SAMPLE_SERVICES = [
+    { id: 'klaviyo', name: 'Klaviyo', category: 'CRM & Email', iconClass: 'text-status-success', icon: <Mail size={14} aria-hidden="true" /> },
+    { id: 'stripe', name: 'Stripe', category: 'Payments', iconClass: 'text-accent-text', icon: <CreditCard size={14} aria-hidden="true" /> },
+    { id: 'shipbob', name: 'ShipBob', category: '3PL Logistics', iconClass: 'text-status-info', icon: <Truck size={14} aria-hidden="true" /> },
+];
+
 // ── Integrations View: Ecosystem Grid ─────────────────────────
 function IntegrationsView() {
-    const integrations = [
-        { name: 'Shopify', status: 'connected', iconClass: 'text-status-success', icon: <ShoppingBag size={14} /> },
-        { name: 'Google Ads', status: 'connected', iconClass: 'text-status-info', icon: <Globe size={14} /> },
-        { name: 'Meta Ads', status: 'connected', iconClass: 'text-accent-text', icon: <div className="font-bold text-[10px]">f</div> },
-        { name: 'DHL', status: 'warning', iconClass: 'text-status-warning', icon: <Package size={14} /> },
-    ];
+    const [integrations, setIntegrations] = useState(INITIAL_INTEGRATIONS);
+    const [pickerOpen, setPickerOpen] = useState(false);
+
+    const availableServices = SAMPLE_SERVICES.filter(
+        (service) => !integrations.some((connected) => connected.id === service.id)
+    );
+
+    const handleConnectService = (service) => {
+        setIntegrations((prev) => [
+            ...prev,
+            {
+                id: service.id,
+                name: service.name,
+                status: 'connected',
+                iconClass: service.iconClass,
+                icon: service.icon,
+            },
+        ]);
+        setPickerOpen(false);
+        toast('Service connected', {
+            description: `${service.name} is now syncing live metrics into Verity.`,
+            duration: 3000,
+        });
+    };
 
     return (
         <div className="p-6 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center justify-between mb-4">
                 <h4 className="text-text-primary font-medium text-sm">Active Integrations</h4>
                 <div className="px-2 py-1 rounded bg-surface-elevated border border-status-success/30 text-status-success text-[10px] font-mono">
-                    All Systems Operational
+                    {integrations.length} Connected
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-                {integrations.map((app, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-surface-elevated border border-border-hairline hover:border-border-strong transition-colors group">
-                        <div className="flex justify-between items-start mb-2">
-                            <div className={`p-1.5 rounded-lg bg-canvas ${app.iconClass}`}>
-                                {app.icon}
+            <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide pr-0.5">
+                <div className="grid grid-cols-2 gap-2.5">
+                    {integrations.map((app) => (
+                        <div key={app.id} className="p-2.5 rounded-xl bg-surface-elevated border border-border-hairline hover:border-border-strong transition-colors group">
+                            <div className="flex justify-between items-start mb-1.5">
+                                <div className={`p-1.5 rounded-lg bg-canvas ${app.iconClass}`}>
+                                    {app.icon}
+                                </div>
+                                {app.status === 'connected' ? (
+                                    <div className="w-1.5 h-1.5 rounded-full bg-status-success" aria-hidden="true" />
+                                ) : (
+                                    <div className="w-1.5 h-1.5 rounded-full bg-status-warning animate-pulse" aria-hidden="true" />
+                                )}
                             </div>
-                            {app.status === 'connected' ? (
-                                <div className="w-1.5 h-1.5 rounded-full bg-status-success" aria-hidden="true" />
-                            ) : (
-                                <div className="w-1.5 h-1.5 rounded-full bg-status-warning animate-pulse" aria-hidden="true" />
-                            )}
+                            <p className="text-text-primary text-xs font-medium leading-tight">{app.name}</p>
+                            <p className="text-text-muted text-[10px] mt-0.5 font-mono">
+                                {app.status === 'connected' ? 'Synced' : 'Action Req.'}
+                            </p>
                         </div>
-                        <p className="text-text-primary text-xs font-medium">{app.name}</p>
-                        <p className="text-text-muted text-[10px] mt-0.5 font-mono">
-                            {app.status === 'connected' ? 'Synced' : 'Action Req.'}
-                        </p>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
 
-            {/* Add New Button */}
-            <div className="mt-3 pt-3 border-t border-border-hairline">
-                <button type="button" className="w-full min-h-11 py-2.5 rounded-lg border border-dashed border-border-strong text-text-secondary text-[10px] hover:bg-surface-hover hover:text-text-primary transition-colors flex items-center justify-center gap-2 cursor-pointer">
-                    <Plus size={10} /> Connect New Service
+            {/* Inline Service Picker & Add New Button */}
+            <div className="mt-3 pt-3 border-t border-border-hairline space-y-2.5">
+                <AnimatePresence>
+                    {pickerOpen && (
+                        <motion.div
+                            id="verity-service-picker"
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 6 }}
+                            transition={{ duration: 0.15 }}
+                            className="p-2.5 rounded-xl bg-surface-elevated border border-border-strong space-y-2"
+                        >
+                            <div className="flex items-center justify-between px-1">
+                                <span className="text-[10px] font-mono uppercase tracking-wider text-text-muted">
+                                    Select a service to connect
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => setPickerOpen(false)}
+                                    aria-label="Close service picker"
+                                    className="text-text-muted hover:text-text-primary p-0.5 rounded"
+                                >
+                                    <X size={11} aria-hidden="true" />
+                                </button>
+                            </div>
+                            {availableServices.length > 0 ? (
+                                <div className="grid grid-cols-3 gap-2">
+                                    {availableServices.map((service) => (
+                                        <button
+                                            key={service.id}
+                                            type="button"
+                                            onClick={() => handleConnectService(service)}
+                                            className="p-2 rounded-lg bg-canvas hover:bg-surface-hover border border-border-hairline hover:border-accent-border text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text"
+                                        >
+                                            <div className={`flex items-center gap-1.5 mb-1 ${service.iconClass}`}>
+                                                {service.icon}
+                                                <span className="text-[11px] font-medium text-text-primary truncate">{service.name}</span>
+                                            </div>
+                                            <p className="text-[9px] font-mono text-text-muted truncate">{service.category}</p>
+                                        </button>
+                                    ))}
+                                </div>
+                            ) : (
+                                <p className="text-[11px] font-mono text-status-success px-1 py-1">
+                                    All sample integrations are connected.
+                                </p>
+                            )}
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
+                <button
+                    type="button"
+                    onClick={() => setPickerOpen((prev) => !prev)}
+                    aria-expanded={pickerOpen}
+                    aria-controls="verity-service-picker"
+                    className="w-full min-h-11 py-2.5 rounded-lg border border-dashed border-border-strong text-text-secondary text-[11px] hover:bg-surface-hover hover:text-text-primary hover:border-accent-border transition-colors flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-text"
+                >
+                    <Plus size={11} aria-hidden="true" />
+                    {pickerOpen ? 'Close Service Picker' : 'Connect New Service'}
                 </button>
             </div>
         </div>
@@ -820,7 +915,7 @@ export function DashboardShowcase() {
                     transition={{ delay: 0.2 }}
                     className="text-text-secondary text-lg mb-20 max-w-2xl leading-relaxed"
                 >
-                    Three modular views, each solving one specific Job To Be Done uncovered in research. Every metric shown was deliberately chosen because merchants told us they were drowning in gross numbers that masked whether they were actually profitable.
+                    Six modular views, each solving one specific Job To Be Done uncovered in research. Every metric shown was deliberately chosen because merchants told us they were drowning in gross numbers that masked whether they were actually profitable.
                 </motion.p>
 
                 {/* View cards */}

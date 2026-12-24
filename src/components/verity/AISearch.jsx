@@ -71,6 +71,17 @@ export function AISearch() {
     useEffect(() => {
         const handleGlobalKeyDown = (event) => {
             if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+                const target = event.target;
+                const isOtherEditable =
+                    target instanceof HTMLElement &&
+                    target !== inputRef.current &&
+                    (target.tagName === 'INPUT' ||
+                        target.tagName === 'TEXTAREA' ||
+                        target.tagName === 'SELECT' ||
+                        target.isContentEditable);
+
+                if (isOtherEditable) return;
+
                 event.preventDefault();
                 inputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 inputRef.current?.focus();
@@ -160,6 +171,7 @@ export function AISearch() {
                             ref={inputRef}
                             type="text"
                             role="combobox"
+                            aria-label="Ask Verity AI"
                             aria-expanded={showSuggestions}
                             aria-controls="verity-ai-suggestions"
                             aria-autocomplete="list"

@@ -237,6 +237,7 @@ const UserFlow = () => {
                 zoomOnPinch={isInteractive}
                 elementsSelectable={isInteractive}
                 nodesDraggable={isInteractive}
+                edgesFocusable={false}
                 preventScrolling={false}
             >
                 <Background color="var(--color-border-strong)" gap={20} variant="dots" />

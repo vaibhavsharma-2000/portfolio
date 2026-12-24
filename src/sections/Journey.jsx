@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useInView } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useInView } from 'framer-motion';
 import { Briefcase, GraduationCap } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import { FilterPill } from '../components/ui';
@@ -240,8 +240,8 @@ const Journey = () => {
                             <div className="hidden md:block relative h-64 w-full pl-6">
                                 <div className="absolute left-6 top-0 bottom-0 w-[1px] bg-border-hairline">
                                     <motion.div
-                                        style={{ height: useTransform(scrollYProgress, [0, 1], ["0%", "100%"]) }}
-                                        className="w-full bg-accent-fill/60"
+                                        style={{ scaleY: scrollYProgress }}
+                                        className="w-full h-full origin-top will-change-transform bg-accent-fill/60"
                                     />
                                 </div>
                                 
@@ -252,7 +252,7 @@ const Journey = () => {
                                             key={`dot-${exp.id}`}
                                             type="button"
                                             onClick={() => scrollToCard(exp.id)}
-                                            className="group relative cursor-pointer rounded-full p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                            className="group relative cursor-pointer rounded-full min-w-6 min-h-6 flex items-center justify-center p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                                             aria-label={`Scroll to ${exp.role}`}
                                         >
                                             <motion.div
@@ -266,7 +266,7 @@ const Journey = () => {
                                                 }`}
                                             />
                                             {/* Hover / Focus Tooltip */}
-                                            <div className="absolute left-6 top-1/2 -translate-y-1/2 px-3 py-1 bg-surface-elevated border border-border-hairline rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                                            <div className="absolute left-8 top-1/2 -translate-y-1/2 px-3 py-1 bg-surface-elevated border border-border-hairline rounded-md opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                                                 <p className="text-[10px] font-mono text-text-secondary uppercase tracking-tighter">
                                                     {exp.date}
                                                 </p>

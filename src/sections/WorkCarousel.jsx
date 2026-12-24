@@ -1,4 +1,5 @@
 import { useRef, useState, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import { ArrowUpRight, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
@@ -102,10 +103,18 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
         return project.link;
     };
 
-    const isExternal = !!project.customButtons;
-    const linkProps = isExternal
-        ? { target: "_blank", rel: "noopener noreferrer" }
-        : {};
+    const linkHref = getLink();
+    const isExternal = Boolean(project.customButtons) || /^https?:\/\//.test(linkHref || "");
+    const ctaLabel = project.customButtons ? project.customButtons[0].label : "Explore Case Study";
+    const ctaAriaLabel = `${ctaLabel} — ${project.title}`;
+    const ctaClassName =
+        "group/btn flex items-center gap-3 rounded-full bg-text-primary px-6 md:px-8 py-3 md:py-4 text-sm font-bold text-canvas uppercase tracking-wider transition-all hover:bg-accent-fill hover:text-accent-on-fill hover:scale-105 shadow-elevation-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
+    const ctaContent = (
+        <>
+            {ctaLabel}
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" aria-hidden="true" />
+        </>
+    );
 
     return (
         <motion.div
@@ -188,16 +197,27 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
                 </div>
 
                 {/* CTA Button */}
-                <a
-                    href={getLink()}
-                    tabIndex={isActive ? 0 : -1}
-                    {...linkProps}
-                    className="group/btn flex items-center gap-3 rounded-full bg-text-primary px-6 md:px-8 py-3 md:py-4 text-sm font-bold text-canvas uppercase tracking-wider transition-all hover:bg-accent-fill hover:text-accent-on-fill hover:scale-105 shadow-elevation-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                    aria-label={`${project.customButtons ? project.customButtons[0].label : "Explore Case Study"} — ${project.title}`}
-                >
-                    {project.customButtons ? project.customButtons[0].label : "Explore Case Study"}
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" aria-hidden="true" />
-                </a>
+                {isExternal ? (
+                    <a
+                        href={linkHref}
+                        tabIndex={isActive ? 0 : -1}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={ctaClassName}
+                        aria-label={ctaAriaLabel}
+                    >
+                        {ctaContent}
+                    </a>
+                ) : (
+                    <Link
+                        to={linkHref}
+                        tabIndex={isActive ? 0 : -1}
+                        className={ctaClassName}
+                        aria-label={ctaAriaLabel}
+                    >
+                        {ctaContent}
+                    </Link>
+                )}
             </div>
         </motion.div>
     );

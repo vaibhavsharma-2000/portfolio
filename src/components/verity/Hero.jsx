@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Play } from 'lucide-react';
 import { ActionPill } from '../ui';
+import CaseStudySummary, { CaseStudySubtitle } from '../CaseStudySummary';
 
 const FIGMA_SITE = 'https://yang-dull-27767610.figma.site/';
 
@@ -12,10 +13,10 @@ export function Hero() {
     return (
         <>
             {/* ── Hero Title ─────────────────────────────────────── */}
-            <section className="min-h-screen flex flex-col justify-center px-8 md:px-12 relative overflow-hidden bg-canvas">
-                <div className="max-w-[1160px] mx-auto w-full z-10 py-24">
+            <section className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative overflow-hidden bg-canvas">
+                <div className="max-w-7xl mx-auto w-full z-10">
                     {/* Eyebrow Pill */}
-                    <div className="mb-7">
+                    <div className="mb-4">
                         <motion.span
                             initial={{ y: 12 }}
                             animate={{ y: 0 }}
@@ -31,17 +32,19 @@ export function Hero() {
                         initial={{ y: 16 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-serif font-medium text-text-primary text-6xl sm:text-7xl md:text-[88px] leading-[0.95] tracking-[0.02em] uppercase mb-9"
+                        className="font-serif font-medium text-text-primary text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] tracking-[0.02em] uppercase mb-3.5"
                     >
                         VERITY
                     </motion.h1>
+
+                    <CaseStudySubtitle slug="verity" className="mb-6" />
 
                     {/* Action Buttons Row */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, duration: 0.7 }}
-                        className="mb-16 flex items-center gap-4 flex-wrap"
+                        className="mb-8 flex items-center gap-3.5 flex-wrap"
                     >
                         <ActionPill
                             onClick={() => {
@@ -69,12 +72,14 @@ export function Hero() {
                         </ActionPill>
                     </motion.div>
 
+                    <CaseStudySummary slug="verity" className="mb-6" />
+
                     {/* Metadata Panel */}
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3, duration: 0.7 }}
-                        className="bg-surface border border-border-hairline rounded-xl px-7 py-7 md:px-9 md:py-8"
+                        className="bg-surface border border-border-hairline rounded-xl px-6 py-6 md:px-8 md:py-7"
                     >
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                             <div>
