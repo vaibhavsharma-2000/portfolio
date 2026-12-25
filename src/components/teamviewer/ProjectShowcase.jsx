@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { ScrollRegion } from '../ui';
 import psaMatrixImg from '../../assets/teamviewer/problem-solution-matrix.webp';
 import heuristicEvalImg from '../../assets/teamviewer/heuristic-evaluation.webp';
 
@@ -42,9 +43,13 @@ function FlowArrow({ delay }) {
     );
 }
 
-function HorizFlow({ nodes }) {
+function HorizFlow({ nodes, label = 'Pipeline architecture flow diagram' }) {
     return (
-        <div className="w-full overflow-x-auto py-5 px-1">
+        <ScrollRegion
+            orientation="horizontal"
+            label={label}
+            className="w-full py-5 px-1 rounded-2xl"
+        >
             <div className="flex items-center justify-start gap-0 min-w-max">
                 {nodes.map((n, i) => (
                     <div key={i} className="flex items-center">
@@ -53,7 +58,7 @@ function HorizFlow({ nodes }) {
                     </div>
                 ))}
             </div>
-        </div>
+        </ScrollRegion>
     );
 }
 
@@ -284,7 +289,7 @@ function ProjectBody({ project, onImageClick }) {
             {project.flowNodes && (
                 <div className="mt-8 mb-12">
                     <p className="text-white/30 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase mb-5">Pipeline Architecture</p>
-                    <div className="bg-[#06040f] rounded-3xl border border-white/5 px-6 py-4 overflow-x-auto shadow-2xl">
+                    <div className="bg-[#06040f] rounded-3xl border border-white/5 px-6 py-4 shadow-2xl">
                         <HorizFlow nodes={project.flowNodes} />
                     </div>
                 </div>
