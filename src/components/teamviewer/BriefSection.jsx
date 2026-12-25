@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 
 // Animated counter hook
 function useCounter(target, duration = 1.8) {
@@ -34,7 +34,7 @@ function StatCard({ value, label, sub, suffix, delay }) {
     const isInView = useInView(ref);
 
     return (
-        <motion.div
+        <m.div
             ref={ref}
             initial={{ opacity: 0, y: 30, scale: 0.9 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -64,7 +64,7 @@ function StatCard({ value, label, sub, suffix, delay }) {
 
             {/* Bottom accent line */}
             <div className="relative z-10 mt-5 w-12 h-[2px] bg-gradient-to-r from-[#4361EE] to-transparent rounded-full mx-auto md:ml-0" />
-        </motion.div>
+        </m.div>
     );
 }
 
@@ -74,7 +74,7 @@ export function BriefSection() {
             <div className="max-w-5xl mx-auto relative z-10">
 
                 {/* Section label */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -82,10 +82,10 @@ export function BriefSection() {
                 >
                     <div className="section-line w-8 h-[1px] bg-[#4361EE]" />
                     <span className="text-[#4361EE] font-bold tracking-[0.3em] uppercase text-xs">The Brief</span>
-                </motion.div>
+                </m.div>
 
                 {/* Pull Quote */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -96,13 +96,13 @@ export function BriefSection() {
                         Bridging rigorous qualitative research with{' '}
                         <span className="text-[#4361EE]">scalable AI operations</span>.
                     </p>
-                </motion.div>
+                </m.div>
 
                 {/* Stacked Layout: Text on top, Stats horizontally below */}
                 <div className="flex flex-col gap-20">
 
                     {/* Description */}
-                    <motion.p
+                    <m.p
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -114,7 +114,7 @@ export function BriefSection() {
                         into structured insight engines, validating flagship prototypes against
                         objective frameworks, and building knowledge systems that made past research
                         permanently accessible.
-                    </motion.p>
+                    </m.p>
 
                     {/* Stats — Horizontal Row */}
                     <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-20 md:gap-12 pt-12 border-t border-white/5">

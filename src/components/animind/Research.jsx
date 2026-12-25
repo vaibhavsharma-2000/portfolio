@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Section } from "./Section";
 import { ImageWithFallback } from "./ImageWithFallback";
 
@@ -48,7 +48,7 @@ export function Research() {
                 />
             </div>
 
-            <motion.div
+            <m.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
@@ -63,14 +63,14 @@ export function Research() {
                 <blockquote className="text-xl md:text-2xl italic text-white leading-relaxed">
                     "When I crave a new anime with a specific visual aesthetic, <span className="text-[#ff4d6d]">I want to visually scan the entire global catalog and bypass limited subscription algorithms</span> so that I can discover the perfect stylistic match regardless of which platform owns the license."
                 </blockquote>
-            </motion.div>
+            </m.div>
         </Section>
     );
 }
 
 function PersonaCard({ name, title, archetype, avatar, goal, frustrations }) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -110,6 +110,6 @@ function PersonaCard({ name, title, archetype, avatar, goal, frustrations }) {
                     </ul>
                 </div>
             </div>
-        </motion.div>
+        </m.div>
     );
 }

@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { m, AnimatePresence, useInView } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import psaMatrixImg from '../../assets/teamviewer/problem-solution-matrix.webp';
@@ -10,7 +10,7 @@ import heuristicEvalImg from '../../assets/teamviewer/heuristic-evaluation.webp'
    ═══════════════════════════════════════════ */
 function FlowNode({ label, isActive, delay, isDecision }) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -23,13 +23,13 @@ function FlowNode({ label, isActive, delay, isDecision }) {
             style={{ maxWidth: '130px', minWidth: '90px' }}
         >
             {label}
-        </motion.div>
+        </m.div>
     );
 }
 
 function FlowArrow({ delay }) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, scaleX: 0 }}
             animate={{ opacity: 1, scaleX: 1 }}
             transition={{ delay, duration: 0.3 }}
@@ -38,7 +38,7 @@ function FlowArrow({ delay }) {
         >
             <div className="flow-connector w-5 md:w-8 h-[1.5px] bg-gradient-to-r from-[#4361EE]/50 to-[#4361EE]" />
             <div className="border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent border-l-[7px] border-l-[#4361EE]" />
-        </motion.div>
+        </m.div>
     );
 }
 
@@ -59,7 +59,7 @@ function HorizFlow({ nodes }) {
 
 function VertArrow({ delay }) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, scaleY: 0 }}
             animate={{ opacity: 1, scaleY: 1 }}
             transition={{ delay }}
@@ -68,7 +68,7 @@ function VertArrow({ delay }) {
         >
             <div className="flow-connector w-[1.5px] h-5 bg-gradient-to-b from-[#4361EE]/50 to-[#4361EE]" />
             <div className="border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[7px] border-t-[#4361EE]" />
-        </motion.div>
+        </m.div>
     );
 }
 
@@ -82,7 +82,7 @@ function KnowledgeAgentDiagram() {
             <FlowNode label="Custom AI Agent (UXR Only)" delay={0.35} isDecision />
             <VertArrow delay={0.45} />
             <FlowNode label="Query Router" delay={0.5} isDecision />
-            <motion.div
+            <m.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6 }}
@@ -93,7 +93,7 @@ function KnowledgeAgentDiagram() {
                         {q}
                     </div>
                 ))}
-            </motion.div>
+            </m.div>
         </div>
     );
 }
@@ -258,7 +258,7 @@ function ProjectBody({ project, onImageClick }) {
     const isImpactInView = useInView(impactGridRef);
 
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -306,7 +306,7 @@ function ProjectBody({ project, onImageClick }) {
                     <div className="absolute left-[20px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#4361EE]/40 via-[#4361EE]/20 to-transparent" />
 
                     {project.steps.map((step, i) => (
-                        <motion.div
+                        <m.div
                             key={i}
                             initial={{ opacity: 0, x: -16 }}
                             whileInView={{ opacity: 1, x: 0 }}
@@ -321,7 +321,7 @@ function ProjectBody({ project, onImageClick }) {
                                 <h5 className="text-lg md:text-xl font-semibold text-white mb-3">{step.title}</h5>
                                 <p className="text-white/55 text-base md:text-lg leading-relaxed">{step.description}</p>
                                 {step.image && (
-                                    <motion.button
+                                    <m.button
                                         type="button"
                                         aria-label={`Expand image: ${step.imageAlt}`}
                                         aria-haspopup="dialog"
@@ -349,10 +349,10 @@ function ProjectBody({ project, onImageClick }) {
                                                 Click to Expand
                                             </span>
                                         </span>
-                                    </motion.button>
+                                    </m.button>
                                 )}
                             </div>
-                        </motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>
@@ -440,7 +440,7 @@ function ProjectBody({ project, onImageClick }) {
                     className="grid grid-cols-1 sm:grid-cols-3 gap-6"
                 >
                     {project.impact.map((item, i) => (
-                        <motion.div
+                        <m.div
                             key={i}
                             initial={{ opacity: 0, y: 16 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -451,7 +451,7 @@ function ProjectBody({ project, onImageClick }) {
                             <span className="text-3xl lg:text-4xl mb-4 block opacity-90">{item.icon}</span>
                             <p className="text-white font-semibold text-base lg:text-lg mb-2">{item.headline}</p>
                             <p className="text-white/45 text-sm leading-relaxed">{item.detail}</p>
-                        </motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>
@@ -463,7 +463,7 @@ function ProjectBody({ project, onImageClick }) {
                     <p className="font-serif text-xl md:text-3xl text-white/80 leading-relaxed italic">{project.takeaway}</p>
                 </div>
             )}
-        </motion.div>
+        </m.div>
     );
 }
 
@@ -493,7 +493,7 @@ export function ProjectShowcase() {
             <div className="max-w-4xl mx-auto">
 
                 {/* Section header */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -501,16 +501,16 @@ export function ProjectShowcase() {
                 >
                     <div className="section-line w-8 h-[1px] bg-[#4361EE]" />
                     <span className="text-[#4361EE] font-bold tracking-[0.3em] uppercase text-xs">Key Initiatives & Projects</span>
-                </motion.div>
+                </m.div>
 
-                <motion.h2
+                <m.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="font-serif text-4xl md:text-6xl text-white mb-20"
                 >
                     The Work.
-                </motion.h2>
+                </m.h2>
 
                 {/* Accordion */}
                 <div className="space-y-12 md:space-y-16 border-t border-white/10 pt-10">
@@ -550,7 +550,7 @@ export function ProjectShowcase() {
                                         {/* Skill pills (visible only when closed) */}
                                         <AnimatePresence>
                                             {!isOpen && (
-                                                <motion.div
+                                                <m.div
                                                     initial={{ opacity: 0, height: 0 }}
                                                     animate={{ opacity: 1, height: 'auto' }}
                                                     exit={{ opacity: 0, height: 0 }}
@@ -562,7 +562,7 @@ export function ProjectShowcase() {
                                                             {s}
                                                         </span>
                                                     ))}
-                                                </motion.div>
+                                                </m.div>
                                             )}
                                         </AnimatePresence>
                                     </div>
@@ -575,13 +575,13 @@ export function ProjectShowcase() {
                                     }`}>
                                         <AnimatePresence mode="wait">
                                             {isOpen ? (
-                                                <motion.span key="minus" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.3 }}>
+                                                <m.span key="minus" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.3 }}>
                                                     <Minus className="w-5 h-5 md:w-6 md:h-6" />
-                                                </motion.span>
+                                                </m.span>
                                             ) : (
-                                                <motion.span key="plus" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.3 }}>
+                                                <m.span key="plus" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.3 }}>
                                                     <Plus className="w-5 h-5 md:w-6 md:h-6" />
-                                                </motion.span>
+                                                </m.span>
                                             )}
                                         </AnimatePresence>
                                     </div>
@@ -590,7 +590,7 @@ export function ProjectShowcase() {
                                 {/* ── Expanded Body ── */}
                                 <AnimatePresence>
                                     {isOpen && (
-                                        <motion.div
+                                        <m.div
                                             key="body"
                                             initial={{ height: 0, opacity: 0 }}
                                             animate={{ height: 'auto', opacity: 1 }}
@@ -601,7 +601,7 @@ export function ProjectShowcase() {
                                             <div className="px-0 md:pl-20 mt-4 md:mt-8">
                                                 <ProjectBody project={project} onImageClick={handleOpenLightbox} />
                                             </div>
-                                        </motion.div>
+                                        </m.div>
                                     )}
                                 </AnimatePresence>
                             </div>
@@ -624,7 +624,7 @@ export function ProjectShowcase() {
                     {lightboxImage && (
                         <Dialog.Portal forceMount key={lightboxImage.src}>
                             <Dialog.Overlay asChild forceMount>
-                                <motion.div
+                                <m.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
@@ -642,7 +642,7 @@ export function ProjectShowcase() {
                                     lightboxTriggerRef.current?.focus();
                                 }}
                             >
-                                <motion.div
+                                <m.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
@@ -661,7 +661,7 @@ export function ProjectShowcase() {
                                         Full-screen preview of {lightboxImage.alt || 'research diagram'}. Press Escape or activate the close button to dismiss.
                                     </Dialog.Description>
                                     <Dialog.Close asChild>
-                                        <motion.button
+                                        <m.button
                                             type="button"
                                             aria-label="Close expanded image"
                                             whileHover={{ scale: 1.05 }}
@@ -669,9 +669,9 @@ export function ProjectShowcase() {
                                             className="fixed top-6 right-6 z-10 pointer-events-auto cursor-pointer w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4361EE] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
                                         >
                                             <span aria-hidden="true" className="text-lg leading-none">✕</span>
-                                        </motion.button>
+                                        </m.button>
                                     </Dialog.Close>
-                                    <motion.div
+                                    <m.div
                                         initial={{ scale: 0.9, opacity: 0 }}
                                         animate={{ scale: 1, opacity: 1 }}
                                         exit={{ scale: 0.9, opacity: 0 }}
@@ -686,8 +686,8 @@ export function ProjectShowcase() {
                                             decoding="async"
                                             className="max-w-full max-h-[85vh] w-auto h-auto rounded-2xl shadow-2xl border border-white/10 object-contain"
                                         />
-                                    </motion.div>
-                                </motion.div>
+                                    </m.div>
+                                </m.div>
                             </Dialog.Content>
                         </Dialog.Portal>
                     )}

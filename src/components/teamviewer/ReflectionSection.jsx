@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 export function ReflectionSection() {
     return (
@@ -6,7 +6,7 @@ export function ReflectionSection() {
             <section className="py-28 px-6 md:px-20 bg-[#0a0a0a] relative overflow-hidden">
                 <div className="max-w-4xl mx-auto text-center">
 
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
@@ -15,9 +15,9 @@ export function ReflectionSection() {
                         <div className="w-8 h-[1px] bg-[#4361EE]" />
                         <span className="text-[#4361EE] font-bold tracking-[0.3em] uppercase text-xs">Reflection</span>
                         <div className="w-8 h-[1px] bg-[#4361EE]" />
-                    </motion.div>
+                    </m.div>
 
-                    <motion.p
+                    <m.p
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -26,9 +26,9 @@ export function ReflectionSection() {
                     >
                         A great researcher catches what even the most talented designer might{' '}
                         <span className="text-[#4361EE]">scroll past</span>.
-                    </motion.p>
+                    </m.p>
 
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 24 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -48,7 +48,7 @@ export function ReflectionSection() {
                             These weren't just lessons in methodology — they were lessons in how to make research
                             impossible to ignore.
                         </p>
-                    </motion.div>
+                    </m.div>
                 </div>
 
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#4361EE]/5 blur-[250px] rounded-full pointer-events-none" />

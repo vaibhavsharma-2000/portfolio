@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { BookOpen, Search, Users } from 'lucide-react';
 
 export function ReflectionSection() {
@@ -6,7 +6,7 @@ export function ReflectionSection() {
         <section className="py-32 px-8 md:px-20 bg-[#0a0a0a] relative overflow-hidden border-t border-white/5">
             <div className="max-w-7xl mx-auto relative z-10">
                 {/* Reflection Content */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -53,10 +53,10 @@ export function ReflectionSection() {
                             );
                         })}
                     </div>
-                </motion.div>
+                </m.div>
 
                 {/* Bottom CTA */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -76,7 +76,7 @@ export function ReflectionSection() {
                         Open live site
                         <span>↗</span>
                     </a>
-                </motion.div>
+                </m.div>
             </div>
         </section>
     );

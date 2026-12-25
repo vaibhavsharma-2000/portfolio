@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Search, DollarSign, TrendingUp, Users, BarChart3, Package, Target, Sparkles, Layers } from 'lucide-react';
 import { toast } from 'sonner';
 import { useComboboxKeyboard } from '../a11y/useComboboxKeyboard';
@@ -108,7 +108,7 @@ export function AISearch() {
 
             <div className="max-w-4xl relative z-10">
                 {/* Label removed - moved to parent container */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -116,18 +116,18 @@ export function AISearch() {
                 >
                     <div className="w-8 h-[1px] bg-[#7B61FF]" />
                     <span className="text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs">Intelligence Layer</span>
-                </motion.div>
+                </m.div>
 
-                <motion.h2
+                <m.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="font-serif text-4xl md:text-6xl leading-tight mb-4"
                 >
                     Intelligence, on Demand.
-                </motion.h2>
+                </m.h2>
 
-                <motion.p
+                <m.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -135,10 +135,10 @@ export function AISearch() {
                     className="text-white/40 text-lg mb-16 leading-relaxed"
                 >
                     A global command center that predicts intent. The search bar reveals AI-powered actions when focused, eliminating the need to navigate between dashboards.
-                </motion.p>
+                </m.p>
 
                 {/* Interactive Search Demo */}
-                <motion.div
+                <m.div
                     ref={containerRef}
                     onBlur={handleContainerBlur}
                     initial={{ opacity: 0, y: 30 }}
@@ -216,7 +216,7 @@ export function AISearch() {
                     {/* Dropdown */}
                     <AnimatePresence>
                         {showSuggestions && (
-                            <motion.div
+                            <m.div
                                 initial={{ opacity: 0, y: -4 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -4 }}
@@ -306,13 +306,13 @@ export function AISearch() {
                                         <span className="text-[9px] text-white/25">to navigate</span>
                                     </div>
                                 </div>
-                            </motion.div>
+                            </m.div>
                         )}
                     </AnimatePresence>
-                </motion.div>
+                </m.div>
 
                 {/* Technical note */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -340,7 +340,7 @@ export function AISearch() {
                             </div>
                         );
                     })}
-                </motion.div>
+                </m.div>
             </div>
         </section>
     );

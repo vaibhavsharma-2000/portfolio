@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Zap, Palette, Code2, Rocket } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import Marquee from '../components/Marquee';
@@ -43,7 +43,7 @@ const StepCard = ({ step, index }) => {
     const Icon = step.icon;
 
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -94,7 +94,7 @@ const StepCard = ({ step, index }) => {
                     <div className="hidden lg:block absolute top-1/2 -right-[1px] w-8 h-[1px] bg-gradient-to-r from-white/10 to-transparent translate-x-full z-20" />
                 )}
             </div>
-        </motion.div>
+        </m.div>
     );
 };
 
@@ -104,7 +104,7 @@ const AIProcess = () => {
             <div className="px-6 max-w-7xl mx-auto">
                 <SectionHeader title="My AI-Powered Development Workflow" />
 
-                <motion.p
+                <m.p
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -112,7 +112,7 @@ const AIProcess = () => {
                 >
                     From concept to deployed product in days, not months. I leverage cutting-edge AI tools
                     to deliver production-quality websites and applications at startup speed.
-                </motion.p>
+                </m.p>
 
                 {/* Process Steps */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16 md:mb-20">
@@ -122,7 +122,7 @@ const AIProcess = () => {
                 </div>
 
                 {/* AI Tools Marquee */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -132,7 +132,7 @@ const AIProcess = () => {
                         Powered by
                     </p>
                     <Marquee items={aiTools} speed={25} separator="✦" label="AI tools" />
-                </motion.div>
+                </m.div>
             </div>
         </section>
     );

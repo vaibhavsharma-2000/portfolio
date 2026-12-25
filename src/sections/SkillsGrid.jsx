@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Search, Layers, Brain, Code2, Compass, Languages, Wrench } from 'lucide-react';
 
 const Highlight = ({ children, color }) => (
@@ -46,7 +46,7 @@ const SkillCard = ({ title, subtitle, size, color, icon: Icon, index }) => {
     const spotlightTop = useTransform(mouseY, [-0.5, 0.5], ["0%", "100%"]);
 
     return (
-        <motion.div
+        <m.div
             variants={{
                 hidden: { opacity: 0, y: 50 },
                 visible: { opacity: 1, y: 0 }
@@ -71,7 +71,7 @@ const SkillCard = ({ title, subtitle, size, color, icon: Icon, index }) => {
                 />
 
                 {/* Spotlight Effect on Border */}
-                <motion.div
+                <m.div
                     style={{
                         background: useMotionTemplate`
                             radial-gradient(
@@ -97,19 +97,19 @@ const SkillCard = ({ title, subtitle, size, color, icon: Icon, index }) => {
 
                     {/* Content */}
                     <div className="relative">
-                        <motion.h3
+                        <m.h3
                             className="text-3xl font-serif font-bold text-white mb-4 leading-tight tracking-wide"
                             style={{ textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}
                         >
                             {title}
-                        </motion.h3>
+                        </m.h3>
                         <p className="text-white/70 text-sm font-sans leading-relaxed tracking-wide">
                             {subtitle}
                         </p>
                     </div>
                 </div>
             </div>
-        </motion.div>
+        </m.div>
     );
 };
 
@@ -178,7 +178,7 @@ const SkillsGrid = () => {
 
     return (
         <section className="bg-[#0a0a0a] pb-32 px-6 max-w-7xl mx-auto">
-            <motion.div
+            <m.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-100px" }}
@@ -190,7 +190,7 @@ const SkillsGrid = () => {
                 {cards.map((card, index) => (
                     <SkillCard key={index} index={index} {...card} />
                 ))}
-            </motion.div>
+            </m.div>
         </section>
     );
 };

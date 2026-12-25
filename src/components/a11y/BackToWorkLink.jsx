@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
-const MotionLink = motion.create(Link);
+const MotionLink = m.create(Link);
 
 /**
  * Single semantic React Router Link with Framer Motion styling,
@@ -10,7 +10,7 @@ const MotionLink = motion.create(Link);
  */
 export function BackToWorkLink({ to = '/#work', label = 'Back to Work', className = '' }) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
@@ -25,7 +25,7 @@ export function BackToWorkLink({ to = '/#work', label = 'Back to Work', classNam
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span className="text-sm font-bold tracking-widest uppercase">{label}</span>
             </MotionLink>
-        </motion.div>
+        </m.div>
     );
 }
 

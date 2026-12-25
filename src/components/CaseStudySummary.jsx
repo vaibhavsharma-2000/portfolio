@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { getCaseStudySummary } from '../data/caseStudySummaries';
 
 export function CaseStudySubtitle({ slug, summary: summaryProp, className = '' }) {
@@ -6,7 +6,7 @@ export function CaseStudySubtitle({ slug, summary: summaryProp, className = '' }
     if (!summary?.subtitle) return null;
 
     return (
-        <motion.p
+        <m.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -14,7 +14,7 @@ export function CaseStudySubtitle({ slug, summary: summaryProp, className = '' }
             data-testid="case-study-subtitle"
         >
             {summary.subtitle}
-        </motion.p>
+        </m.p>
     );
 }
 
@@ -26,7 +26,7 @@ export default function CaseStudySummary({ slug, summary: summaryProp, className
     const outcomeColor = summary.outcomeAccentColor ?? accentColor;
 
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -71,6 +71,6 @@ export default function CaseStudySummary({ slug, summary: summaryProp, className
                     {summary.outcome}
                 </p>
             </article>
-        </motion.div>
+        </m.div>
     );
 }

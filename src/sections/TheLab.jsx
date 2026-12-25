@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { useState, useRef, useEffect } from 'react';
 
 const experiments = [
@@ -30,14 +30,14 @@ const TypingEffect = ({ text }) => {
     return (
         <div className="font-mono text-xs text-brand/80 leading-relaxed p-4">
             {text.split('\n').map((line, i) => (
-                <motion.div
+                <m.div
                     key={i}
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.4, duration: 0.3 }}
                 >
                     {line}
-                </motion.div>
+                </m.div>
             ))}
         </div>
     );
@@ -57,7 +57,7 @@ const BouncingShape = () => {
 
     return (
         <div className="flex items-center justify-center h-full">
-            <motion.div
+            <m.div
                 className="w-12 h-12 bg-brand rounded-xl"
                 animate={
                     prefersReducedMotion
@@ -88,7 +88,7 @@ const LiveChart = () => {
     return (
         <div className="flex items-end justify-center gap-2 h-full pb-8 px-4">
             {[1, 2, 3, 4, 5].map((bar, idx) => (
-                <motion.div
+                <m.div
                     key={bar}
                     className="w-4 bg-brand/80 rounded-t-sm"
                     animate={
@@ -116,7 +116,7 @@ const ExperimentCard = ({ data }) => {
     const [isHovered, setIsHovered] = useState(false);
 
     return (
-        <motion.div
+        <m.div
             className="relative min-w-[300px] md:min-w-[350px] h-[400px] bg-white/5 border border-white/10 rounded-3xl overflow-hidden cursor-pointer group"
             onHoverStart={() => setIsHovered(true)}
             onHoverEnd={() => setIsHovered(false)}
@@ -162,7 +162,7 @@ const ExperimentCard = ({ data }) => {
                     </svg>
                 </div>
             </div>
-        </motion.div>
+        </m.div>
     );
 };
 
@@ -179,11 +179,11 @@ const TheLab = () => {
     return (
         <section className="bg-dark pb-32 overflow-hidden">
             <div className="pl-6 md:pl-[max(10vw,2rem)]">
-                <motion.div
+                <m.div
                     ref={carouselRef}
                     className="cursor-grab active:cursor-grabbing overflow-hidden"
                 >
-                    <motion.div
+                    <m.div
                         drag="x"
                         dragConstraints={{ right: 0, left: -width }}
                         className="flex gap-8"
@@ -191,8 +191,8 @@ const TheLab = () => {
                         {experiments.map((exp) => (
                             <ExperimentCard key={exp.id} data={exp} />
                         ))}
-                    </motion.div>
-                </motion.div>
+                    </m.div>
+                </m.div>
             </div>
         </section>
     );

@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { cn } from './cn';
 
 const variantStyles = {
@@ -30,7 +30,7 @@ const ActionPill = forwardRef(function ActionPill(
     ref
 ) {
     const isMotion = Boolean(motionProps);
-    const Component = as || (href ? (isMotion ? motion.a : 'a') : (isMotion ? motion.button : 'button'));
+    const Component = as || (href ? (isMotion ? m.a : 'a') : (isMotion ? m.button : 'button'));
 
     const classes = cn(
         'inline-flex items-center justify-center gap-2 rounded-full font-bold transition-all duration-200 select-none cursor-pointer',
@@ -41,7 +41,7 @@ const ActionPill = forwardRef(function ActionPill(
     );
 
     const extraProps = {};
-    if (!href && (Component === 'button' || Component === motion.button)) {
+    if (!href && (Component === 'button' || Component === m.button)) {
         extraProps.type = type || 'button';
     }
     if (href) {
