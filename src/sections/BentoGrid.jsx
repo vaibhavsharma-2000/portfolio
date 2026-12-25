@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Search, Layers, Brain, Code2, Compass, Languages, Wrench } from 'lucide-react';
 import FluidCard from '../components/FluidCard';
 
@@ -48,7 +48,7 @@ const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
     `;
 
     return (
-        <motion.div
+        <m.div
             ref={ref}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
@@ -65,7 +65,7 @@ const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
             <FluidCard
                 className="flex-1 w-full rounded-3xl bg-white/5 p-[1px]"
                 decorative={
-                    <motion.div
+                    <m.div
                         style={{ background: spotlightBackground }}
                         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     />
@@ -95,7 +95,7 @@ const BentoCard = ({ title, subtitle, size, color, icon: Icon }) => {
                     </div>
                 </FluidCard>
             </FluidCard>
-        </motion.div>
+        </m.div>
     );
 };
 

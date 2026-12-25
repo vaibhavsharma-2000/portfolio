@@ -1,6 +1,6 @@
 import { useRef, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { m, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import { ArrowUpRight, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
 import { INTERNAL_CASE_STUDIES } from "../data/caseStudies";
@@ -115,7 +115,7 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
     );
 
     return (
-        <motion.div
+        <m.div
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${total}: ${project.title}`}
@@ -220,7 +220,7 @@ const RolodexCard = ({ project, index, scrollYProgress, total, isActive }) => {
                     </Link>
                 )}
             </div>
-        </motion.div>
+        </m.div>
     );
 };
 

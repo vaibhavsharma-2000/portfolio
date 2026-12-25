@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { m, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { useRef, useMemo } from 'react';
 import SectionHeader from '../components/SectionHeader';
 
@@ -10,12 +10,12 @@ const Word = ({ children, progress, range, isHighlight, shouldReduceMotion }) =>
 
     return (
         <span className="relative inline-block mx-[0.15em] my-[0.1em]">
-            <motion.span
+            <m.span
                 style={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity, scale }}
                 className={`inline-block font-sans ${isHighlight ? 'text-[#FFC107] font-bold' : 'text-white/90 font-medium'}`}
             >
                 {children}
-            </motion.span>
+            </m.span>
 
 
         </span>
@@ -62,7 +62,7 @@ const Bridge = () => {
             className="relative min-h-[400vh] bg-[#0a0a0a]"
         >
             {/* Scrollytelling Text Container */}
-            <motion.div
+            <m.div
                 style={shouldReduceMotion ? { opacity: 1 } : { opacity: contentOpacity }}
                 className="sticky top-0 h-screen w-full flex flex-col items-center z-10"
             >
@@ -105,7 +105,7 @@ const Bridge = () => {
                         </div>
                     </div>
                 </div>
-            </motion.div>
+            </m.div>
         </section>
     );
 };

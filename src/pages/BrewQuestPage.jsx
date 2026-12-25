@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import CaseStudyLayout from '../components/CaseStudyLayout';
@@ -61,18 +61,18 @@ const BrewQuestPage = () => {
             {/* Hero Section */}
             <section id="overview" className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative scroll-mt-20">
                 <div className="max-w-7xl mx-auto w-full z-10">
-                    <motion.h1
+                    <m.h1
                         initial={{ y: 16 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-[clamp(2.5rem,4vw+1.5rem,5.5rem)] leading-[0.98] break-words mb-3.5"
                     >
                         BrewQuest
-                    </motion.h1>
+                    </m.h1>
 
                     <CaseStudySubtitle slug="brewquest" className="mb-6" />
 
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, duration: 0.8 }}
@@ -87,11 +87,11 @@ const BrewQuestPage = () => {
                         >
                             View on Behance <ArrowLeft className="w-3 h-3 rotate-135" aria-hidden="true" />
                         </ActionPill>
-                    </motion.div>
+                    </m.div>
 
                     <CaseStudySummary slug="brewquest" className="mb-6" />
 
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3, duration: 0.8 }}
@@ -113,13 +113,13 @@ const BrewQuestPage = () => {
                             <h3 className="text-white mb-2">Team</h3>
                             <p>Team BrewQuest <br></br>- University Project</p>
                         </div>
-                    </motion.div>
+                    </m.div>
                 </div>
             </section>
 
             {/* Hero Mockup Parallax */}
             <section className="h-[80vh] flex items-center justify-center relative overflow-hidden">
-                <motion.div
+                <m.div
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 1 }}
@@ -135,7 +135,7 @@ const BrewQuestPage = () => {
                         {/* Figma Embed Container */}
                         <div className="w-full h-full bg-[#050505] flex flex-col items-center justify-center">
                             {!isPrototypeLoaded ? (
-                                <motion.div
+                                <m.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     className="flex flex-col items-center p-8 text-center"
@@ -150,7 +150,7 @@ const BrewQuestPage = () => {
                                     >
                                         Load Prototype
                                     </ActionPill>
-                                </motion.div>
+                                </m.div>
                             ) : (
                                 <iframe
                                     className="w-full h-full animate-in fade-in duration-1000"
@@ -164,7 +164,7 @@ const BrewQuestPage = () => {
                             )}
                         </div>
                     </div>
-                </motion.div>
+                </m.div>
                 {/* Background Glow */}
                 <div className="absolute inset-0 bg-amber-500/10 blur-[150px] mix-blend-screen z-0" />
             </section>
@@ -173,14 +173,14 @@ const BrewQuestPage = () => {
             <section id="problem" className="py-32 px-8 md:px-20 bg-[#0a0a0a] relative scroll-mt-20">
                 <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                     <div>
-                        <motion.span
+                        <m.span
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             className="text-[#FFC107] font-bold tracking-widest uppercase mb-4 block"
                         >
                             The Problem
-                        </motion.span>
+                        </m.span>
                         <h2 className="text-4xl md:text-5xl font-serif leading-tight mb-8">
                             Germany’s beer culture: 8.4 billion liters consumed annually, yet homebrewing remains fragmented.
                         </h2>
@@ -192,7 +192,7 @@ const BrewQuestPage = () => {
                     {/* Counter Animation */}
                     <div className="flex items-center justify-center">
                         <div className="relative">
-                            <motion.div
+                            <m.div
                                 initial={{ opacity: 0, scale: 0.5 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.8, type: "spring" }}
@@ -200,15 +200,15 @@ const BrewQuestPage = () => {
                                 className="text-[12rem] font-bold text-white/5 leading-none"
                             >
                                 8.4
-                            </motion.div>
-                            <motion.div
+                            </m.div>
+                            <m.div
                                 initial={{ opacity: 0 }}
                                 whileInView={{ opacity: 1 }}
                                 transition={{ delay: 0.5 }}
                                 className="absolute inset-0 flex items-center justify-center text-6xl md:text-8xl font-serif text-[#FFC107]"
                             >
                                 8.4B
-                            </motion.div>
+                            </m.div>
                             <p className="text-center text-white/40 mt-4 tracking-widest uppercase">Liters / Year</p>
                         </div>
                     </div>
@@ -219,7 +219,7 @@ const BrewQuestPage = () => {
             <section id="research" className="py-32 px-8 md:px-20 bg-[#111] relative overflow-hidden scroll-mt-20">
                 <div className="max-w-6xl mx-auto">
                     <div className="mb-20">
-                        <motion.span className="text-[#FFC107] font-bold tracking-widest uppercase mb-4 block">The Research</motion.span>
+                        <m.span className="text-[#FFC107] font-bold tracking-widest uppercase mb-4 block">The Research</m.span>
                         <h2 className="text-4xl md:text-5xl font-serif mb-8">Discover Phase</h2>
                         <div className="flex flex-col md:flex-row gap-8">
                             <div className="p-8 bg-white/5 rounded-2xl border border-white/5 flex-1">
@@ -257,18 +257,18 @@ const BrewQuestPage = () => {
             <section id="define" className="py-32 px-8 md:px-20 bg-[#0a0a0a] scroll-mt-20">
                 <div className="max-w-5xl mx-auto">
                     <div className="mb-16">
-                        <motion.span
+                        <m.span
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             className="text-[#FFC107] font-bold tracking-widest uppercase mb-4 block"
                         >
                             The Definition
-                        </motion.span>
+                        </m.span>
                         <h2 className="text-4xl md:text-5xl font-serif">Define Phase</h2>
                     </div>
 
-                    <motion.div
+                    <m.div
                         initial={{ y: 50, opacity: 0 }}
                         whileInView={{ y: 0, opacity: 1 }}
                         viewport={{ once: true }}
@@ -305,7 +305,7 @@ const BrewQuestPage = () => {
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </m.div>
                 </div>
             </section>
 
@@ -316,7 +316,7 @@ const BrewQuestPage = () => {
 
                     <div className="flex flex-col md:flex-row gap-16">
                         <div className="md:w-1/3">
-                            <motion.div
+                            <m.div
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
@@ -325,12 +325,12 @@ const BrewQuestPage = () => {
                                 <p className="text-white/60 leading-relaxed text-sm">
                                     I chose colors that echo the warmth of beer culture—inviting and familiar. This palette ensures a clean, modern aesthetic while maintaining high accessibility and intuitive navigation.
                                 </p>
-                            </motion.div>
+                            </m.div>
                         </div>
 
                         <div className="flex-1 space-y-10">
                             {/* Yellow */}
-                            <motion.div
+                            <m.div
                                 initial={{ opacity: 0, x: 20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
@@ -344,10 +344,10 @@ const BrewQuestPage = () => {
                                     <h4 className="text-xl font-bold mb-2 text-white">Yellow</h4>
                                     <p className="text-white/60 text-sm leading-relaxed">Represents energy and warmth, mirroring the passion of brewing and making key UI elements stand out.</p>
                                 </div>
-                            </motion.div>
+                            </m.div>
 
                             {/* White */}
-                            <motion.div
+                            <m.div
                                 initial={{ opacity: 0, x: 20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
@@ -362,10 +362,10 @@ const BrewQuestPage = () => {
                                     <h4 className="text-xl font-bold mb-2 text-white">White</h4>
                                     <p className="text-white/60 text-sm leading-relaxed">Provides clarity and simplicity, ensuring a clean, modern, and highly user-friendly interface.</p>
                                 </div>
-                            </motion.div>
+                            </m.div>
 
                             {/* Black */}
-                            <motion.div
+                            <m.div
                                 initial={{ opacity: 0, x: 20 }}
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
@@ -380,7 +380,7 @@ const BrewQuestPage = () => {
                                     <h4 className="text-xl font-bold mb-2 text-white">Black & Gray</h4>
                                     <p className="text-white/60 text-sm leading-relaxed">Adds depth and tradition, reinforcing brewing heritage while maintaining strong contrast for superior readability.</p>
                                 </div>
-                            </motion.div>
+                            </m.div>
                         </div>
                     </div>
                 </div>
@@ -390,14 +390,14 @@ const BrewQuestPage = () => {
             <section id="development" className="py-32 px-8 md:px-20 bg-[#0a0a0a] scroll-mt-20">
                 <div className="max-w-6xl mx-auto">
                     <div className="mb-16">
-                        <motion.span
+                        <m.span
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             className="text-[#FFC107] font-bold tracking-widest uppercase mb-4 block"
                         >
                             The Implementation
-                        </motion.span>
+                        </m.span>
                         <h2 className="text-4xl md:text-5xl font-serif">Development Phase</h2>
                     </div>
 
@@ -416,7 +416,7 @@ const BrewQuestPage = () => {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                        <motion.div
+                        <m.div
                             initial={{ opacity: 0, x: -50 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
@@ -424,9 +424,9 @@ const BrewQuestPage = () => {
                             className="bg-neutral-800 rounded-3xl overflow-hidden shadow-2xl border border-white/5"
                         >
                             <img src={sketch1} alt="Early ideation sketch 1" width={922} height={1430} loading="lazy" decoding="async" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
-                        </motion.div>
+                        </m.div>
 
-                        <motion.div
+                        <m.div
                             initial={{ opacity: 0, x: 50 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
@@ -434,10 +434,10 @@ const BrewQuestPage = () => {
                             className="bg-neutral-800 rounded-3xl overflow-hidden shadow-2xl border border-white/5"
                         >
                             <img src={sketch2} alt="Early ideation sketch 2" width={960} height={1420} loading="lazy" decoding="async" className="w-full h-auto object-cover opacity-90 contrast-85 brightness-95 hover:opacity-100 hover:contrast-100 transition-all duration-300" />
-                        </motion.div>
+                        </m.div>
                     </div>
 
-                    <motion.p
+                    <m.p
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
@@ -445,7 +445,7 @@ const BrewQuestPage = () => {
                         className="text-white/40 text-sm mt-8 text-center italic font-medium"
                     >
                         Early ideation focusing on beer discovery and community logic
-                    </motion.p>
+                    </m.p>
                 </div>
             </OverflowSafeSection>
 
@@ -456,7 +456,7 @@ const BrewQuestPage = () => {
                         <h3 className="text-3xl md:text-4xl font-serif mb-8 text-white/90">High-Fidelity Mockups</h3>
                     </div>
 
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 100 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -473,7 +473,7 @@ const BrewQuestPage = () => {
                             decoding="async"
                             className="w-full h-auto contrast-85 brightness-95 transition-all duration-500"
                         />
-                    </motion.div>
+                    </m.div>
                 </div>
             </section>
         </CaseStudyLayout>

@@ -1,11 +1,14 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'framer-motion';
 import { Toaster } from 'sonner';
 import Home from './pages/Home';
 import NotFoundPage from './pages/NotFoundPage';
 import ErrorBoundary from './components/ErrorBoundary';
 import ScrollManager from './components/ScrollManager';
+
+const loadMotionFeatures = () =>
+  import('./utils/motionFeatures').then((res) => res.default);
 
 function AppRoutes() {
   const location = useLocation();
@@ -37,25 +40,27 @@ const routeFallback = (
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <Router>
-        <Toaster
-          theme="dark"
-          position="bottom-right"
-          toastOptions={{
-            style: {
-              background: 'rgba(22, 22, 24, 0.96)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              color: '#f4f4f5',
-              borderRadius: '14px',
-              backdropFilter: 'blur(12px)',
-            },
-          }}
-        />
-        <ScrollManager />
-        <AppRoutes />
-      </Router>
-    </MotionConfig>
+    <LazyMotion features={loadMotionFeatures} strict>
+      <MotionConfig reducedMotion="user">
+        <Router>
+          <Toaster
+            theme="dark"
+            position="bottom-right"
+            toastOptions={{
+              style: {
+                background: 'rgba(22, 22, 24, 0.96)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                color: '#f4f4f5',
+                borderRadius: '14px',
+                backdropFilter: 'blur(12px)',
+              },
+            }}
+          />
+          <ScrollManager />
+          <AppRoutes />
+        </Router>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

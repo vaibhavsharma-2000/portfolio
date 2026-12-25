@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
     Github,
     MapPin,
@@ -203,7 +203,7 @@ const Footer = () => {
                     {/* Left Column: Editorial Intro, Availability, Copy Email, Preview CV, Socials & Location */}
                     <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
                         <div className="space-y-5">
-                            <motion.h2
+                            <m.h2
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
@@ -212,7 +212,7 @@ const Footer = () => {
                                 Let&apos;s build
                                 <br />
                                 <span className="text-brand">something together.</span>
-                            </motion.h2>
+                            </m.h2>
 
                             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-md font-sans">
                                 From concept to deployed website in days, not months. Whether you need a full redesign, a new product, or a rapid prototype.
@@ -281,7 +281,7 @@ const Footer = () => {
                                 {socials.map((social) => (
                                     <div key={social.label} role="listitem">
                                         <IconLink
-                                            as={motion.a}
+                                            as={m.a}
                                             href={social.url}
                                             target="_blank"
                                             rel="noopener noreferrer"

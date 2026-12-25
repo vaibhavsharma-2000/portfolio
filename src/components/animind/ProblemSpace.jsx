@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Section } from "./Section";
 import { Globe, Eye, Instagram, HelpCircle } from "lucide-react";
 
@@ -9,7 +9,7 @@ export function ProblemSpace() {
                 <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-8 @4xl:gap-16">
                     {/* Header */}
                     <div className="@4xl:col-span-5 min-w-0">
-                        <motion.div
+                        <m.div
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
@@ -24,7 +24,7 @@ export function ProblemSpace() {
                             <p className="text-[#b0b0b0] text-lg font-light leading-relaxed break-words">
                                 Why current discovery tools are biased and fragmented?
                             </p>
-                        </motion.div>
+                        </m.div>
                     </div>
 
                     {/* Content Cards */}
@@ -62,7 +62,7 @@ export function ProblemSpace() {
 
 function ProblemCard({ icon, title, description, highlight = false }) {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -80,6 +80,6 @@ function ProblemCard({ icon, title, description, highlight = false }) {
                     <p className="text-[#b0b0b0] font-light leading-relaxed break-words">{description}</p>
                 </div>
             </div>
-        </motion.div>
+        </m.div>
     );
 }

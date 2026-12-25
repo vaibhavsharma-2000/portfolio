@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useInView } from 'framer-motion';
+import { m, AnimatePresence, useScroll, useInView } from 'framer-motion';
 import { Briefcase, GraduationCap } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import { FilterPill } from '../components/ui';
@@ -123,7 +123,7 @@ const ExperienceCard = ({ exp }) => {
     const config = colorConfig[exp.type];
 
     return (
-        <motion.div
+        <m.div
             ref={cardRef}
             layout
             initial={{ opacity: 0, x: 20 }}
@@ -139,7 +139,7 @@ const ExperienceCard = ({ exp }) => {
             {/* Ambient Glow */}
             <AnimatePresence>
                 {isInView && (
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -153,7 +153,7 @@ const ExperienceCard = ({ exp }) => {
                 <div className="flex items-center gap-3 mb-4">
                     <p className="font-mono text-xs md:text-sm uppercase tracking-widest flex items-center gap-2 transition-colors duration-500"
                         style={{ color: isInView ? config.accent : '#71717A' }}>
-                        {isInView && <motion.span
+                        {isInView && <m.span
                             layoutId={`dot-${exp.id}`}
                             className="w-2 h-2 rounded-full bg-primary animate-pulse"
                             style={{ background: config.accent }} />}
@@ -198,7 +198,7 @@ const ExperienceCard = ({ exp }) => {
                     ))}
                 </div>
             </div>
-        </motion.div>
+        </m.div>
     );
 };
 
@@ -259,7 +259,7 @@ const Journey = () => {
                             {/* Timeline Track (Visible on desktop) */}
                             <div className="hidden md:block relative h-64 w-full pl-6">
                                 <div className="absolute left-6 top-0 bottom-0 w-[1px] bg-neutral-800">
-                                    <motion.div
+                                    <m.div
                                         style={{ scaleY: scrollYProgress }}
                                         className="w-full h-full origin-top will-change-transform bg-primary/40 shadow-[0_0_15px_rgba(255,193,7,0.2)]"
                                     />
@@ -275,7 +275,7 @@ const Journey = () => {
                                             className="group relative cursor-pointer rounded-full min-w-6 min-h-6 flex items-center justify-center p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                                             aria-label={`Scroll to ${exp.role}`}
                                         >
-                                            <motion.div
+                                            <m.div
                                                 animate={{
                                                     scale: activeIndex === idx ? 1.4 : 1,
                                                     backgroundColor: activeIndex === idx 
@@ -310,13 +310,13 @@ const Journey = () => {
                                         </CardObserver>
                                     ))
                                 ) : (
-                                    <motion.p
+                                    <m.p
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         className="text-neutral-500 font-mono text-center pt-20"
                                     >
                                         No recent items found in this category.
-                                    </motion.p>
+                                    </m.p>
                                 )}
                             </AnimatePresence>
                         </div>

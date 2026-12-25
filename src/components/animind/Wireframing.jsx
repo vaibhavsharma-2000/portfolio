@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Section } from "./Section";
 import { Layout, Palette } from "lucide-react";
 import imgStitch from "../../assets/animind/be5cb8f5470717d0a58ea9e22499f7ed8868546e.webp";
@@ -21,7 +21,7 @@ export function Wireframing() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                 {/* Phase A */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -59,10 +59,10 @@ export function Wireframing() {
                             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
                         </div>
                     </div>
-                </motion.div>
+                </m.div>
 
                 {/* Phase B */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -100,7 +100,7 @@ export function Wireframing() {
                             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
                         </div>
                     </div>
-                </motion.div>
+                </m.div>
             </div>
         </Section>
     );

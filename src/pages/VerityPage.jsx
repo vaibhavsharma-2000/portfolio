@@ -9,7 +9,7 @@ import { DesignSystemSection } from '../components/verity/DesignSystemSection';
 import { OutcomeSection } from '../components/verity/OutcomeSection';
 import { HighFidelitySection } from '../components/verity/HighFidelitySection';
 import { ReflectionSection } from '../components/verity/ReflectionSection';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import '../styles/verity.css';
 
 const VERITY_SECTIONS = [
@@ -71,7 +71,7 @@ export default function VerityPage() {
                 {/* Phase 03: Consolidated Solutions Wrapper */}
                 <section id="dashboard" className="bg-[#0a0a0a] pt-32 pb-0 relative scroll-mt-20">
                     <div className="max-w-7xl mx-auto px-8 md:px-20 mb-12 flex flex-col items-center text-center">
-                        <motion.div
+                        <m.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
@@ -80,23 +80,23 @@ export default function VerityPage() {
                             <div className="w-8 h-[1px] bg-[#7B61FF]" />
                             <span className="text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs">Phase 03 — Develop</span>
                             <div className="w-8 h-[1px] bg-[#7B61FF]" />
-                        </motion.div>
-                        <motion.h2
+                        </m.div>
+                        <m.h2
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             className="font-serif text-4xl md:text-6xl leading-tight text-white mb-6"
                         >
                             The Complete Solution.
-                        </motion.h2>
-                        <motion.p
+                        </m.h2>
+                        <m.p
                             initial={{ opacity: 0 }}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
                             className="text-white/40 text-lg max-w-2xl leading-relaxed mx-auto"
                         >
                             From the executive dashboard to the logistics layer, every screen was built for clarity, speed, and quiet luxury.
-                        </motion.p>
+                        </m.p>
                     </div>
 
                     {/* 1. Dashboard Hub (Includes Fulfillment & Ecosystem now) */}

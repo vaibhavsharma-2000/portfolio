@@ -1,4 +1,4 @@
-import { motion as Motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 export function ThemeImage({
     darkSrc,
@@ -18,7 +18,7 @@ export function ThemeImage({
 }) {
     return (
         <>
-            <Motion.img
+            <m.img
                 src={darkSrc}
                 alt={isDarkMode ? darkAlt : ''}
                 aria-hidden={isDarkMode ? undefined : true}
@@ -32,7 +32,7 @@ export function ThemeImage({
                 transition={transition}
             />
             {hasLoadedLightMode && (
-                <Motion.img
+                <m.img
                     src={lightSrc}
                     alt={!isDarkMode ? lightAlt : ''}
                     aria-hidden={!isDarkMode ? undefined : true}

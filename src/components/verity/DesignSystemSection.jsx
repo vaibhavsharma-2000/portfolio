@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Sun, Moon } from 'lucide-react';
 
 const tokens = [
@@ -26,7 +26,7 @@ export function DesignSystemSection() {
         <section className="py-32 px-8 md:px-20 bg-[#0a0a0a] relative overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 {/* Label */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -34,18 +34,18 @@ export function DesignSystemSection() {
                 >
                     <div className="w-8 h-[1px] bg-[#F59E0B]" />
                     <span className="text-[#F59E0B] font-bold tracking-[0.3em] uppercase text-xs">Design System</span>
-                </motion.div>
+                </m.div>
 
-                <motion.h2
+                <m.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="font-serif text-4xl md:text-6xl leading-tight mb-4"
                 >
                     Adaptive by Design.
-                </motion.h2>
+                </m.h2>
 
-                <motion.p
+                <m.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -53,11 +53,11 @@ export function DesignSystemSection() {
                     className="text-white/40 text-lg mb-16 max-w-2xl leading-relaxed"
                 >
                     VERITY ships with a dual-mode system: a deep dark UI built for focus, and a clean light UI for daytime business review. Both modes are fully built in Figma with component-level overrides.
-                </motion.p>
+                </m.p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
                     {/* Left: Toggle + Live preview */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -90,7 +90,7 @@ export function DesignSystemSection() {
 
                         {/* Live Card Preview */}
                         <AnimatePresence mode="wait">
-                            <motion.div
+                            <m.div
                                 key={isDark ? 'dark' : 'light'}
                                 initial={{ opacity: 0, scale: 0.97 }}
                                 animate={{ opacity: 1, scale: 1 }}
@@ -153,7 +153,7 @@ export function DesignSystemSection() {
                                 <p className="mt-4 text-center text-[9px] uppercase tracking-widest font-bold" style={{ color: textMuted }}>
                                     {isDark ? '— Dark Mode —' : '— Light Mode —'}
                                 </p>
-                            </motion.div>
+                            </m.div>
                         </AnimatePresence>
 
                         {/* Effect specs — moved here to balance column heights */}
@@ -174,10 +174,10 @@ export function DesignSystemSection() {
                                 ))}
                             </div>
                         </div>
-                    </motion.div>
+                    </m.div>
 
                     {/* Right: Token table */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, x: 30 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -258,7 +258,7 @@ export function DesignSystemSection() {
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </m.div>
                 </div>
             </div>
         </section>

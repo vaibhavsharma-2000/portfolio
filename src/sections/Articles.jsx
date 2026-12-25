@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
+import { m, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import * as Dialog from '@radix-ui/react-dialog';
 
 const publications = [
@@ -74,7 +74,7 @@ const MagneticButton = ({ children, url }) => {
     };
 
     return (
-        <motion.a
+        <m.a
             ref={ref}
             href={url}
             target="_blank"
@@ -88,7 +88,7 @@ const MagneticButton = ({ children, url }) => {
             <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="transition-transform group-hover:translate-x-1">
                 <path d="M3.64645 11.3536C3.45118 11.5488 3.45118 11.8655 3.64645 12.0607C3.84171 12.2559 4.15829 12.2559 4.35355 12.0607L3.64645 11.3536ZM11.1213 4.87868C11.1213 4.60254 10.8975 4.37868 10.6213 4.37868L6.12132 4.37868C5.84518 4.37868 5.62132 4.60254 5.62132 4.87868C5.62132 5.15482 5.84518 5.37868 6.12132 5.37868L10.1213 5.37868L10.1213 9.37868C10.1213 9.65482 10.3452 9.87868 10.6213 9.87868C10.8975 9.87868 11.1213 9.65482 11.1213 9.37868L11.1213 4.87868ZM4.35355 12.0607L10.9749 5.43934L10.2678 4.73223L3.64645 11.3536L4.35355 12.0607Z" fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
             </svg>
-        </motion.a>
+        </m.a>
     );
 };
 
@@ -108,7 +108,7 @@ const Articles = () => {
                 {/* List */}
                 <div className="space-y-12">
                     {publications.map((pub) => (
-                        <motion.article
+                        <m.article
                             key={pub.id}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -133,7 +133,7 @@ const Articles = () => {
                                     <span className="text-neutral-600">Click to read more</span>
                                 </span>
                             </button>
-                        </motion.article>
+                        </m.article>
                     ))}
                 </div>
 
@@ -148,7 +148,7 @@ const Articles = () => {
                         {selectedPub && (
                             <Dialog.Portal forceMount key={selectedPub.id}>
                                 <Dialog.Overlay asChild forceMount>
-                                    <motion.div
+                                    <m.div
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         exit={{ opacity: 0 }}
@@ -166,7 +166,7 @@ const Articles = () => {
                                             triggerRef.current?.focus();
                                         }}
                                     >
-                                        <motion.div
+                                        <m.div
                                             initial={{ opacity: 0, scale: 0.96, y: 12 }}
                                             animate={{ opacity: 1, scale: 1, y: 0 }}
                                             exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -181,7 +181,7 @@ const Articles = () => {
                                                     </h3>
                                                 </Dialog.Title>
                                                 <Dialog.Close asChild>
-                                                    <motion.button
+                                                    <m.button
                                                         type="button"
                                                         aria-label="Close publication details"
                                                         whileHover={{ rotate: 90 }}
@@ -202,7 +202,7 @@ const Articles = () => {
                                                             <line x1="18" y1="6" x2="6" y2="18" />
                                                             <line x1="6" y1="6" x2="18" y2="18" />
                                                         </svg>
-                                                    </motion.button>
+                                                    </m.button>
                                                 </Dialog.Close>
                                             </div>
 
@@ -238,7 +238,7 @@ const Articles = () => {
                                                     Press Esc to close
                                                 </p>
                                             </div>
-                                        </motion.div>
+                                        </m.div>
                                     </Dialog.Content>
                                 </div>
                             </Dialog.Portal>

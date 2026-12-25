@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { TrendingUp, Shield, Star, Clock, Sparkles, Bell } from 'lucide-react';
 
 const businessOutcomes = [
@@ -52,7 +52,7 @@ const uxOutcomes = [
 const OutcomeCard = ({ outcome, delay }) => {
     const Icon = outcome.icon;
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -88,7 +88,7 @@ const OutcomeCard = ({ outcome, delay }) => {
             </div>
 
             <p className="text-white/40 text-sm leading-relaxed">{outcome.description}</p>
-        </motion.div>
+        </m.div>
     );
 };
 
@@ -106,7 +106,7 @@ export function OutcomeSection() {
 
             <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
                 {/* Phase 04 Label */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
@@ -115,19 +115,19 @@ export function OutcomeSection() {
                     <div className="w-8 h-[1px] bg-[#27F59F]" />
                     <span className="text-[#27F59F] font-bold tracking-[0.3em] uppercase text-xs">Phase 04 — Deliver</span>
                     <div className="w-8 h-[1px] bg-[#27F59F]" />
-                </motion.div>
+                </m.div>
 
                 {/* Heading */}
-                <motion.h2
+                <m.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="font-serif text-4xl md:text-6xl leading-tight mb-4 text-center"
                 >
                     Outcomes.
-                </motion.h2>
+                </m.h2>
 
-                <motion.p
+                <m.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -135,11 +135,11 @@ export function OutcomeSection() {
                     className="text-white/40 text-lg mb-20 max-w-2xl leading-relaxed mx-auto text-center"
                 >
                     Measured against the three Jobs to Be Done that defined the design brief.
-                </motion.p>
+                </m.p>
 
                 {/* --- Row 1: Business Impact --- */}
                 <div className="w-full mb-16">
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -147,7 +147,7 @@ export function OutcomeSection() {
                     >
                         <span className="text-white/50 font-bold tracking-[0.2em] uppercase text-xs">Business Impact</span>
                         <div className="h-[1px] flex-1 md:flex-none md:w-32 bg-white/10" />
-                    </motion.div>
+                    </m.div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
                         {businessOutcomes.map((outcome, i) => (
@@ -158,7 +158,7 @@ export function OutcomeSection() {
 
                 {/* --- Row 2: UX Impact --- */}
                 <div className="w-full">
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -166,7 +166,7 @@ export function OutcomeSection() {
                     >
                         <span className="text-white/50 font-bold tracking-[0.2em] uppercase text-xs">UX Impact</span>
                         <div className="h-[1px] flex-1 md:flex-none md:w-32 bg-white/10" />
-                    </motion.div>
+                    </m.div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
                         {uxOutcomes.map((outcome, i) => (
