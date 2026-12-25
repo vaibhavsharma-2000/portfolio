@@ -12,6 +12,7 @@ function AppRoutes() {
 
   return (
     <ErrorBoundary resetKey={location.key}>
+      <ScrollManager />
       <Suspense fallback={routeFallback}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -52,7 +53,6 @@ function App() {
             },
           }}
         />
-        <ScrollManager />
         <AppRoutes />
       </Router>
     </MotionConfig>
