@@ -100,7 +100,7 @@ const StepCard = ({ step, index }) => {
 
 const AIProcess = () => {
     return (
-        <section id="ai-process" className="bg-[#0a0a0a] py-20 md:py-32 relative overflow-hidden">
+        <section className="bg-[#0a0a0a] py-20 md:py-32 relative overflow-hidden">
             <div className="px-6 max-w-7xl mx-auto">
                 <SectionHeader title="My AI-Powered Development Workflow" />
 

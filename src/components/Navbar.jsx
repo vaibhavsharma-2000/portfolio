@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Home } from 'lucide-react';
 import { ActionPill, IconButton } from './ui';
 import { getScrollBehavior } from '../utils/motion';
-import { CV_PREVIEW_URL } from '../data/contact';
+import { CV_PREVIEW_URL } from '../data/contactConstants';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);

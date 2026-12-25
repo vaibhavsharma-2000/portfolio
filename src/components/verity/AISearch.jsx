@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, DollarSign, TrendingUp, Users, BarChart3, Package, Target, Sparkles, Layers } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../utils/toast';
 import { useComboboxKeyboard } from '../a11y/useComboboxKeyboard';
 import { getScrollBehavior } from '../../utils/motion';
 

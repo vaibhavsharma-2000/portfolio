@@ -11,7 +11,7 @@ import {
     AlertCircle,
     Mail,
 } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../utils/toast';
 import { IconLink } from './a11y/IconLink';
 import {
     CONTACT_EMAIL,

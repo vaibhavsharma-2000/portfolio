@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "check:bundle": "node scripts/check-entry-bundle.mjs",
     "test:a11y-reflow": "node scripts/verify-reflow-resize.mjs"
   },
   "dependencies": {
