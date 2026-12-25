@@ -57,7 +57,6 @@ const Bridge = () => {
 
     return (
         <section
-            id="about"
             ref={containerRef}
             className="relative min-h-[400vh] bg-[#0a0a0a]"
         >
