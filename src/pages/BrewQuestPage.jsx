@@ -5,7 +5,7 @@ import SEOHead from '../components/SEOHead';
 import CaseStudyLayout from '../components/CaseStudyLayout';
 import CaseStudySummary, { CaseStudySubtitle } from '../components/CaseStudySummary';
 import UserFlow from '../components/UserFlow';
-import { ActionPill, OverflowSafeSection } from '../components/ui';
+import { ActionPill, OverflowSafeSection, ScrollRegion } from '../components/ui';
 import sketch1 from '../assets/Sketch-BrewQuest 1.webp';
 import sketch2 from '../assets/Sketch-BrewQuest 2.webp';
 import hifiMockups from '../assets/BrewQuest HiFi mockups.webp';
@@ -456,12 +456,15 @@ const BrewQuestPage = () => {
                         <h3 className="text-3xl md:text-4xl font-serif mb-8 text-white/90">High-Fidelity Mockups</h3>
                     </div>
 
-                    <motion.div
+                    <ScrollRegion
+                        as={motion.div}
+                        orientation="vertical"
+                        label="BrewQuest high-fidelity mockups"
                         initial={{ opacity: 0, y: 100 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 1, type: "spring", bounce: 0.3 }}
-                        className="relative max-h-[85vh] overflow-y-auto rounded-[2rem] border border-white/5 bg-[#1a1a1a] shadow-2xl scrollbar-hide group"
+                        className="relative max-h-[85vh] rounded-[2rem] border border-white/5 bg-[#1a1a1a] shadow-2xl scrollbar-hide group"
                     >
 
                         <img
@@ -473,7 +476,7 @@ const BrewQuestPage = () => {
                             decoding="async"
                             className="w-full h-auto contrast-85 brightness-95 transition-all duration-500"
                         />
-                    </motion.div>
+                    </ScrollRegion>
                 </div>
             </section>
         </CaseStudyLayout>
