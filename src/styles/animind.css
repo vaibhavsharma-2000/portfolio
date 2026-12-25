@@ -1,3 +1,11 @@
+@reference "./theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../pages/AnimindPage.jsx";
+@source "../components/animind";
+@source "../components/CaseStudyLayout.jsx";
+@source "../components/CaseStudyFooter.jsx";
+@source "../components/CaseStudySummary.jsx";
+
 /* Animind Page Specific Styles */
 /* Scoped to .animind-page to prevent conflicts */
 
