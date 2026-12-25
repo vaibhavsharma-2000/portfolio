@@ -1,3 +1,11 @@
+@reference "./theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../pages/TeamViewerPage.jsx";
+@source "../components/teamviewer";
+@source "../components/CaseStudyLayout.jsx";
+@source "../components/CaseStudyFooter.jsx";
+@source "../components/CaseStudySummary.jsx";
+
 /* ═══════════════════════════════════════════
    TeamViewer Case Study — Page Styles
    Brand: #060451 (deep navy) + #4361EE accent
