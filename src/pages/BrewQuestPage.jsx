@@ -10,6 +10,7 @@ import sketch1 from '../assets/Sketch-BrewQuest 1.webp';
 import sketch2 from '../assets/Sketch-BrewQuest 2.webp';
 import hifiMockups from '../assets/BrewQuest HiFi mockups.webp';
 import personaImg from '../assets/Persona-BrewQuest.webp';
+import '../styles/brewquest.css';
 
 const BREWQUEST_SECTIONS = [
     { id: 'overview', label: 'Overview' },
