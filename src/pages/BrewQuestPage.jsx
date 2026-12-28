@@ -457,11 +457,11 @@ const BrewQuestPage = () => {
                     </div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 100 }}
+                        initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: "some" }}
                         transition={{ duration: 1, type: "spring", bounce: 0.3 }}
-                        className="relative max-h-[85vh] overflow-y-auto rounded-[2rem] border border-white/5 bg-[#1a1a1a] shadow-2xl scrollbar-hide group"
+                        className="relative overflow-hidden rounded-[2rem] border border-white/5 bg-[#1a1a1a] shadow-2xl group"
                     >
 
                         <img
@@ -471,7 +471,7 @@ const BrewQuestPage = () => {
                             height={2400}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-auto contrast-85 brightness-95 transition-all duration-500"
+                            className="block w-full h-auto contrast-85 brightness-95 transition-all duration-500"
                         />
                     </motion.div>
                 </div>
