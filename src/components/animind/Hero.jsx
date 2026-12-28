@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Github, ArrowLeft } from "lucide-react";
 import { ActionPill } from "../ui";
 import CaseStudySummary, { CaseStudySubtitle } from "../CaseStudySummary";
@@ -10,18 +10,18 @@ export function Hero() {
             {/* Hero Section - EXACTLY matching BrewQuest structure */}
             <section className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative overflow-hidden">
                 <div className="max-w-7xl mx-auto w-full z-10">
-                    <motion.h1
+                    <m.h1
                         initial={{ y: 16 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] mb-3.5"
                     >
                         AniMind
-                    </motion.h1>
+                    </m.h1>
 
                     <CaseStudySubtitle slug="animind" className="mb-6" />
 
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, duration: 0.8 }}
@@ -45,11 +45,11 @@ export function Hero() {
                         >
                             View GitHub <Github className="w-3 h-3" aria-hidden="true" />
                         </ActionPill>
-                    </motion.div>
+                    </m.div>
 
                     <CaseStudySummary slug="animind" className="mb-6" />
 
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3, duration: 0.8 }}
@@ -71,13 +71,13 @@ export function Hero() {
                             <h3 className="text-white mb-2">Platform</h3>
                             <p>Web App<br />Responsive</p>
                         </div>
-                    </motion.div>
+                    </m.div>
                 </div>
             </section>
 
             {/* Hero Mockup - SEPARATE section like BrewQuest */}
             <section className="h-[80vh] flex items-center justify-center relative overflow-hidden">
-                <motion.div
+                <m.div
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 1 }}
@@ -92,7 +92,7 @@ export function Hero() {
                         fetchPriority="high"
                         className="max-w-5xl w-full h-auto object-contain drop-shadow-2xl"
                     />
-                </motion.div>
+                </m.div>
 
                 {/* Background glow */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
