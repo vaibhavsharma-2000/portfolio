@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const impactItems = [
     {
@@ -28,7 +28,7 @@ export function ImpactSection() {
         <section className="py-28 px-6 md:px-20 bg-[#111] relative overflow-hidden">
             <div className="max-w-5xl mx-auto">
 
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -36,21 +36,21 @@ export function ImpactSection() {
                 >
                     <div className="section-line w-8 h-[1px] bg-[#4361EE]" />
                     <span className="text-[#4361EE] font-bold tracking-[0.3em] uppercase text-xs">Overall Impact</span>
-                </motion.div>
+                </m.div>
 
-                <motion.h2
+                <m.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="font-serif text-4xl md:text-6xl text-white mb-16"
                 >
                     What I Took Away.
-                </motion.h2>
+                </m.h2>
 
                 {/* 2×2 grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {impactItems.map((item, i) => (
-                        <motion.div
+                        <m.div
                             key={i}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +70,7 @@ export function ImpactSection() {
                                 <h3 className="text-lg font-bold text-white mb-2">{item.headline}</h3>
                                 <p className="text-white/45 text-sm leading-relaxed">{item.detail}</p>
                             </div>
-                        </motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>

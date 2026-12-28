@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import CaseStudySummary, { CaseStudySubtitle } from '../CaseStudySummary';
 
 const toolkitData = [
@@ -69,7 +69,7 @@ export function Hero() {
             <div className="max-w-7xl mx-auto w-full z-10 pt-8 pb-12 md:pt-12 md:pb-16">
 
                 {/* Eyebrow */}
-                <motion.p
+                <m.p
                     initial={{ x: -12 }}
                     animate={{ x: 0 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -77,41 +77,41 @@ export function Hero() {
                 >
                     <span className="inline-block w-8 h-[1px] bg-[#4361EE]" />
                     UX Research Internship · TeamViewer GmbH
-                </motion.p>
+                </m.p>
 
                 {/* Title */}
-                <motion.h1
+                <m.h1
                     initial={{ y: 16 }}
                     animate={{ y: 0 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] tracking-tight mb-3.5"
                 >
                     Team<span className="text-[#4361EE]">Viewer</span>
-                </motion.h1>
+                </m.h1>
 
                 <CaseStudySubtitle slug="teamviewer" className="mb-7" />
 
                 <CaseStudySummary slug="teamviewer" className="mb-6" />
 
                 {/* Metadata row */}
-                <motion.div
+                <m.div
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
                     className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-6 mb-12"
                 >
                     {meta.map(({ label, value }) => (
-                        <motion.div key={label} variants={itemVariants}>
+                        <m.div key={label} variants={itemVariants}>
                             <p className="text-[#4361EE]/80 text-[10px] font-bold tracking-[0.25em] uppercase mb-2">{label}</p>
                             {value.split('\n').map((line, i) => (
                                 <p key={i} className="text-white/70 text-sm tracking-wide">{line}</p>
                             ))}
-                        </motion.div>
+                        </m.div>
                     ))}
-                </motion.div>
+                </m.div>
 
                 {/* ── UX Toolkit ── */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.55, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -123,7 +123,7 @@ export function Hero() {
 
                     <div className="space-y-6">
                         {toolkitData.map((group, gi) => (
-                            <motion.div
+                            <m.div
                                 key={gi}
                                 initial={{ opacity: 0, x: -16 }}
                                 animate={{ opacity: 1, x: 0 }}
@@ -141,7 +141,7 @@ export function Hero() {
                                 {/* Pills */}
                                 <div className="flex flex-wrap gap-2.5">
                                     {group.items.map((item, ii) => (
-                                        <motion.span
+                                        <m.span
                                             key={ii}
                                             initial={{ opacity: 0, scale: 0.85 }}
                                             animate={{ opacity: 1, scale: 1 }}
@@ -149,13 +149,13 @@ export function Hero() {
                                             className="toolkit-pill px-5 py-2.5 text-sm md:text-base font-medium text-white/75 border border-white/10 rounded-full bg-white/[0.04] cursor-default"
                                         >
                                             {item}
-                                        </motion.span>
+                                        </m.span>
                                     ))}
                                 </div>
-                            </motion.div>
+                            </m.div>
                         ))}
                     </div>
-                </motion.div>
+                </m.div>
             </div>
         </section>
     );
