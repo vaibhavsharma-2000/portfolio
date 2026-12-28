@@ -1,17 +1,21 @@
+import { lazy, Suspense } from 'react';
 import Navbar from '../components/Navbar';
 import Hero from '../sections/Hero';
-import Bridge from '../sections/Bridge';
-import BentoGrid from '../sections/BentoGrid';
-import Journey from '../sections/Journey';
-import Articles from '../sections/Articles';
-import WorkCarousel from "../sections/WorkCarousel";
-import AIProcess from "../sections/AIProcess";
-import Marquee from "../components/Marquee";
-
+import Marquee from '../components/Marquee';
 import SectionHeader from '../components/SectionHeader';
-import Footer from '../components/Footer';
 import SEOHead from '../components/SEOHead';
-import { getScrollBehavior } from '../utils/motion';
+
+const Bridge = lazy(() => import('../sections/Bridge'));
+const Journey = lazy(() => import('../sections/Journey'));
+const WorkCarousel = lazy(() => import('../sections/WorkCarousel'));
+const BentoGrid = lazy(() => import('../sections/BentoGrid'));
+const AIProcess = lazy(() => import('../sections/AIProcess'));
+const Articles = lazy(() => import('../sections/Articles'));
+const Footer = lazy(() => import('../components/Footer'));
+
+const SectionPlaceholder = ({ minHeight, bgClass = 'bg-[#0a0a0a]' }) => (
+    <div aria-hidden="true" className={`${minHeight} w-full ${bgClass}`} />
+);
 
 const skillsMarquee = [
     "React", "Figma", "Tailwind CSS", "JavaScript", "Framer",
@@ -53,31 +57,52 @@ function Home() {
                     />
                 </div>
 
-                <Bridge />
+                <div id="about" className="bg-[#0a0a0a]">
+                    <Suspense fallback={<SectionPlaceholder minHeight="min-h-[400vh]" />}>
+                        <Bridge />
+                    </Suspense>
+                </div>
+
                 <section id="experience" aria-label="Experience and Qualifications">
                     <SectionHeader title="Experience & Qualifications" />
-                    <Journey />
+                    <Suspense fallback={<SectionPlaceholder minHeight="min-h-[475vh]" bgClass="bg-dark" />}>
+                        <Journey />
+                    </Suspense>
                 </section>
 
-                <WorkCarousel />
+                <div id="work" className="bg-[#0a0a0a]">
+                    <Suspense fallback={<SectionPlaceholder minHeight="min-h-[800vh]" />}>
+                        <WorkCarousel />
+                    </Suspense>
+                </div>
 
                 <section id="skills" aria-label="Skills and Toolkit">
                     <SectionHeader title="Skills" />
                     <div id="toolkit">
-                        <BentoGrid />
+                        <Suspense fallback={<SectionPlaceholder minHeight="min-h-[95vh]" bgClass="bg-dark" />}>
+                            <BentoGrid />
+                        </Suspense>
                     </div>
                 </section>
 
-                <AIProcess />
+                <div id="ai-process" className="bg-[#0a0a0a]">
+                    <Suspense fallback={<SectionPlaceholder minHeight="min-h-[155vh]" />}>
+                        <AIProcess />
+                    </Suspense>
+                </div>
 
                 <section id="articles" aria-label="Articles and Publications">
                     <SectionHeader title="Articles & Publications" />
-                    <Articles />
+                    <Suspense fallback={<SectionPlaceholder minHeight="min-h-[80vh]" bgClass="bg-dark" />}>
+                        <Articles />
+                    </Suspense>
                 </section>
 
                 {/* Footer / Contact */}
                 <div id="contact">
-                    <Footer />
+                    <Suspense fallback={<SectionPlaceholder minHeight="min-h-[85vh]" bgClass="bg-dark" />}>
+                        <Footer />
+                    </Suspense>
                 </div>
             </main>
         </>

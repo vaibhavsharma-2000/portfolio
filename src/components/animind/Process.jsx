@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Section } from "./Section";
 import { Brain, LayoutTemplate, PenTool, Code2 } from "lucide-react";
 
@@ -47,7 +47,7 @@ export function Process() {
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
                     {steps.map((step, index) => (
-                        <motion.div
+                        <m.div
                             key={index}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -65,7 +65,7 @@ export function Process() {
                             <p className="text-[#b0b0b0] text-sm font-light">
                                 {step.desc}
                             </p>
-                        </motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const jobs = [
     {
@@ -32,7 +32,7 @@ export function DefineSection() {
         <section className="py-32 px-8 md:px-20 bg-[#111] relative overflow-hidden">
             <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
                 {/* Phase label */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
@@ -41,18 +41,18 @@ export function DefineSection() {
                     <div className="w-8 h-[1px] bg-[#27F59F]" />
                     <span className="text-[#27F59F] font-bold tracking-[0.3em] uppercase text-xs">Phase 02 — Define</span>
                     <div className="w-8 h-[1px] bg-[#27F59F]" />
-                </motion.div>
+                </m.div>
 
-                <motion.h2
+                <m.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="font-serif text-4xl md:text-6xl leading-tight mb-4 max-w-4xl"
                 >
                     Jobs To Be Done
-                </motion.h2>
+                </m.h2>
 
-                <motion.p
+                <m.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -60,12 +60,12 @@ export function DefineSection() {
                     className="text-white/40 text-lg max-w-2xl mb-24 leading-relaxed mx-auto"
                 >
                     From interviews with luxury merchants, three recurring frustrations emerged. Each became a design brief.
-                </motion.p>
+                </m.p>
 
                 {/* Stacked JTBD entries — editorial / narrative layout */}
                 <div className="space-y-0 divide-y divide-white/6">
                     {jobs.map((job, i) => (
-                        <motion.div
+                        <m.div
                             key={i}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -103,7 +103,7 @@ export function DefineSection() {
                                     style={{ backgroundColor: job.color }}
                                 />
                             </div>
-                        </motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>
