@@ -14,12 +14,12 @@ import {
     getSmoothStepPath,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 // --- Custom Node Component ---
 const CustomNode = ({ data, selected }) => {
     return (
-        <motion.div
+        <m.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
@@ -45,7 +45,7 @@ const CustomNode = ({ data, selected }) => {
             </div>
 
             <Handle type="source" position={Position.Bottom} className="!bg-[#FFC107] !border-none !w-2 !h-2" />
-        </motion.div>
+        </m.div>
     );
 };
 
@@ -73,7 +73,7 @@ const AnimatedSVGEdge = ({
     return (
         <>
             <BaseEdge path={edgePath} markerEnd={markerEnd} style={{ ...style, strokeWidth: 2, strokeOpacity: 0.2 }} />
-            <motion.path
+            <m.path
                 id={id}
                 d={edgePath}
                 fill="none"
@@ -255,48 +255,48 @@ const UserFlow = () => {
             {/* Interaction Overlay */}
             <AnimatePresence>
                 {!isInteractive && (
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm pointer-events-auto"
                     >
-                        <motion.div
+                        <m.div
                             initial={{ scale: 0.9, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             className="bg-[#1B1B1B] p-8 rounded-3xl border border-white/10 shadow-2xl text-center max-w-sm mx-4"
                         >
                             <div className="w-16 h-16 bg-[#FFC107]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                                <motion.span
+                                <m.span
                                     animate={prefersReducedMotion ? { scale: 1 } : { scale: [1, 1.2, 1] }}
                                     transition={prefersReducedMotion ? { duration: 0 } : { repeat: Infinity, duration: 2 }}
                                     className="text-2xl"
                                     aria-hidden="true"
                                 >
                                     🖱️
-                                </motion.span>
+                                </m.span>
                             </div>
                             <h4 className="text-white font-serif text-2xl mb-2">Explore the Flow</h4>
                             <p className="text-white/40 text-sm mb-8 leading-relaxed">
                                 Click below to enable interactive panning and zooming for the Information Architecture.
                             </p>
-                            <motion.button
+                            <m.button
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setIsInteractive(true)}
                                 className="w-full py-4 bg-[#FFC107] text-black font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_10px_20px_rgba(255,193,7,0.2)] hover:shadow-[0_15px_30px_rgba(255,193,7,0.3)] transition-shadow"
                             >
                                 Enable Interaction
-                            </motion.button>
-                        </motion.div>
-                    </motion.div>
+                            </m.button>
+                        </m.div>
+                    </m.div>
                 )}
             </AnimatePresence>
 
             {/* Deactivate Button (Visible only when interactive) */}
             <AnimatePresence>
                 {isInteractive && (
-                    <motion.button
+                    <m.button
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
@@ -304,7 +304,7 @@ const UserFlow = () => {
                         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 min-h-11 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full hover:bg-white/20 transition-colors"
                     >
                         Lock Scroll Focus
-                    </motion.button>
+                    </m.button>
                 )}
             </AnimatePresence>
 
