@@ -1,15 +1,20 @@
-import { m } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { getCaseStudySummary } from '../data/caseStudySummaries';
 
 export function CaseStudySubtitle({ slug, summary: summaryProp, className = '' }) {
+    const prefersReducedMotion = useReducedMotion();
     const summary = summaryProp ?? getCaseStudySummary(slug);
     if (!summary?.subtitle) return null;
 
     return (
         <m.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            initial={prefersReducedMotion ? false : { y: 12 }}
+            animate={{ y: 0 }}
+            transition={
+                prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+            }
             className={`max-w-3xl text-sm sm:text-[15px] font-normal leading-relaxed text-zinc-300/90 ${className}`}
             data-testid="case-study-subtitle"
         >
@@ -19,6 +24,7 @@ export function CaseStudySubtitle({ slug, summary: summaryProp, className = '' }
 }
 
 export default function CaseStudySummary({ slug, summary: summaryProp, className = '' }) {
+    const prefersReducedMotion = useReducedMotion();
     const summary = summaryProp ?? getCaseStudySummary(slug);
     if (!summary) return null;
 
@@ -27,9 +33,13 @@ export default function CaseStudySummary({ slug, summary: summaryProp, className
 
     return (
         <m.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            initial={prefersReducedMotion ? false : { y: 16 }}
+            animate={{ y: 0 }}
+            transition={
+                prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+            }
             className={`grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-t border-white/10 ${className}`}
             data-testid="case-study-summary"
         >

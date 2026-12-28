@@ -1,10 +1,12 @@
-import { m } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Github, ArrowLeft } from "lucide-react";
 import { ActionPill } from "../ui";
 import CaseStudySummary, { CaseStudySubtitle } from "../CaseStudySummary";
 import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.webp";
 
 export function Hero() {
+    const prefersReducedMotion = useReducedMotion();
+
     return (
         <>
             {/* Hero Section - EXACTLY matching BrewQuest structure */}
@@ -78,9 +80,13 @@ export function Hero() {
             {/* Hero Mockup - SEPARATE section like BrewQuest */}
             <section className="h-[80vh] flex items-center justify-center relative overflow-hidden">
                 <m.div
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 1 }}
+                    initial={prefersReducedMotion ? false : { scale: 0.96, y: 12 }}
+                    animate={{ scale: 1, y: 0 }}
+                    transition={
+                        prefersReducedMotion
+                            ? { duration: 0 }
+                            : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+                    }
                     className="w-full h-full flex items-center justify-center relative z-20 px-8"
                 >
                     <img
@@ -88,7 +94,7 @@ export function Hero() {
                         alt="AniMind Devices Mockup"
                         width={1859}
                         height={1263}
-                        decoding="async"
+                        decoding="sync"
                         fetchPriority="high"
                         className="max-w-5xl w-full h-auto object-contain drop-shadow-2xl"
                     />
