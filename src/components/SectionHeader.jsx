@@ -1,11 +1,11 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const SectionHeader = ({ title }) => {
     return (
         <section className="relative py-24 flex flex-col items-center justify-center overflow-x-clip">
             <div className="relative inline-block pb-4 px-4 max-w-full">
                 {/* Text Reveal Container */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -14,10 +14,10 @@ const SectionHeader = ({ title }) => {
                     <h2 className="text-5xl md:text-7xl font-serif font-medium text-white tracking-tighter text-center break-words">
                         {title}
                     </h2>
-                </motion.div>
+                </m.div>
 
                 {/* Glow Underline */}
-                <motion.div
+                <m.div
                     className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[3px] bg-brand max-w-[80%] md:max-w-none"
                     initial={{ width: 0, opacity: 0 }}
                     whileInView={{ width: "100%", opacity: 1 }}

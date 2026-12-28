@@ -1,10 +1,13 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'framer-motion';
 import Home from './pages/Home';
 import ErrorBoundary from './components/ErrorBoundary';
 import LazyToaster from './components/LazyToaster';
 import ScrollManager from './components/ScrollManager';
+
+const loadMotionFeatures = () =>
+  import('./utils/motionFeatures').then((res) => res.default);
 
 function AppRoutes() {
   const location = useLocation();
@@ -38,12 +41,14 @@ const routeFallback = (
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <Router>
-        <LazyToaster />
-        <AppRoutes />
-      </Router>
-    </MotionConfig>
+    <LazyMotion features={loadMotionFeatures} strict>
+      <MotionConfig reducedMotion="user">
+        <Router>
+          <LazyToaster />
+          <AppRoutes />
+        </Router>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
 

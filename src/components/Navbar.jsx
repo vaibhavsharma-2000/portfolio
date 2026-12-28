@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Home } from 'lucide-react';
 import { ActionPill, IconButton } from './ui';
@@ -94,7 +94,7 @@ const Navbar = () => {
 
     return (
         <>
-            <motion.nav
+            <m.nav
                 initial={{ y: -100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 aria-label="Primary Navigation"
@@ -110,7 +110,7 @@ const Navbar = () => {
                             className={`relative px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full transition-colors duration-300 z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${activeTab === item.id ? 'text-brand' : 'text-neutral-400 hover:text-white'}`}
                         >
                             {activeTab === item.id && (
-                                <motion.div
+                                <m.div
                                     layoutId="active-pill"
                                     className="absolute inset-0 bg-white/10 border border-white/5 rounded-full -z-10 shadow-[0_0_15px_rgba(255,193,7,0.15)]"
                                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -120,7 +120,7 @@ const Navbar = () => {
                         </button>
                     ))}
 
-                    <motion.a
+                    <m.a
                         href={CV_PREVIEW_URL}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -130,7 +130,7 @@ const Navbar = () => {
                         title="Preview CV"
                     >
                         CV
-                    </motion.a>
+                    </m.a>
                 </div>
 
                 {/* Mobile Header (44x44px Home + 44px CV Pill + 44x44px Menu Toggle) */}
@@ -169,12 +169,12 @@ const Navbar = () => {
                         {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
                     </IconButton>
                 </div>
-            </motion.nav>
+            </m.nav>
 
             {/* Mobile Dropdown Menu */}
             <AnimatePresence>
                 {isOpen && (
-                    <motion.div
+                    <m.div
                         id="mobile-navigation-menu"
                         ref={menuRef}
                         initial={{ opacity: 0, y: -20, scale: 0.95 }}
@@ -194,7 +194,7 @@ const Navbar = () => {
                                 </button>
                             ))}
                         </div>
-                    </motion.div>
+                    </m.div>
                 )}
             </AnimatePresence>
         </>

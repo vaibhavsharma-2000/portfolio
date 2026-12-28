@@ -1,5 +1,5 @@
 import { useState, useRef, lazy, Suspense } from 'react';
-import { motion as Motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 const ArticleModal = lazy(() => import('./ArticleModal'));
 
@@ -65,7 +65,7 @@ const Articles = () => {
                 {/* List */}
                 <div className="space-y-12">
                     {publications.map((pub) => (
-                        <Motion.article
+                        <m.article
                             key={pub.id}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -90,7 +90,7 @@ const Articles = () => {
                                     <span className="text-neutral-600">Click to read more</span>
                                 </span>
                             </button>
-                        </Motion.article>
+                        </m.article>
                     ))}
                 </div>
 

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Section } from "./Section";
 import { ExpandingGenreGrid } from "./ExpandingGenreGrid";
 import IPhoneFrame from "./IPhoneFrame";
@@ -127,7 +127,7 @@ export function Solutions() {
 function SolutionBlock({ number, title, goal, solution, visual, align = "left", children }) {
     return (
         <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center ${align === "right" ? "lg:flex-row-reverse" : ""}`}>
-            <motion.div
+            <m.div
                 initial={{ opacity: 0, x: align === "right" ? 20 : -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -149,9 +149,9 @@ function SolutionBlock({ number, title, goal, solution, visual, align = "left", 
 
                     {children}
                 </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
@@ -159,7 +159,7 @@ function SolutionBlock({ number, title, goal, solution, visual, align = "left", 
                 className={align === "right" ? "lg:order-1" : "lg:order-2"}
             >
                 {visual}
-            </motion.div>
+            </m.div>
         </div>
     );
 }
