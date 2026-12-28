@@ -273,7 +273,6 @@ export default function WorkCarousel() {
     return (
         <section
             ref={containerRef}
-            id="work"
             aria-roledescription="carousel"
             aria-label="Work and Projects"
             className="relative bg-[#0a0a0a]"

@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import { motion } from 'framer-motion';
 import { cn } from './cn';
 
-const FilterPill = forwardRef(function FilterPill(
+const FilterPill = /*#__PURE__*/ forwardRef(function FilterPill(
     {
         active = false,
         layoutId,
