@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { CV_PREVIEW_URL } from '../data/contact';
 import { INTERNAL_CASE_STUDIES } from '../data/caseStudies';
+import { ActionPill, TouchTarget } from '../components/ui';
 
 const NAV_LINKS = [
     { label: 'Home', to: '/#home' },
@@ -29,37 +30,43 @@ export default function NotFoundPage() {
             />
 
             {/* Floating Glass Top Navigation Pill */}
-            <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-5 sm:px-6 py-2.5 w-[calc(100%-2rem)] sm:w-auto max-w-5xl gap-4 lg:gap-6 bg-[#201f20]/80 backdrop-blur-md rounded-full border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
-                <Link
+            <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between px-4 sm:px-6 py-2 w-[calc(100%-2rem)] sm:w-auto max-w-5xl gap-4 lg:gap-6 bg-[#201f20]/80 backdrop-blur-md rounded-full border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+                <TouchTarget
+                    as={Link}
                     to="/"
-                    className="font-serif text-lg sm:text-[22px] leading-tight text-white hover:text-brand whitespace-nowrap tracking-tight font-bold transition-colors duration-200"
+                    compact
+                    className="font-serif text-lg sm:text-[22px] leading-tight text-white hover:text-brand whitespace-nowrap tracking-tight font-bold rounded px-1"
                 >
                     Vaibhav Sharma
-                </Link>
+                </TouchTarget>
 
-                <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5">
+                <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
                     {NAV_LINKS.map((item) => (
-                        <Link
+                        <TouchTarget
                             key={item.label}
+                            as={Link}
                             to={item.to}
-                            className="text-xs font-medium uppercase tracking-[0.1em] text-[#d8c3ad]/80 hover:text-white transition-colors duration-200 whitespace-nowrap"
+                            compact
+                            className="text-xs font-medium uppercase tracking-[0.1em] text-[#d8c3ad]/80 hover:text-white whitespace-nowrap px-2.5 rounded"
                         >
                             {item.label}
-                        </Link>
+                        </TouchTarget>
                     ))}
                 </nav>
 
                 <div className="flex items-center gap-3 shrink-0">
-                    <a
+                    <ActionPill
                         href={CV_PREVIEW_URL}
+                        variant="primary"
+                        size="sm"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Preview CV in new tab"
                         title="Preview CV"
-                        className="inline-flex items-center justify-center bg-brand hover:bg-amber-300 text-dark text-xs uppercase tracking-[0.1em] font-bold px-4 py-1.5 rounded-full transition-all duration-200 active:scale-95 whitespace-nowrap"
+                        className="bg-brand hover:bg-amber-300 text-dark text-xs uppercase tracking-[0.1em] font-bold active:scale-95 whitespace-nowrap"
                     >
                         CV
-                    </a>
+                    </ActionPill>
                 </div>
             </header>
 
@@ -84,20 +91,26 @@ export default function NotFoundPage() {
                     </p>
 
                     <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-                        <Link
+                        <ActionPill
+                            as={Link}
                             to="/"
-                            className="inline-flex items-center justify-center gap-2 bg-brand hover:bg-amber-300 text-dark text-sm font-bold tracking-[0.04em] px-6 py-3 rounded-full transition-all duration-200 active:scale-95"
+                            variant="primary"
+                            size="lg"
+                            className="bg-brand hover:bg-amber-300 text-dark text-sm font-bold tracking-[0.04em] px-6 py-3 active:scale-95"
                         >
                             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                             <span>Back to Home</span>
-                        </Link>
+                        </ActionPill>
 
-                        <Link
+                        <ActionPill
+                            as={Link}
                             to="/#work"
-                            className="inline-flex items-center justify-center bg-[#201f20]/70 hover:bg-[#2a2a2b] text-white border border-white/15 hover:border-white/30 text-sm font-medium tracking-[0.04em] px-6 py-3 rounded-full backdrop-blur-md transition-all duration-200 active:scale-95"
+                            variant="secondary"
+                            size="lg"
+                            className="bg-[#201f20]/70 hover:bg-[#2a2a2b] text-white border-white/15 hover:border-white/30 text-sm font-medium tracking-[0.04em] px-6 py-3 backdrop-blur-md active:scale-95"
                         >
                             <span>Explore Work</span>
-                        </Link>
+                        </ActionPill>
                     </div>
                 </section>
 
@@ -146,15 +159,16 @@ export default function NotFoundPage() {
                     <p className="text-sm text-[#d8c3ad]/75">
                         © 2026 Vaibhav Sharma. All rights reserved.
                     </p>
-                    <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
+                    <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
                         {NAV_LINKS.map((item) => (
-                            <Link
+                            <TouchTarget
                                 key={`footer-${item.label}`}
+                                as={Link}
                                 to={item.to}
-                                className="text-xs text-[#d8c3ad]/75 hover:text-white transition-colors duration-200"
+                                className="px-2.5 text-xs text-[#d8c3ad]/75 hover:text-white rounded"
                             >
                                 {item.label}
-                            </Link>
+                            </TouchTarget>
                         ))}
                     </div>
                 </div>

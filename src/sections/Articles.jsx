@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import * as Dialog from '@radix-ui/react-dialog';
+import { IconButton } from '../components/ui';
 
 const publications = [
     {
@@ -181,12 +182,14 @@ const Articles = () => {
                                                     </h3>
                                                 </Dialog.Title>
                                                 <Dialog.Close asChild>
-                                                    <motion.button
+                                                    <IconButton
+                                                        as={motion.button}
                                                         type="button"
+                                                        variant="ghost"
                                                         aria-label="Close publication details"
                                                         whileHover={{ rotate: 90 }}
                                                         whileTap={{ scale: 0.95 }}
-                                                        className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 text-neutral-300 hover:bg-white/15 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]"
+                                                        className="bg-white/10 text-neutral-300 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]"
                                                     >
                                                         <svg
                                                             width="18"
@@ -202,7 +205,7 @@ const Articles = () => {
                                                             <line x1="18" y1="6" x2="6" y2="18" />
                                                             <line x1="6" y1="6" x2="18" y2="18" />
                                                         </svg>
-                                                    </motion.button>
+                                                    </IconButton>
                                                 </Dialog.Close>
                                             </div>
 

@@ -37,6 +37,15 @@
   }
 }
 
+/* Shared 44x44px touch-target utility for third-party controls (e.g. Leaflet, ReactFlow) */
+@utility touch-target-44 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
 /* Ensure ReactFlow nodes and edges always show a visible focus indicator (WCAG 2.2 C15 / C40) */
 .react-flow .react-flow__node:focus-visible,
 .react-flow .react-flow__node.selectable:focus-visible {

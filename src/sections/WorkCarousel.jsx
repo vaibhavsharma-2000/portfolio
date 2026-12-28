@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
 import { ArrowUpRight, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeader from "../components/SectionHeader";
+import { ActionPill, TouchTarget } from "../components/ui";
 import { INTERNAL_CASE_STUDIES } from "../data/caseStudies";
 import { getScrollBehavior } from "../utils/motion";
 // Import local assets for external projects
@@ -310,50 +311,54 @@ export default function WorkCarousel() {
                 </div>
 
                 {/* Keyboard-accessible Carousel Controls */}
-                <div className="relative z-30 mt-5 flex items-center gap-4 px-4 py-2 rounded-full bg-white/5 backdrop-blur-md border border-white/10">
-                    <button
+                <div className="relative z-30 mt-5 flex items-center gap-3 px-2 py-1 rounded-full bg-white/5 backdrop-blur-md border border-white/10">
+                    <ActionPill
                         type="button"
+                        variant="ghost"
+                        size="sm"
                         onClick={() => scrollToProject(activeIndex - 1)}
                         disabled={activeIndex === 0}
                         aria-label="Previous project"
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                        className="gap-1.5 px-3 text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                     >
                         <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                         <span className="hidden sm:inline">Prev</span>
-                    </button>
+                    </ActionPill>
 
                     <span className="text-xs font-mono text-white/60 tabular-nums" aria-hidden="true">
                         {activeIndex + 1} / {total}
                     </span>
 
-                    <button
+                    <ActionPill
                         type="button"
+                        variant="ghost"
+                        size="sm"
                         onClick={() => scrollToProject(activeIndex + 1)}
                         disabled={activeIndex === total - 1}
                         aria-label="Next project"
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                        className="gap-1.5 px-3 text-xs font-bold uppercase tracking-wider text-white/80 hover:text-white hover:bg-white/10 disabled:opacity-35 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                     >
                         <span className="hidden sm:inline">Next</span>
                         <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
+                    </ActionPill>
                 </div>
 
                 {/* Slide Indicator Buttons */}
                 <div
                     role="group"
                     aria-label="Choose a project slide"
-                    className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 flex flex-col gap-2.5 z-30"
+                    className="absolute right-1 md:right-6 top-1/2 -translate-y-1/2 flex flex-col gap-0.5 z-30"
                 >
                     {projects.map((project, index) => {
                         const isCurrent = activeIndex === index;
                         return (
-                            <button
+                            <TouchTarget
                                 key={project.id}
                                 type="button"
                                 onClick={() => scrollToProject(index)}
                                 aria-label={`Show project ${index + 1}: ${project.title}`}
                                 aria-current={isCurrent ? "true" : undefined}
-                                className="p-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                                className="w-11 h-11 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                             >
                                 <span
                                     aria-hidden="true"
@@ -361,7 +366,7 @@ export default function WorkCarousel() {
                                         isCurrent ? "opacity-100 scale-125 shadow-[0_0_8px_#FFC107]" : "opacity-25 scale-75 hover:opacity-60"
                                     }`}
                                 />
-                            </button>
+                            </TouchTarget>
                         );
                     })}
                 </div>

@@ -12,7 +12,7 @@ import {
     Mail,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { IconLink } from './a11y/IconLink';
+import { ActionPill, FilterPill, IconButton, TouchTarget } from './ui';
 import {
     CONTACT_EMAIL,
     CV_PREVIEW_URL,
@@ -229,11 +229,13 @@ const Footer = () => {
                                 <span>{AVAILABILITY_TEXT}</span>
                             </p>
 
-                            <div className="flex flex-wrap items-center gap-3.5">
-                                <button
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                                <ActionPill
                                     type="button"
+                                    variant="secondary"
+                                    size="sm"
                                     onClick={handleCopyEmail}
-                                    className="inline-flex items-center gap-2 px-4 py-2 min-h-10 rounded-full bg-zinc-900/90 border border-white/15 text-xs font-medium text-white hover:border-brand/60 hover:bg-zinc-800 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                    className="bg-zinc-900/90 border-white/15 font-medium text-white hover:border-brand/60 hover:bg-zinc-800"
                                     aria-label={`Copy email address ${CONTACT_EMAIL}`}
                                 >
                                     {copied ? (
@@ -248,26 +250,26 @@ const Footer = () => {
                                         />
                                     )}
                                     <span>{copied ? 'Copied' : 'Copy email'}</span>
-                                </button>
+                                </ActionPill>
 
-                                <a
+                                <TouchTarget
                                     href={`mailto:${CONTACT_EMAIL}`}
-                                    className="text-sm text-zinc-300 hover:text-brand transition-colors select-all rounded px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                    className="text-sm text-zinc-300 hover:text-brand select-all rounded px-1.5"
                                     aria-label={`Send email to ${CONTACT_EMAIL}`}
                                 >
                                     {CONTACT_EMAIL}
-                                </a>
+                                </TouchTarget>
 
-                                <a
+                                <TouchTarget
                                     href={CV_PREVIEW_URL}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 text-xs font-medium text-zinc-400 hover:text-brand transition-colors ml-1 rounded px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                    className="gap-1 text-xs font-medium text-zinc-400 hover:text-brand rounded px-1.5"
                                     aria-label="Preview CV in new tab"
                                 >
                                     <span>Preview CV</span>
                                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                </a>
+                                </TouchTarget>
                             </div>
                         </div>
 
@@ -280,18 +282,21 @@ const Footer = () => {
                             >
                                 {socials.map((social) => (
                                     <div key={social.label} role="listitem">
-                                        <IconLink
+                                        <IconButton
                                             as={motion.a}
                                             href={social.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             whileHover={{ y: -2, scale: 1.05 }}
-                                            className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 text-zinc-300 hover:text-white hover:border-brand/50 transition-colors flex items-center justify-center p-0"
-                                            label={social.ariaLabel}
+                                            variant="glass"
+                                            className="bg-white/[0.04] border-white/10 text-zinc-300 hover:text-white hover:border-brand/50"
+                                            aria-label={social.ariaLabel}
                                             title={`${social.label} profile`}
                                         >
-                                            {social.icon}
-                                        </IconLink>
+                                            <span aria-hidden="true" className="inline-flex items-center justify-center">
+                                                {social.icon}
+                                            </span>
+                                        </IconButton>
                                     </div>
                                 ))}
                             </div>
@@ -355,7 +360,7 @@ const Footer = () => {
                                             aria-describedby={
                                                 errors.name ? 'contact-name-error' : undefined
                                             }
-                                            className={`w-full rounded-xl bg-black/40 border px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-brand focus:outline-none transition-colors ${
+                                            className={`w-full min-h-11 rounded-xl bg-black/40 border px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-brand focus:outline-none transition-colors ${
                                                 errors.name
                                                     ? 'border-red-400/70'
                                                     : 'border-white/10'
@@ -394,7 +399,7 @@ const Footer = () => {
                                             aria-describedby={
                                                 errors.email ? 'contact-email-error' : undefined
                                             }
-                                            className={`w-full rounded-xl bg-black/40 border px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-brand focus:outline-none transition-colors ${
+                                            className={`w-full min-h-11 rounded-xl bg-black/40 border px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-brand focus:outline-none transition-colors ${
                                                 errors.email
                                                     ? 'border-red-400/70'
                                                     : 'border-white/10'
@@ -428,21 +433,20 @@ const Footer = () => {
                                         {INQUIRY_TOPICS.map((topicOption) => {
                                             const isSelected = form.topic === topicOption;
                                             return (
-                                                <button
+                                                <FilterPill
                                                     key={topicOption}
-                                                    type="button"
-                                                    aria-pressed={isSelected}
+                                                    active={isSelected}
                                                     onClick={() =>
                                                         handleFieldChange('topic', topicOption)
                                                     }
-                                                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                                                    className={`px-3.5 py-2 font-sans normal-case tracking-normal text-xs font-medium border ${
                                                         isSelected
                                                             ? 'border-brand text-brand bg-brand/10'
                                                             : 'border-white/10 text-zinc-400 hover:text-white hover:border-white/25'
                                                     }`}
                                                 >
                                                     {topicOption}
-                                                </button>
+                                                </FilterPill>
                                             );
                                         })}
                                     </div>
@@ -518,30 +522,32 @@ const Footer = () => {
                                             <span>{errorMessage}</span>
                                         </div>
                                         <div className="flex flex-wrap items-center gap-3 pl-6">
-                                            <a
+                                            <TouchTarget
                                                 href={fallbackMailto}
-                                                className="inline-flex items-center gap-1.5 font-medium text-brand hover:underline"
+                                                className="gap-1.5 font-medium text-brand hover:underline rounded px-1"
                                             >
                                                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                                                 <span>Open in email app</span>
-                                            </a>
-                                            <button
+                                            </TouchTarget>
+                                            <TouchTarget
                                                 type="button"
                                                 onClick={handleCopyEmail}
-                                                className="inline-flex items-center gap-1.5 font-medium text-zinc-200 hover:text-white underline-offset-2 hover:underline cursor-pointer"
+                                                className="gap-1.5 font-medium text-zinc-200 hover:text-white underline-offset-2 hover:underline rounded px-1"
                                             >
                                                 <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                                                 <span>Copy {CONTACT_EMAIL}</span>
-                                            </button>
+                                            </TouchTarget>
                                         </div>
                                     </div>
                                 )}
 
                                 {/* Submit Button */}
-                                <button
+                                <ActionPill
                                     type="submit"
+                                    variant="primary"
+                                    size="lg"
                                     disabled={status === 'submitting'}
-                                    className="w-full py-3 rounded-full bg-brand hover:bg-amber-400 disabled:opacity-70 disabled:cursor-not-allowed text-dark text-sm font-semibold tracking-wide transition-colors cursor-pointer inline-flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                                    className="w-full py-3 bg-brand hover:bg-amber-400 disabled:opacity-70 disabled:cursor-not-allowed text-dark text-sm font-semibold tracking-wide"
                                 >
                                     {status === 'submitting' ? (
                                         <>
@@ -554,7 +560,7 @@ const Footer = () => {
                                     ) : (
                                         <span>Send message</span>
                                     )}
-                                </button>
+                                </ActionPill>
                             </form>
                         </div>
                     </div>
