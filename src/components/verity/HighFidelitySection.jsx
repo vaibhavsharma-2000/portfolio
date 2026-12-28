@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { ThemeImage } from '../a11y/ThemeImage';
 
@@ -31,7 +31,7 @@ export function HighFidelitySection() {
             <div className="absolute inset-0 bg-gradient-to-b from-black to-[#050505] pointer-events-none" />
 
             <div className="max-w-[1400px] mx-auto relative z-10">
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -46,7 +46,7 @@ export function HighFidelitySection() {
                     <div className="flex items-center justify-center">
                         <div className="relative flex items-center bg-[#1a1a1a] rounded-full p-1 border border-white/10 shadow-inner">
                             {/* Sliding pill background */}
-                            <motion.div
+                            <m.div
                                 className="absolute left-1 top-1 bottom-1 w-[calc(50%-4px)] bg-[#333] rounded-full shadow-md z-0"
                                 animate={{ x: isDarkMode ? 0 : '100%' }}
                                 transition={{ type: 'spring', stiffness: 300, damping: 30 }}
@@ -71,12 +71,12 @@ export function HighFidelitySection() {
                             </button>
                         </div>
                     </div>
-                </motion.div>
+                </m.div>
 
                 {/* Creative 2-Column Grid (Staggered) */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16 items-start">
                     {designs.map((design, i) => (
-                        <motion.div
+                        <m.div
                             key={i}
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -113,7 +113,7 @@ export function HighFidelitySection() {
                                     <p className="text-white font-serif text-xl">{design.title}</p>
                                 </div>
                             </div>
-                        </motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>

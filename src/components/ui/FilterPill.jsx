@@ -1,8 +1,8 @@
 import { forwardRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { cn } from './cn';
 
-const FilterPill = forwardRef(function FilterPill(
+const FilterPill = /*#__PURE__*/ forwardRef(function FilterPill(
     {
         active = false,
         layoutId,
@@ -32,7 +32,7 @@ const FilterPill = forwardRef(function FilterPill(
                 {children}
             </span>
             {active && layoutId && (
-                <motion.div
+                <m.div
                     layoutId={layoutId}
                     className={cn(
                         'absolute inset-0 bg-white/10 rounded-full border border-white/10',
