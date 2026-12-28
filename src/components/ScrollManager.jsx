@@ -16,7 +16,14 @@ export default function ScrollManager() {
             return;
         }
 
-        const id = decodeURIComponent(hash.slice(1));
+        let id;
+        try {
+            id = decodeURIComponent(hash.slice(1));
+        } catch {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            return;
+        }
+
         if (!id) {
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
             return;
