@@ -1,4 +1,3 @@
-import { Toaster } from 'sonner';
 import SEOHead from '../components/SEOHead';
 import CaseStudyLayout from '../components/CaseStudyLayout';
 import { Hero } from '../components/verity/Hero';
@@ -55,21 +54,6 @@ export default function VerityPage() {
                 url="/work/verity"
                 keywords="Verity, SaaS dashboard, AI, UX case study, UX research, fashion, Figma, React, Vaibhav Sharma"
                 jsonLd={VERITY_JSON_LD}
-            />
-
-            {/* Toaster for AI Search feedback */}
-            <Toaster
-                theme="dark"
-                position="top-right"
-                offset="68px"
-                toastOptions={{
-                    style: {
-                        background: 'var(--color-surface-elevated)',
-                        border: '1px solid var(--color-accent-border)',
-                        color: 'var(--color-text-primary)',
-                        borderRadius: '16px',
-                    },
-                }}
             />
 
             {/* Page Sections */}

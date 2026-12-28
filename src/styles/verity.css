@@ -1,3 +1,11 @@
+@reference "./theme.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../pages/VerityPage.jsx";
+@source "../components/verity";
+@source "../components/CaseStudyLayout.jsx";
+@source "../components/CaseStudyFooter.jsx";
+@source "../components/CaseStudySummary.jsx";
+
 /* ============================================================
    VERITY — Case Study Styles (uses global semantic tokens)
    ============================================================ */
@@ -7,6 +15,8 @@
   background: var(--color-surface);
   border: 1px solid var(--color-border-hairline);
   border-radius: 24px;
+  min-width: 0;
+  container-type: inline-size;
 }
 
 /* Soft card — light preview */
@@ -15,6 +25,8 @@
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: var(--shadow-elevation-md);
   border-radius: 24px;
+  min-width: 0;
+  container-type: inline-size;
 }
 
 /* Hide scrollbar */
@@ -75,6 +87,12 @@
   outline-offset: 4px;
   border-radius: 9999px;
 }
+@media (prefers-reduced-motion: reduce) {
+  .verity-placeholder {
+    animation: none;
+  }
+}
+
 /* Verity dark Leaflet Popup */
 .verity-page .verity-leaflet-popup .leaflet-popup-content-wrapper {
   background: var(--color-surface);

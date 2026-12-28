@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useInView } from 'framer-motion';
 import { Briefcase, GraduationCap } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import { FilterPill } from '../components/ui';
+import { getScrollBehavior } from '../utils/motion';
 
 const experiences = [
     {
@@ -201,12 +202,12 @@ const Journey = () => {
     const scrollToCard = (id) => {
         const element = document.getElementById(`exp-${id}`);
         if (element) {
-            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            element.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' });
         }
     };
 
     return (
-        <section id="experience" ref={containerRef} className="relative bg-canvas pt-8 md:pt-12">
+        <section ref={containerRef} className="relative bg-canvas pt-8 md:pt-12">
             <div className="max-w-6xl mx-auto px-6 pb-32 relative z-10">
                 <div className="flex flex-col md:flex-row gap-12 md:gap-24">
 

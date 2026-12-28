@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Hero from '../sections/Hero';
 import Bridge from '../sections/Bridge';
@@ -24,21 +22,6 @@ const skillsMarquee = [
 ];
 
 function Home() {
-    const { hash } = useLocation();
-
-    useEffect(() => {
-        if (hash) {
-            const id = hash.replace('#', '');
-            const element = document.getElementById(id);
-            if (element) {
-                // Short delay to ensure components are mounted and layout is stable
-                setTimeout(() => {
-                    element.scrollIntoView({ behavior: 'smooth' });
-                }, 100);
-            }
-        }
-    }, [hash]);
-
     return (
         <>
             <SEOHead
@@ -52,7 +35,7 @@ function Home() {
             <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent-fill text-accent-on-fill px-4 py-2 rounded z-50 font-bold">
                 Skip to main content
             </a>
-            <main data-theme="home" className="bg-canvas text-text-primary selection:bg-accent-fill selection:text-accent-on-fill antialiased">
+            <main id="main-content" tabIndex={-1} data-theme="home" className="bg-canvas text-text-primary selection:bg-accent-fill selection:text-accent-on-fill antialiased outline-none">
                 <Navbar />
                 <header id="home" role="banner">
                     <Hero />
@@ -60,7 +43,13 @@ function Home() {
 
                 {/* Skills Marquee */}
                 <div className="bg-canvas py-6 md:py-8">
-                    <Marquee items={skillsMarquee} speed={35} separator="·" />
+                    <Marquee
+                        items={skillsMarquee}
+                        speed={35}
+                        separator="·"
+                        label="Skills"
+                        className="px-4 md:px-6"
+                    />
                 </div>
 
                 <Bridge />
@@ -73,7 +62,7 @@ function Home() {
 
                 <section id="skills" aria-label="Skills and Toolkit">
                     <SectionHeader title="Skills" />
-                    <div id="toolkit" role="main" aria-label="Main content">
+                    <div id="toolkit">
                         <BentoGrid />
                     </div>
                 </section>
@@ -86,9 +75,9 @@ function Home() {
                 </section>
 
                 {/* Footer / Contact */}
-                <footer id="contact" role="contentinfo">
+                <div id="contact">
                     <Footer />
-                </footer>
+                </div>
             </main>
         </>
     );

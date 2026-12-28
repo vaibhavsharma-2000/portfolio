@@ -10,6 +10,7 @@ import sketch1 from '../assets/Sketch-BrewQuest 1.webp';
 import sketch2 from '../assets/Sketch-BrewQuest 2.webp';
 import hifiMockups from '../assets/BrewQuest HiFi mockups.webp';
 import personaImg from '../assets/Persona-BrewQuest.webp';
+import '../styles/brewquest.css';
 
 const BREWQUEST_SECTIONS = [
     { id: 'overview', label: 'Overview' },
@@ -58,13 +59,13 @@ const BrewQuestPage = () => {
                 jsonLd={BREWQUEST_JSON_LD}
             />
             {/* Hero Section */}
-            <section id="overview" className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative overflow-hidden scroll-mt-20">
+            <section id="overview" className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative scroll-mt-20">
                 <div className="max-w-7xl mx-auto w-full z-10">
                     <motion.h1
                         initial={{ y: 16 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] mb-3.5"
+                        className="font-serif text-[clamp(2.5rem,4vw+1.5rem,5.5rem)] leading-[0.98] break-words mb-3.5"
                     >
                         BrewQuest
                     </motion.h1>
@@ -455,11 +456,11 @@ const BrewQuestPage = () => {
                     </div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 100 }}
+                        initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, amount: "some" }}
                         transition={{ duration: 1, type: "spring", bounce: 0.3 }}
-                        className="relative max-h-[85vh] overflow-y-auto rounded-[2rem] border border-border-hairline bg-surface shadow-elevation-lg scrollbar-hide group"
+                        className="relative overflow-hidden rounded-[2rem] border border-border-hairline bg-surface shadow-elevation-lg group"
                     >
 
                         <img
@@ -469,7 +470,7 @@ const BrewQuestPage = () => {
                             height={2400}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-auto contrast-85 brightness-95 transition-all duration-500"
+                            className="block w-full h-auto contrast-85 brightness-95 transition-all duration-500"
                         />
                     </motion.div>
                 </div>

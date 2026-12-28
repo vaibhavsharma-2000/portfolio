@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, ChevronDown, List, Check } from 'lucide-react';
 import { INTERNAL_CASE_STUDIES, getCaseStudyContext } from '../data/caseStudies';
 import CaseStudyFooter from './CaseStudyFooter';
+import { getScrollBehavior } from '../utils/motion';
 
 const TOP_BAR_OFFSET = 72;
 
@@ -106,7 +107,7 @@ export default function CaseStudyLayout({
         const targetTop = el.getBoundingClientRect().top + window.scrollY - TOP_BAR_OFFSET;
         window.scrollTo({
             top: Math.max(0, targetTop),
-            behavior: 'smooth',
+            behavior: getScrollBehavior(),
         });
         setActiveSection(id);
         setSectionsMenuOpen(false);
@@ -122,12 +123,12 @@ export default function CaseStudyLayout({
         >
             {/* Persistent Translucent Top Navigation Bar */}
             <header className="fixed top-0 inset-x-0 z-50 bg-canvas/85 backdrop-blur-md border-b border-border-hairline">
-                <div className="max-w-[1280px] mx-auto px-3 sm:px-6 md:px-10 h-14 flex items-center justify-between gap-2">
+                <div className="max-w-[1280px] mx-auto px-2 sm:px-6 md:px-10 min-h-14 py-2 flex items-center justify-between gap-1.5 sm:gap-2">
                     {/* Left: Back to Work */}
                     <Link
                         to="/#work"
                         aria-label="Back to Work"
-                        className="inline-flex items-center gap-1.5 sm:gap-2 text-xs font-medium tracking-wide text-text-secondary hover:text-text-primary transition-colors shrink-0 rounded-full px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                        className="inline-flex items-center gap-1 sm:gap-2 text-xs font-medium tracking-wide text-text-secondary hover:text-text-primary transition-colors shrink-0 rounded-full px-1.5 sm:px-2 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                     >
                         <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span className="hidden sm:inline">Back to Work</span>
@@ -144,10 +145,10 @@ export default function CaseStudyLayout({
                     </div>
 
                     {/* Right: Mobile/Tablet Section Picker, Projects Switcher, Contact */}
-                    <nav aria-label="Case study controls" className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <nav aria-label="Case study controls" className="flex items-center gap-1 sm:gap-2.5 min-w-0">
                         {/* Compact Section Dropdown (< xl) */}
                         {sections.length > 0 && (
-                            <div ref={sectionsMenuRef} className="relative xl:hidden">
+                            <div ref={sectionsMenuRef} className="relative xl:hidden min-w-0">
                                 <button
                                     type="button"
                                     onClick={() => {
@@ -157,10 +158,10 @@ export default function CaseStudyLayout({
                                     aria-expanded={sectionsMenuOpen}
                                     aria-haspopup="menu"
                                     aria-label="Jump to section"
-                                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium text-text-secondary bg-surface-elevated border border-border-hairline hover:bg-surface-hover hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill max-w-[132px] sm:max-w-[160px]"
+                                    className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-full text-xs font-medium text-text-secondary bg-surface-elevated border border-border-hairline hover:bg-surface-hover hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill max-w-[82px] sm:max-w-[160px] overflow-hidden"
                                 >
                                     <List className="w-3.5 h-3.5 shrink-0" style={{ color: current.accentColor }} aria-hidden="true" />
-                                    <span className="truncate">{activeSectionObj?.label ?? 'Sections'}</span>
+                                    <span className="truncate" data-allow-truncate="true">{activeSectionObj?.label ?? 'Sections'}</span>
                                     <ChevronDown
                                         className={`w-3.5 h-3.5 text-text-muted shrink-0 transition-transform duration-200 ${sectionsMenuOpen ? 'rotate-180' : ''}`}
                                         aria-hidden="true"

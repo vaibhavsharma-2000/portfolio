@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Play } from 'lucide-react';
 import { ActionPill } from '../ui';
+import { getScrollBehavior } from '../../utils/motion';
 import CaseStudySummary, { CaseStudySubtitle } from '../CaseStudySummary';
 
 const FIGMA_SITE = 'https://yang-dull-27767610.figma.site/';
@@ -49,7 +50,7 @@ export function Hero() {
                         <ActionPill
                             onClick={() => {
                                 setProtoOpen(true);
-                                setTimeout(() => protoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+                                setTimeout(() => protoRef.current?.scrollIntoView({ behavior: getScrollBehavior(), block: 'center' }), 100);
                             }}
                             variant="primary"
                             motionProps={{ whileHover: { scale: 1.02 }, whileTap: { scale: 0.98 } }}
@@ -112,7 +113,7 @@ export function Hero() {
             </section>
 
             {/* ── Hero Visual: Browser frame with launch-to-reveal pattern ─── */}
-            <section ref={protoRef} className="relative overflow-hidden px-8 md:px-12 pb-16 bg-canvas">
+            <section ref={protoRef} className="relative overflow-x-clip px-4 sm:px-8 md:px-20 pb-16 bg-canvas">
                 <motion.div
                     initial={{ scale: 0.95, opacity: 0, y: 30 }}
                     whileInView={{ scale: 1, opacity: 1, y: 0 }}
@@ -123,15 +124,15 @@ export function Hero() {
                     {/* Browser chrome */}
                     <div className="rounded-[20px] overflow-hidden border border-border-hairline shadow-elevation-lg">
                         {/* Top bar */}
-                        <div className="flex items-center gap-2 px-3 sm:px-5 py-2.5 bg-surface-elevated border-b border-border-hairline">
+                        <div className="flex items-center gap-2 px-3 sm:px-5 py-2.5 bg-surface-elevated border-b border-border-hairline min-w-0">
                             <div className="flex gap-1.5 shrink-0" aria-hidden="true">
                                 <div className="w-3 h-3 rounded-full bg-status-danger/80" />
                                 <div className="w-3 h-3 rounded-full bg-status-warning/80" />
                                 <div className="w-3 h-3 rounded-full bg-status-success/80" />
                             </div>
-                            <div className="flex-1 min-w-0 mx-2 sm:mx-4 bg-canvas rounded-lg px-3 sm:px-4 py-1.5 flex items-center gap-2 border border-border-hairline">
+                            <div className="flex-1 min-w-0 mx-1 sm:mx-4 bg-canvas rounded-lg px-2.5 sm:px-4 py-1.5 flex items-center gap-2 border border-border-hairline">
                                 <div className="w-2 h-2 rounded-full bg-status-success shrink-0" aria-hidden="true" />
-                                <span className="text-text-muted text-xs truncate">yang-dull-27767610.figma.site</span>
+                                <span className="text-text-muted text-xs truncate min-w-0" data-allow-truncate="true">yang-dull-27767610.figma.site</span>
                             </div>
                             <ActionPill
                                 href={FIGMA_SITE}
@@ -139,7 +140,7 @@ export function Hero() {
                                 rel="noopener noreferrer"
                                 variant="ghost"
                                 size="sm"
-                                className="px-3 text-text-muted hover:text-text-primary font-medium shrink-0"
+                                className="px-2.5 sm:px-3 text-text-muted hover:text-text-primary font-medium shrink-0"
                             >
                                 <ExternalLink size={12} aria-hidden="true" />
                                 Open
@@ -147,24 +148,25 @@ export function Hero() {
                         </div>
 
                         {/* Content area — gated behind a launch button */}
-                        <div className="relative bg-surface" style={{ height: '70vh' }}>
+                        <div className="relative bg-surface min-h-[70vh] flex flex-col">
                             {!protoOpen ? (
                                 <motion.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
-                                    className="absolute inset-0 flex flex-col items-center justify-center gap-6"
+                                    className="relative flex-1 flex flex-col items-center justify-center gap-6 p-6 text-center"
                                 >
                                     <span className="relative text-5xl text-accent-text" aria-hidden="true">✦</span>
                                     <p className="relative text-text-secondary text-sm uppercase tracking-widest">
                                         Interactive Prototype
                                     </p>
                                     <motion.button
+                                        type="button"
                                         onClick={() => setProtoOpen(true)}
                                         whileHover={{ scale: 1.02 }}
                                         whileTap={{ scale: 0.98 }}
-                                        className="relative inline-flex items-center gap-2 px-7 py-3.5 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill font-semibold uppercase tracking-widest text-xs rounded-full transition-colors cursor-pointer"
+                                        className="relative inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-accent-fill hover:bg-accent-fill-hover text-accent-on-fill font-semibold uppercase tracking-widest text-xs rounded-full transition-colors cursor-pointer"
                                     >
-                                        <Play className="w-3 h-3 fill-current" />
+                                        <Play className="w-3 h-3 fill-current shrink-0" aria-hidden="true" />
                                         Launch Site
                                     </motion.button>
                                     <p className="relative text-text-muted text-xs uppercase tracking-widest">
@@ -178,12 +180,12 @@ export function Hero() {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ duration: 0.6 }}
-                                        className="absolute inset-0"
+                                        className="relative flex-1 min-h-[70vh]"
                                     >
                                         <iframe
                                             src={FIGMA_SITE}
                                             title="VERITY — Live Figma Site"
-                                            className="w-full h-full border-0"
+                                            className="w-full h-[70vh] border-0"
                                             allow="fullscreen"
                                             sandbox="allow-scripts allow-same-origin allow-presentation"
                                             referrerPolicy="no-referrer"

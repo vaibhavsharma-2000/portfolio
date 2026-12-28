@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const Hero = () => {
+    const prefersReducedMotion = useReducedMotion();
     return (
         <section className="relative h-[115vh] bg-canvas overflow-hidden">
             <div className="sticky top-0 h-screen w-full flex items-center justify-center">
@@ -60,15 +61,23 @@ const Hero = () => {
                     <motion.div
                         aria-hidden="true"
                         className="w-[1px] h-12 bg-gradient-to-b from-transparent via-text-muted to-transparent"
-                        animate={{
-                            scaleY: [1, 1.5, 1],
-                            opacity: [0.4, 1, 0.4]
-                        }}
-                        transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                        }}
+                        animate={
+                            prefersReducedMotion
+                                ? { scaleY: 1, opacity: 0.5 }
+                                : {
+                                    scaleY: [1, 1.5, 1],
+                                    opacity: [0.4, 1, 0.4]
+                                }
+                        }
+                        transition={
+                            prefersReducedMotion
+                                ? { duration: 0 }
+                                : {
+                                    duration: 2,
+                                    repeat: Infinity,
+                                    ease: "easeInOut"
+                                }
+                        }
                     />
                 </motion.div>
 
