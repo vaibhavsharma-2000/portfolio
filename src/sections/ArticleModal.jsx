@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion as Motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import * as Dialog from '@radix-ui/react-dialog';
+import { ScrollRegion } from '../components/ui';
 
 const MagneticButton = ({ children, url }) => {
     const ref = useRef(null);
@@ -119,7 +120,11 @@ export default function ArticleModal({ selectedPub, onClose, triggerRef }) {
                                     </div>
 
                                     {/* Scrollable Middle Body */}
-                                    <div className="modal-scroll-body px-6 py-5 md:px-10 md:py-6 overflow-y-auto flex-1 min-h-0">
+                                    <ScrollRegion
+                                        orientation="vertical"
+                                        label="Publication details"
+                                        className="modal-scroll-body px-6 py-5 md:px-10 md:py-6 flex-1 min-h-0"
+                                    >
                                         <div className="bg-[#222222] border border-white/10 rounded-2xl p-4">
                                             <p className="text-brand text-[11px] font-semibold tracking-[0.14em] uppercase">
                                                 Reference
@@ -139,7 +144,7 @@ export default function ArticleModal({ selectedPub, onClose, triggerRef }) {
                                                 </p>
                                             </Dialog.Description>
                                         </div>
-                                    </div>
+                                    </ScrollRegion>
 
                                     {/* Pinned Footer */}
                                     <div className="px-6 pt-4 pb-5 md:px-10 md:py-6 border-t border-white/10 flex flex-col items-center shrink-0">
