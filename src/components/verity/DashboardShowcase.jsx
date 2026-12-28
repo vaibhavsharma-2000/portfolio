@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus, CreditCard, Mail, Truck, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { ScrollRegion } from '../ui';
 
 // ── Overview View: Net Profit Waterfall ──────────────────────
 function OverviewView() {
@@ -798,7 +799,11 @@ function IntegrationsView() {
                 </div>
             </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide pr-0.5">
+            <ScrollRegion
+                orientation="vertical"
+                label="Active integrations list"
+                className="flex-1 min-h-0 scrollbar-hide pr-0.5 rounded-xl"
+            >
                 <div className="grid grid-cols-2 gap-2.5">
                     {integrations.map((app) => (
                         <div key={app.id} className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group">
@@ -819,7 +824,7 @@ function IntegrationsView() {
                         </div>
                     ))}
                 </div>
-            </div>
+            </ScrollRegion>
 
             {/* Inline Service Picker & Add New Button */}
             <div className="mt-3 pt-3 border-t border-white/5 space-y-2.5">
