@@ -1,11 +1,15 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ReactFlow,
+    ReactFlowProvider,
     Background,
     Controls,
+    ControlButton,
+    Panel,
     MiniMap,
     useNodesState,
     useEdgesState,
+    useReactFlow,
     addEdge,
     MarkerType,
     Handle,
@@ -15,6 +19,7 @@ import {
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 
 // --- Custom Node Component ---
 const CustomNode = ({ data, selected }) => {
@@ -194,11 +199,80 @@ const initialEdges = [
     { id: 'e-beer-action', source: 'discover-beer', target: 'discover-action', type: 'animated' },
 ];
 
-const UserFlow = () => {
+const PAN_STEP = 120;
+
+const UserFlowCanvas = () => {
     const [nodes, , onNodesChange] = useNodesState(initialNodes);
     const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
-    const [isInteractive, setIsInteractive] = React.useState(false);
+    const [isInteractive, setIsInteractive] = useState(false);
     const prefersReducedMotion = useReducedMotion();
+    const { getViewport, setViewport } = useReactFlow();
+
+    const enableButtonRef = useRef(null);
+    const lockButtonRef = useRef(null);
+    const hasToggledRef = useRef(false);
+
+    const handleEnableInteraction = useCallback(() => {
+        hasToggledRef.current = true;
+        setIsInteractive(true);
+    }, []);
+
+    const handleLockInteraction = useCallback(() => {
+        hasToggledRef.current = true;
+        setIsInteractive(false);
+    }, []);
+
+    useEffect(() => {
+        if (!hasToggledRef.current) return;
+        const frameId = requestAnimationFrame(() => {
+            const target = isInteractive ? lockButtonRef.current : enableButtonRef.current;
+            target?.focus();
+        });
+        return () => cancelAnimationFrame(frameId);
+    }, [isInteractive]);
+
+    const panViewport = useCallback(
+        (dx, dy) => {
+            const { x, y, zoom } = getViewport();
+            setViewport(
+                { x: x + dx, y: y + dy, zoom },
+                { duration: prefersReducedMotion ? 0 : 200 }
+            );
+        },
+        [getViewport, setViewport, prefersReducedMotion]
+    );
+
+    const handleKeyDown = useCallback(
+        (event) => {
+            if (!isInteractive) return;
+
+            switch (event.key) {
+                case 'Escape':
+                    event.preventDefault();
+                    handleLockInteraction();
+                    break;
+                case 'ArrowUp':
+                    event.preventDefault();
+                    panViewport(0, PAN_STEP);
+                    break;
+                case 'ArrowDown':
+                    event.preventDefault();
+                    panViewport(0, -PAN_STEP);
+                    break;
+                case 'ArrowLeft':
+                    event.preventDefault();
+                    panViewport(PAN_STEP, 0);
+                    break;
+                case 'ArrowRight':
+                    event.preventDefault();
+                    panViewport(-PAN_STEP, 0);
+                    break;
+                default:
+                    break;
+            }
+        },
+        [isInteractive, handleLockInteraction, panViewport]
+    );
 
     const onConnect = useCallback(
         (params) => setEdges((eds) => addEdge({ ...params, type: 'animated' }, eds)),
@@ -216,41 +290,101 @@ const UserFlow = () => {
         },
     }), []);
 
+    const fitViewOptions = useMemo(() => ({
+        minZoom: 0.25,
+        padding: 0.15,
+    }), []);
+
     return (
-        <div className="w-full h-[700px] md:h-[800px] bg-[#0d0d0d] rounded-[2.5rem] border border-white/5 relative group overflow-hidden shadow-inner">
-            <ReactFlow
-                nodes={nodes}
-                edges={edges}
-                onNodesChange={onNodesChange}
-                onEdgesChange={onEdgesChange}
-                onConnect={onConnect}
-                nodeTypes={nodeTypes}
-                edgeTypes={edgeTypes}
-                defaultEdgeOptions={defaultEdgeOptions}
-                fitView
-                className="transition-all duration-500"
-                minZoom={0.1}
-                maxZoom={1.5}
-                colorMode="dark"
-                panOnScroll={isInteractive}
-                zoomOnScroll={isInteractive}
-                panOnDrag={isInteractive}
-                zoomOnPinch={isInteractive}
-                elementsSelectable={isInteractive}
-                nodesDraggable={isInteractive}
-                edgesFocusable={false}
-                preventScrolling={false}
+        <div
+            onKeyDown={handleKeyDown}
+            className="w-full h-[700px] md:h-[800px] bg-[#0d0d0d] rounded-[2.5rem] border border-white/5 relative group overflow-hidden shadow-inner"
+        >
+            <div
+                className="w-full h-full"
+                inert={!isInteractive}
+                aria-hidden={!isInteractive}
+                tabIndex={-1}
             >
-                <Background color="#1a1a1a" gap={20} variant="dots" />
-                <Controls className="!bg-[#1B1B1B] !border-white/10 fill-white [&_button]:!border-white/5 [&_button]:!w-11 [&_button]:!h-11 [&_button]:!min-w-11 [&_button]:!min-h-11 !shadow-none" />
-                <MiniMap
-                    nodeColor="#333"
-                    maskColor="rgba(0, 0, 0, 0.8)"
-                    className="!bg-[#1B1B1B] !border-white/5 rounded-xl border !shadow-none"
-                    zoomable
-                    pannable
-                />
-            </ReactFlow>
+                <ReactFlow
+                    nodes={nodes}
+                    edges={edges}
+                    onNodesChange={onNodesChange}
+                    onEdgesChange={onEdgesChange}
+                    onConnect={onConnect}
+                    nodeTypes={nodeTypes}
+                    edgeTypes={edgeTypes}
+                    defaultEdgeOptions={defaultEdgeOptions}
+                    fitView
+                    fitViewOptions={fitViewOptions}
+                    className="transition-all duration-500"
+                    minZoom={0.25}
+                    maxZoom={1.5}
+                    colorMode="dark"
+                    panOnScroll={isInteractive}
+                    zoomOnScroll={isInteractive}
+                    panOnDrag={isInteractive}
+                    zoomOnPinch={isInteractive}
+                    elementsSelectable={isInteractive}
+                    nodesFocusable={isInteractive}
+                    nodesDraggable={false}
+                    edgesFocusable={false}
+                    preventScrolling={false}
+                >
+                    <Background color="#1a1a1a" gap={20} variant="dots" />
+                    <Controls className="!bg-[#1B1B1B] !border-white/10 fill-white [&_button]:!border-white/5 [&_button]:!w-11 [&_button]:!h-11 [&_button]:!min-w-11 [&_button]:!min-h-11 !shadow-none" />
+                    <Panel
+                        position="bottom-left"
+                        className="!left-[58px] !bg-transparent !border-none !shadow-none"
+                    >
+                        <div
+                            role="group"
+                            aria-label="Pan diagram"
+                            className="grid grid-cols-3 gap-1"
+                        >
+                            <ControlButton
+                                onClick={() => panViewport(0, PAN_STEP)}
+                                aria-label="Pan up"
+                                title="Pan up"
+                                className="col-start-2 row-start-1 !w-11 !h-11 !min-w-11 !min-h-11 !bg-[#1B1B1B] !text-white !border !border-white/10 !rounded-lg hover:!bg-[#2a2a2a] hover:!border-white/25 transition-colors"
+                            >
+                                <ArrowUp className="w-4 h-4 !max-w-4 !max-h-4 !fill-none" aria-hidden="true" />
+                            </ControlButton>
+                            <ControlButton
+                                onClick={() => panViewport(PAN_STEP, 0)}
+                                aria-label="Pan left"
+                                title="Pan left"
+                                className="col-start-1 row-start-2 !w-11 !h-11 !min-w-11 !min-h-11 !bg-[#1B1B1B] !text-white !border !border-white/10 !rounded-lg hover:!bg-[#2a2a2a] hover:!border-white/25 transition-colors"
+                            >
+                                <ArrowLeft className="w-4 h-4 !max-w-4 !max-h-4 !fill-none" aria-hidden="true" />
+                            </ControlButton>
+                            <ControlButton
+                                onClick={() => panViewport(-PAN_STEP, 0)}
+                                aria-label="Pan right"
+                                title="Pan right"
+                                className="col-start-3 row-start-2 !w-11 !h-11 !min-w-11 !min-h-11 !bg-[#1B1B1B] !text-white !border !border-white/10 !rounded-lg hover:!bg-[#2a2a2a] hover:!border-white/25 transition-colors"
+                            >
+                                <ArrowRight className="w-4 h-4 !max-w-4 !max-h-4 !fill-none" aria-hidden="true" />
+                            </ControlButton>
+                            <ControlButton
+                                onClick={() => panViewport(0, -PAN_STEP)}
+                                aria-label="Pan down"
+                                title="Pan down"
+                                className="col-start-2 row-start-3 !w-11 !h-11 !min-w-11 !min-h-11 !bg-[#1B1B1B] !text-white !border !border-white/10 !rounded-lg hover:!bg-[#2a2a2a] hover:!border-white/25 transition-colors"
+                            >
+                                <ArrowDown className="w-4 h-4 !max-w-4 !max-h-4 !fill-none" aria-hidden="true" />
+                            </ControlButton>
+                        </div>
+                    </Panel>
+                    <MiniMap
+                        nodeColor="#333"
+                        maskColor="rgba(0, 0, 0, 0.8)"
+                        className="!bg-[#1B1B1B] !border-white/5 rounded-xl border !shadow-none hidden sm:block"
+                        zoomable
+                        pannable
+                    />
+                </ReactFlow>
+            </div>
 
             {/* Interaction Overlay */}
             <AnimatePresence>
@@ -281,9 +415,10 @@ const UserFlow = () => {
                                 Click below to enable interactive panning and zooming for the Information Architecture.
                             </p>
                             <m.button
+                                ref={enableButtonRef}
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
-                                onClick={() => setIsInteractive(true)}
+                                onClick={handleEnableInteraction}
                                 className="w-full py-4 bg-[#FFC107] text-black font-bold uppercase tracking-widest text-xs rounded-full shadow-[0_10px_20px_rgba(255,193,7,0.2)] hover:shadow-[0_15px_30px_rgba(255,193,7,0.3)] transition-shadow"
                             >
                                 Enable Interaction
@@ -297,11 +432,12 @@ const UserFlow = () => {
             <AnimatePresence>
                 {isInteractive && (
                     <m.button
+                        ref={lockButtonRef}
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 20 }}
-                        onClick={() => setIsInteractive(false)}
-                        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50 min-h-11 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full hover:bg-white/20 transition-colors"
+                        onClick={handleLockInteraction}
+                        className="absolute top-4 md:top-auto md:bottom-10 left-1/2 -translate-x-1/2 z-50 min-h-11 px-6 py-3 bg-white/10 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-[0.2em] rounded-full hover:bg-white/20 transition-colors focus-visible:outline-2 focus-visible:outline-[#FFC107] focus-visible:outline-offset-2 focus-visible:ring-2 focus-visible:ring-[#FFC107]/40 whitespace-nowrap"
                     >
                         Lock Scroll Focus
                     </m.button>
@@ -319,5 +455,11 @@ const UserFlow = () => {
         </div>
     );
 };
+
+const UserFlow = () => (
+    <ReactFlowProvider>
+        <UserFlowCanvas />
+    </ReactFlowProvider>
+);
 
 export default UserFlow;
