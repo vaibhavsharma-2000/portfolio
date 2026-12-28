@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { CV_PREVIEW_URL } from '../data/contact';
+import { CV_PREVIEW_URL } from '../data/contactConstants';
 import { INTERNAL_CASE_STUDIES } from '../data/caseStudies';
 
 const NAV_LINKS = [

@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus, CreditCard, Mail, Truck, X } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '../../utils/toast';
+import { ScrollRegion } from '../ui';
 
 // ── Overview View: Net Profit Waterfall ──────────────────────
 function OverviewView() {
@@ -99,7 +100,7 @@ function OverviewView() {
 
                     <AnimatePresence>
                         {showFeeInsight && (
-                            <Motion.div
+                            <m.div
                                 id="overview-fee-spike-tooltip"
                                 role="tooltip"
                                 initial={{ opacity: 0, y: -4, scale: 0.96 }}
@@ -125,7 +126,7 @@ function OverviewView() {
                                 <p className="text-[11px] text-white/75 leading-relaxed">
                                     Zalando commission fees jumped <span className="text-[#FF4D4D] font-mono font-bold">+3.4%</span> this week, cutting net payout by <span className="text-white font-mono font-semibold">$4.2k</span>.
                                 </p>
-                            </Motion.div>
+                            </m.div>
                         )}
                     </AnimatePresence>
                 </div>
@@ -706,7 +707,7 @@ function FulfillmentView() {
 
                 {/* AI Alert Banner (Mimicking LogisticsAIInternal component) */}
                 <div className="absolute bottom-4 left-4 z-20 pointer-events-none">
-                    <Motion.div
+                    <m.div
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         className="bg-black/60 backdrop-blur-md border border-[#FF4D4D]/20 p-2.5 rounded-lg max-w-[170px]"
@@ -718,7 +719,7 @@ function FulfillmentView() {
                         <p className="text-white/40 text-[8px] leading-tight">
                             Critical damage rate detected. Switching to secondary carrier recommended.
                         </p>
-                    </Motion.div>
+                    </m.div>
                 </div>
             </div>
 
@@ -795,7 +796,11 @@ function IntegrationsView() {
                 </div>
             </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide pr-0.5">
+            <ScrollRegion
+                orientation="vertical"
+                label="Active integrations list"
+                className="flex-1 min-h-0 scrollbar-hide pr-0.5 rounded-xl"
+            >
                 <div className="grid grid-cols-2 gap-2.5">
                     {integrations.map((app) => (
                         <div key={app.id} className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group">
@@ -816,13 +821,13 @@ function IntegrationsView() {
                         </div>
                     ))}
                 </div>
-            </div>
+            </ScrollRegion>
 
             {/* Inline Service Picker & Add New Button */}
             <div className="mt-3 pt-3 border-t border-white/5 space-y-2.5">
                 <AnimatePresence>
                     {pickerOpen && (
-                        <Motion.div
+                        <m.div
                             id="verity-service-picker"
                             initial={{ opacity: 0, y: 6 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -865,7 +870,7 @@ function IntegrationsView() {
                                     All sample integrations are connected.
                                 </p>
                             )}
-                        </Motion.div>
+                        </m.div>
                     )}
                 </AnimatePresence>
 
@@ -899,7 +904,7 @@ export function DashboardShowcase() {
         <section className="py-32 px-8 md:px-20 bg-[#111] relative overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 {/* Label */}
-                <Motion.div
+                <m.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -907,18 +912,18 @@ export function DashboardShowcase() {
                 >
                     <div className="w-8 h-[1px] bg-[#7B61FF]" />
                     <span className="text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs">The Dashboard</span>
-                </Motion.div>
+                </m.div>
 
-                <Motion.h2
+                <m.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="font-serif text-4xl md:text-6xl leading-tight mb-4"
                 >
                     The System in Action.
-                </Motion.h2>
+                </m.h2>
 
-                <Motion.p
+                <m.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -926,12 +931,12 @@ export function DashboardShowcase() {
                     className="text-white/40 text-lg mb-20 max-w-2xl leading-relaxed"
                 >
                     Six modular views, each solving one specific Job To Be Done uncovered in research. Every metric shown was deliberately chosen because merchants told us they were drowning in gross numbers that masked whether they were actually profitable.
-                </Motion.p>
+                </m.p>
 
                 {/* View cards */}
                 <div className="space-y-12">
                     {views.map((view, i) => (
-                        <Motion.div
+                        <m.div
                             key={view.id}
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -981,7 +986,7 @@ export function DashboardShowcase() {
 
 
                             </div>
-                        </Motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>

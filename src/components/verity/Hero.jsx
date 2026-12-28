@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { m, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { ArrowLeft, X, ExternalLink, Play, Monitor } from 'lucide-react';
 import { ActionPill } from '../ui';
 import { getScrollBehavior } from '../../utils/motion';
@@ -23,7 +23,7 @@ const MockupSection = () => {
 
     return (
         <section ref={ref} className="relative px-8 md:px-20 pb-12 perspective-[2000px]">
-            <motion.div
+            <m.div
                 style={{ opacity, scale, rotateX, y, transformStyle: 'preserve-3d' }}
                 className="max-w-7xl mx-auto w-full"
             >
@@ -61,7 +61,7 @@ const MockupSection = () => {
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[15%] h-[40%] bg-[#2a2a2a] rounded-b-md" />
                     </div>
                 </div>
-            </motion.div>
+            </m.div>
         </section>
     );
 };
@@ -82,29 +82,29 @@ export function Hero() {
 
                 <div className="max-w-7xl mx-auto w-full z-10">
                     {/* Tag */}
-                    <motion.span
+                    <m.span
                         initial={{ y: 12 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="inline-block text-[#7B61FF] font-bold tracking-[0.22em] uppercase text-[10px] sm:text-xs mb-4 border border-[#7B61FF]/35 px-3.5 py-1 rounded-full bg-[#7B61FF]/10"
                     >
                         SaaS Dashboard Design
-                    </motion.span>
+                    </m.span>
 
                     {/* Heading — uses global font-serif = Playfair Display */}
-                    <motion.h1
+                    <m.h1
                         initial={{ y: 16 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] mb-3.5"
                     >
                         VERITY
-                    </motion.h1>
+                    </m.h1>
 
                     <CaseStudySubtitle slug="verity" className="mb-6" />
 
                     {/* CTA buttons */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, duration: 0.8 }}
@@ -134,12 +134,12 @@ export function Hero() {
                             <ExternalLink className="w-3 h-3 text-white" aria-hidden="true" />
                             Visit Live Website
                         </ActionPill>
-                    </motion.div>
+                    </m.div>
 
                     <CaseStudySummary slug="verity" className="mb-6" />
 
                     {/* Meta grid — exact BrewQuest structure */}
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3, duration: 0.8 }}
@@ -161,13 +161,13 @@ export function Hero() {
                             <h3 className="text-white mb-2">Platform</h3>
                             <p>SaaS Dashboard<br />Web App</p>
                         </div>
-                    </motion.div>
+                    </m.div>
                 </div>
             </section>
 
             {/* ── Hero Visual: Browser frame with launch-to-reveal pattern ─── */}
             <section ref={protoRef} className="relative overflow-x-clip px-4 sm:px-8 md:px-20 pb-16">
-                <motion.div
+                <m.div
                     initial={{ scale: 0.9, opacity: 0, y: 40 }}
                     whileInView={{ scale: 1, opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -203,7 +203,7 @@ export function Hero() {
                         {/* Content area — gated behind a launch button */}
                         <div className="relative bg-[#121212] min-h-[70vh] flex flex-col">
                             {!protoOpen ? (
-                                <motion.div
+                                <m.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     className="relative flex-1 flex flex-col items-center justify-center gap-6 p-6 text-center"
@@ -215,7 +215,7 @@ export function Hero() {
                                     <p className="relative text-white/40 text-sm uppercase tracking-widest">
                                         Interactive Prototype
                                     </p>
-                                    <motion.button
+                                    <m.button
                                         type="button"
                                         onClick={() => setProtoOpen(true)}
                                         whileHover={{ scale: 1.05 }}
@@ -224,14 +224,14 @@ export function Hero() {
                                     >
                                         <Play className="w-3 h-3 fill-white shrink-0" aria-hidden="true" />
                                         Launch Site
-                                    </motion.button>
+                                    </m.button>
                                     <p className="relative text-white/20 text-[10px] uppercase tracking-widest">
                                         Loads an embedded Figma site
                                     </p>
-                                </motion.div>
+                                </m.div>
                             ) : (
                                 <AnimatePresence>
-                                    <motion.div
+                                    <m.div
                                         key="iframe"
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
@@ -259,7 +259,7 @@ export function Hero() {
                                             <X size={12} aria-hidden="true" />
                                             Close
                                         </ActionPill>
-                                    </motion.div>
+                                    </m.div>
                                 </AnimatePresence>
                             )}
                         </div>
@@ -270,7 +270,7 @@ export function Hero() {
                             ? 'Interact directly above — or close to continue reading'
                             : 'Click Launch Site to interact with the full prototype'}
                     </p>
-                </motion.div>
+                </m.div>
 
                 <div className="absolute inset-0 bg-[#7B61FF]/5 blur-[150px] mix-blend-screen z-0 pointer-events-none" />
             </section>

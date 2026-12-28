@@ -1,4 +1,4 @@
-import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -70,7 +70,7 @@ export function HighFidelitySection() {
             <div className="absolute inset-0 bg-gradient-to-b from-black to-[#050505] pointer-events-none" />
 
             <div className="max-w-[1400px] mx-auto relative z-10">
-                <Motion.div
+                <m.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -85,7 +85,7 @@ export function HighFidelitySection() {
                     <div className="flex items-center justify-center">
                         <div className="relative flex items-center bg-[#1a1a1a] rounded-full p-1 border border-white/10 shadow-inner">
                             {/* Sliding pill background */}
-                            <Motion.div
+                            <m.div
                                 className="absolute left-1 top-1 bottom-1 w-[calc(50%-4px)] bg-[#333] rounded-full shadow-md z-0"
                                 animate={{ x: isDarkMode ? 0 : '100%' }}
                                 transition={prefersReducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 30 }}
@@ -110,12 +110,12 @@ export function HighFidelitySection() {
                             </button>
                         </div>
                     </div>
-                </Motion.div>
+                </m.div>
 
                 {/* Creative 2-Column Grid (Staggered) */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16 items-start">
                     {designs.map((design, i) => (
-                        <Motion.div
+                        <m.div
                             key={design.title}
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -172,7 +172,7 @@ export function HighFidelitySection() {
                                     </span>
                                 </div>
                             </button>
-                        </Motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>
@@ -188,7 +188,7 @@ export function HighFidelitySection() {
                     {activeDesign && (
                         <Dialog.Portal forceMount key="verity-gallery-lightbox">
                             <Dialog.Overlay asChild forceMount>
-                                <Motion.div
+                                <m.div
                                     initial={prefersReducedMotion ? false : { opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
@@ -205,7 +205,7 @@ export function HighFidelitySection() {
                                     lastTriggerRef.current?.focus();
                                 }}
                             >
-                                <Motion.div
+                                <m.div
                                     initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.98 }}
@@ -279,7 +279,7 @@ export function HighFidelitySection() {
                                             </button>
                                         </div>
                                     </div>
-                                </Motion.div>
+                                </m.div>
                             </Dialog.Content>
                         </Dialog.Portal>
                     )}
