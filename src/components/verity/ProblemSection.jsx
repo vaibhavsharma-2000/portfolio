@@ -87,39 +87,39 @@ export function ProblemSection() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mb-24"
+                    className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 items-stretch text-left"
                 >
                     {insights.map((insight, i) => (
                         <m.div
                             key={i}
                             variants={cardVariants}
-                            className="relative p-8 verity-card-dark group hover:border-white/15 transition-colors duration-500"
+                            className="relative flex flex-col p-6 lg:p-8 verity-card-dark group hover:border-white/15 transition-colors duration-500 overflow-hidden"
                             style={{ borderColor: `${insight.color}20` }}
                         >
                             {/* Accent line */}
                             <div
-                                className="absolute top-0 left-8 right-8 h-[2px] rounded-full"
+                                className="absolute top-0 left-6 right-6 lg:left-8 lg:right-8 h-[2px] rounded-full"
                                 style={{ background: `linear-gradient(90deg, ${insight.color}, transparent)` }}
                             />
 
-                            <p className="text-xs font-bold uppercase tracking-widest mb-6" style={{ color: insight.color }}>
+                            <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: insight.color }}>
                                 {insight.label}
                             </p>
 
                             <div className="mb-6">
-                                <span className="font-mono text-5xl font-bold" style={{ color: insight.color }}>
+                                <span className="block font-mono text-4xl md:text-3xl lg:text-5xl font-bold leading-none" style={{ color: insight.color }}>
                                     {insight.stat}
                                 </span>
-                                <p className="text-white/30 text-xs uppercase tracking-widest mt-1">{insight.statLabel}</p>
+                                <p className="text-white/40 text-xs uppercase tracking-widest mt-2">{insight.statLabel}</p>
                             </div>
 
-                            <p className="text-white/50 text-sm leading-relaxed">{insight.description}</p>
+                            <p className="text-white/60 text-sm leading-relaxed mt-auto">{insight.description}</p>
                         </m.div>
                     ))}
                 </m.div>
 
                 {/* Profit Waterfall Visualization */}
-                <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center text-left">
                     <m.div
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
