@@ -87,7 +87,7 @@ export function ProblemSection() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24"
+                    className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mb-24"
                 >
                     {insights.map((insight, i) => (
                         <m.div
@@ -119,7 +119,7 @@ export function ProblemSection() {
                 </m.div>
 
                 {/* Profit Waterfall Visualization */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                     <m.div
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
