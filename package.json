@@ -8,7 +8,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "check:bundle": "node scripts/check-entry-bundle.mjs",
     "test:a11y-reflow": "node scripts/verify-reflow-resize.mjs",
+    "test:scroll-hash": "node scripts/verify-scroll-manager-hash.mjs",
     "test:security-headers": "node --test scripts/verify-security-headers.test.mjs"
   },
   "dependencies": {
