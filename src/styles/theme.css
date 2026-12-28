@@ -33,6 +33,15 @@
   }
 }
 
+/* Shared 44x44px touch-target utility for third-party controls (e.g. Leaflet, ReactFlow) */
+@utility touch-target-44 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
 @utility no-scrollbar {
   /* Hide scrollbar for Chrome, Safari and Opera */
   &::-webkit-scrollbar {

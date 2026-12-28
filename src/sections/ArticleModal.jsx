@@ -99,7 +99,7 @@ export default function ArticleModal({ selectedPub, onClose, triggerRef }) {
                                                 aria-label="Close publication details"
                                                 whileHover={{ rotate: 90 }}
                                                 whileTap={{ scale: 0.95 }}
-                                                className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 text-neutral-300 hover:bg-white/15 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]"
+                                                className="w-11 h-11 min-w-11 min-h-11 rounded-full bg-white/10 text-neutral-300 hover:bg-white/15 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#181818]"
                                             >
                                                 <svg
                                                     width="18"

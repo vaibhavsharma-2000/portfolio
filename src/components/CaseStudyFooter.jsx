@@ -7,6 +7,7 @@ import {
     AVAILABILITY_TEXT,
     copyEmailToClipboard,
 } from '../data/contact';
+import { ActionPill, TouchTarget } from './ui';
 
 export default function CaseStudyFooter({ current, prev, next }) {
     const [copied, setCopied] = useState(false);
@@ -42,12 +43,14 @@ export default function CaseStudyFooter({ current, prev, next }) {
                     <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-500">
                         Continue Exploring
                     </span>
-                    <Link
+                    <TouchTarget
+                        as={Link}
                         to="/#work"
-                        className="text-xs font-medium text-zinc-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1.5 py-0.5"
+                        compact
+                        className="text-xs font-medium text-zinc-400 hover:text-white rounded px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
                     >
                         All Projects
-                    </Link>
+                    </TouchTarget>
                 </div>
 
                 {/* Previous / Next Project Cards */}
@@ -164,11 +167,13 @@ export default function CaseStudyFooter({ current, prev, next }) {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3">
-                        <button
+                        <ActionPill
                             type="button"
+                            variant="secondary"
+                            size="sm"
                             onClick={handleCopyEmail}
                             aria-label={`Copy email address ${CONTACT_EMAIL}`}
-                            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-11 rounded-full bg-zinc-900/90 border border-white/15 text-xs font-medium text-white hover:border-brand/60 hover:bg-zinc-800 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                            className="bg-zinc-900/90 border-white/15 font-medium text-white hover:border-brand/60 hover:bg-zinc-800"
                         >
                             {copied ? (
                                 <Check className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
@@ -176,26 +181,31 @@ export default function CaseStudyFooter({ current, prev, next }) {
                                 <Copy className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                             )}
                             <span>{copied ? 'Copied' : 'Copy email'}</span>
-                        </button>
+                        </ActionPill>
 
-                        <a
+                        <ActionPill
                             href={CV_PREVIEW_URL}
+                            variant="secondary"
+                            size="sm"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Preview CV in new tab"
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-11 rounded-full bg-white/[0.04] border border-white/15 text-xs font-medium text-zinc-200 hover:text-brand hover:border-brand/50 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                            className="gap-1.5 bg-white/[0.04] border-white/15 font-medium text-zinc-200 hover:text-brand hover:border-brand/50"
                         >
                             <span>Preview CV</span>
                             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </a>
+                        </ActionPill>
 
-                        <Link
+                        <ActionPill
+                            as={Link}
                             to="/#contact"
-                            className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-11 rounded-full bg-brand hover:bg-amber-400 text-dark text-xs font-semibold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                            variant="primary"
+                            size="sm"
+                            className="gap-1.5 px-5 bg-brand hover:bg-amber-400 text-dark font-semibold tracking-wide"
                         >
                             <span>Send an inquiry</span>
                             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </Link>
+                        </ActionPill>
                     </div>
                 </section>
 
@@ -204,14 +214,15 @@ export default function CaseStudyFooter({ current, prev, next }) {
                     <p className="font-mono uppercase tracking-[0.16em] text-[11px] text-zinc-500 text-center sm:text-left">
                         {current.title} · Designed by Vaibhav Sharma
                     </p>
-                    <a
+                    <TouchTarget
                         href={`mailto:${CONTACT_EMAIL}`}
-                        className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-brand transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand rounded px-1.5 py-1"
+                        compact
+                        className="gap-1.5 text-zinc-400 hover:text-brand rounded px-2"
                         aria-label={`Send email to ${CONTACT_EMAIL}`}
                     >
                         <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{CONTACT_EMAIL}</span>
-                    </a>
+                    </TouchTarget>
                 </div>
             </div>
         </footer>

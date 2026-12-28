@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { ChevronUp } from 'lucide-react';
+import { ActionPill, TouchTarget } from '../ui';
 
 const GENRE_CATALOG = [
     {
@@ -269,20 +270,20 @@ export function ExpandingGenreGrid() {
                 {GENRE_CATALOG.map((genre) => {
                     const isExpanded = expandedGenreId === genre.id;
                     return (
-                        <button
+                        <TouchTarget
                             key={genre.id}
                             type="button"
                             aria-expanded={isExpanded}
                             aria-controls="animind-genre-portal"
                             onClick={() => handleGenreToggle(genre.id)}
-                            className={`py-3 px-4 rounded-xl border text-xs font-semibold tracking-widest uppercase transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] ${
+                            className={`py-3 px-4 rounded-xl border text-xs font-semibold tracking-widest uppercase transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946] ${
                                 isExpanded
                                     ? 'border-[#e63946]/60 bg-[#e63946]/10 text-white shadow-[0_0_20px_rgba(230,57,70,0.15)]'
                                     : 'border-white/10 bg-[#18181b] text-zinc-400 hover:bg-[#1f1f24] hover:text-zinc-200 hover:border-white/20'
                             }`}
                         >
                             {genre.label}
-                        </button>
+                        </TouchTarget>
                     );
                 })}
             </div>
@@ -307,17 +308,19 @@ export function ExpandingGenreGrid() {
                                 </h3>
                                 <div className="mt-2 h-1 w-14 bg-[#e63946] rounded-full" />
                             </div>
-                            <button
+                            <ActionPill
                                 type="button"
+                                variant="secondary"
+                                size="sm"
                                 onClick={() => {
                                     setExpandedGenreId(null);
                                     setShowAll(false);
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 bg-white/[0.02] hover:bg-white/[0.08] text-xs font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946]"
+                                className="gap-1.5 px-3 rounded-lg border-white/15 bg-white/[0.02] hover:bg-white/[0.08] font-medium text-zinc-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946]"
                             >
                                 <span>Collapse</span>
                                 <ChevronUp className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
-                            </button>
+                            </ActionPill>
                         </div>
 
                         {/* Anime Poster Cards */}
@@ -357,16 +360,18 @@ export function ExpandingGenreGrid() {
                         {/* Portal Footer: Toggle Additional Titles */}
                         {hiddenCount > 0 && (
                             <div className="flex justify-end">
-                                <button
+                                <ActionPill
                                     type="button"
+                                    variant="secondary"
+                                    size="sm"
                                     aria-expanded={showAll}
                                     onClick={() => setShowAll((prev) => !prev)}
-                                    className="inline-flex items-center px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 text-xs font-medium text-zinc-200 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946]"
+                                    className="bg-white/[0.04] hover:bg-white/[0.09] border-white/15 font-medium text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e63946]"
                                 >
                                     {showAll
                                         ? `Show Fewer ${activeGenre.label} Titles`
                                         : `Show ${hiddenCount} More ${activeGenre.label} Titles`}
-                                </button>
+                                </ActionPill>
                             </div>
                         )}
                     </m.div>

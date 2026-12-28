@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
 import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus, CreditCard, Mail, Truck, X } from 'lucide-react';
 import { toast } from '../../utils/toast';
-import { ScrollRegion } from '../ui';
+import { ActionPill, IconButton, ScrollRegion } from '../ui';
 
 // ── Overview View: Net Profit Waterfall ──────────────────────
 function OverviewView() {
@@ -84,19 +84,20 @@ function OverviewView() {
                 ))}
                 {/* AI sparkle annotation button + toggleable tooltip */}
                 <div ref={insightContainerRef} className="absolute top-0 right-4 z-20">
-                    <button
+                    <IconButton
                         type="button"
+                        variant="ghost"
                         onClick={() => setShowFeeInsight((prev) => !prev)}
                         aria-expanded={showFeeInsight}
                         aria-controls="overview-fee-spike-tooltip"
                         aria-label="Inspect AI marketplace fee spike insight"
-                        className="relative flex items-center justify-center w-8 h-8 rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF]"
+                        className="relative hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF]"
                     >
-                        <span className="absolute inset-0.5 bg-[#7B61FF]/20 rounded-full blur-sm animate-pulse" aria-hidden="true" />
+                        <span className="absolute inset-2 bg-[#7B61FF]/20 rounded-full blur-sm animate-pulse" aria-hidden="true" />
                         <span className="relative bg-[#1E1E1E] border border-[#7B61FF] p-1.5 rounded-full flex items-center justify-center hover:bg-[#7B61FF]/20 transition-colors">
                             <Sparkles size={11} className="text-[#7B61FF]" aria-hidden="true" />
                         </span>
-                    </button>
+                    </IconButton>
 
                     <AnimatePresence>
                         {showFeeInsight && (
@@ -114,14 +115,15 @@ function OverviewView() {
                                         <Sparkles size={10} aria-hidden="true" />
                                         Marketplace Fee Spike
                                     </span>
-                                    <button
+                                    <IconButton
                                         type="button"
+                                        variant="ghost"
                                         onClick={() => setShowFeeInsight(false)}
                                         aria-label="Close marketplace fee insight"
-                                        className="text-white/40 hover:text-white transition-colors p-0.5 rounded"
+                                        className="-mr-2 -my-2 text-white/40 hover:text-white hover:bg-white/10"
                                     >
                                         <X size={11} aria-hidden="true" />
-                                    </button>
+                                    </IconButton>
                                 </div>
                                 <p className="text-[11px] text-white/75 leading-relaxed">
                                     Zalando commission fees jumped <span className="text-[#FF4D4D] font-mono font-bold">+3.4%</span> this week, cutting net payout by <span className="text-white font-mono font-semibold">$4.2k</span>.
@@ -369,7 +371,7 @@ function RelationsView() {
                             type="button"
                             onClick={() => setSelectedIndex(i)}
                             aria-pressed={isSelected}
-                            className={`w-full flex items-center justify-between p-2.5 rounded-xl transition-colors cursor-pointer group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF] ${
+                            className={`w-full min-h-11 flex items-center justify-between p-2.5 rounded-xl transition-colors cursor-pointer group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF] ${
                                 isSelected ? 'bg-white/10 border border-[#7B61FF]/30' : 'hover:bg-white/5 border border-transparent'
                             }`}
                         >
@@ -407,10 +409,12 @@ function RelationsView() {
                         Offer queued for {lastDispatched}
                     </p>
                 )}
-                <button
+                <ActionPill
                     type="button"
+                    variant="primary"
+                    size="sm"
                     onClick={handleSendOffer}
-                    className={`w-full py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212] ${
+                    className={`w-full py-2.5 rounded-xl text-white text-xs font-bold hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#121212] ${
                         isSelectedSent
                             ? 'bg-[#27F59F]/20 border border-[#27F59F]/40 text-[#27F59F] hover:bg-[#27F59F]/30'
                             : 'bg-[#7B61FF] hover:bg-[#6848FF]'
@@ -418,7 +422,7 @@ function RelationsView() {
                 >
                     {isSelectedSent ? <CheckCircle size={12} aria-hidden="true" /> : <Sparkles size={12} aria-hidden="true" />}
                     {isSelectedSent ? `Send Birthday Offer Again (${selectedUser.initials})` : 'Send Birthday Offer'}
-                </button>
+                </ActionPill>
             </div>
         </div>
     );
@@ -691,7 +695,7 @@ function FulfillmentView() {
                 </MapContainer>
 
                 {/* Header Overlay */}
-                <div className="absolute top-4 left-14 right-5 flex justify-between items-center z-20 pointer-events-none">
+                <div className="absolute top-4 left-16 right-5 flex justify-between items-center z-20 pointer-events-none">
                     <h4 className="text-white/60 font-medium text-[10px] tracking-widest uppercase">Global Delivery Health</h4>
                     <div className="flex gap-4 text-[9px] font-mono">
                         <div className="flex items-center gap-1.5">
@@ -839,14 +843,15 @@ function IntegrationsView() {
                                 <span className="text-[10px] font-mono uppercase tracking-wider text-white/50">
                                     Select a service to connect
                                 </span>
-                                <button
+                                <IconButton
                                     type="button"
+                                    variant="ghost"
                                     onClick={() => setPickerOpen(false)}
                                     aria-label="Close service picker"
-                                    className="text-white/40 hover:text-white p-0.5 rounded"
+                                    className="-mr-2 -my-2 text-white/40 hover:text-white hover:bg-white/10"
                                 >
                                     <X size={11} aria-hidden="true" />
-                                </button>
+                                </IconButton>
                             </div>
                             {availableServices.length > 0 ? (
                                 <div className="grid grid-cols-3 gap-2">
