@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { ChevronUp } from 'lucide-react';
 import { ActionPill, TouchTarget } from '../ui';
 
@@ -291,7 +291,7 @@ export function ExpandingGenreGrid() {
             {/* Expanded Genre Viewing Portal */}
             <AnimatePresence initial={false} mode="wait">
                 {activeGenre ? (
-                    <motion.div
+                    <m.div
                         key={activeGenre.id}
                         id="animind-genre-portal"
                         initial={{ opacity: 0, y: 8 }}
@@ -374,9 +374,9 @@ export function ExpandingGenreGrid() {
                                 </ActionPill>
                             </div>
                         )}
-                    </motion.div>
+                    </m.div>
                 ) : (
-                    <motion.div
+                    <m.div
                         key="collapsed-hint"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -386,7 +386,7 @@ export function ExpandingGenreGrid() {
                         <p className="text-xs text-zinc-400">
                             Select any genre tile above to expand its Bento viewing portal in place.
                         </p>
-                    </motion.div>
+                    </m.div>
                 )}
             </AnimatePresence>
         </div>

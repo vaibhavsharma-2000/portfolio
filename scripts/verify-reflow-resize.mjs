@@ -140,6 +140,7 @@ async function startPreviewServer() {
 async function auditPage(page) {
     return page.evaluate(() => {
         const TOLERANCE = 2;
+        const MIN_INLINE_CONTAINER_WIDTH = 120;
         const horizontalOverflow = Math.max(
             0,
             Math.round(document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -190,6 +191,7 @@ async function auditPage(page) {
 
         const clippedText = [];
         const clippedControls = [];
+        const containerIssues = [];
 
         const candidates = document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, li, a, button, [role="button"]');
 
@@ -266,10 +268,37 @@ async function auditPage(page) {
             }
         }
 
+        // Check visible inline-size query containers for unclipped overflow or collapsed width
+        for (const el of document.querySelectorAll('*')) {
+            if (isHiddenOrDecorative(el)) continue;
+
+            const style = window.getComputedStyle(el);
+            if (!style.containerType || !style.containerType.includes('inline-size')) continue;
+
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+
+            const reasons = [];
+            if (el.scrollWidth > el.clientWidth + TOLERANCE) {
+                reasons.push(`overflow (${Math.round(el.scrollWidth - el.clientWidth)}px, clientWidth=${Math.round(el.clientWidth)}px, scrollWidth=${Math.round(el.scrollWidth)}px)`);
+            }
+            if (rect.width < MIN_INLINE_CONTAINER_WIDTH) {
+                reasons.push(`collapsed width (${Math.round(rect.width)}px < ${MIN_INLINE_CONTAINER_WIDTH}px)`);
+            }
+
+            if (reasons.length > 0) {
+                containerIssues.push({
+                    element: describeEl(el),
+                    reason: reasons.join('; '),
+                });
+            }
+        }
+
         return {
             horizontalOverflow,
             clippedText,
             clippedControls,
+            containerIssues,
         };
     });
 }
@@ -319,20 +348,24 @@ async function main() {
                 const failed =
                     result.horizontalOverflow > 0 ||
                     result.clippedText.length > 0 ||
-                    result.clippedControls.length > 0;
+                    result.clippedControls.length > 0 ||
+                    result.containerIssues.length > 0;
 
                 const status = failed ? 'FAIL' : 'PASS';
                 console.log(
-                    `[${status}] ${mode.name.padEnd(14)} ${route.padEnd(18)} overflow=${result.horizontalOverflow}px textClips=${result.clippedText.length} controlClips=${result.clippedControls.length}`
+                    `[${status}] ${mode.name.padEnd(14)} ${route.padEnd(18)} overflow=${result.horizontalOverflow}px textClips=${result.clippedText.length} controlClips=${result.clippedControls.length} containerIssues=${result.containerIssues.length}`
                 );
 
                 if (failed) {
                     totalFailures += 1;
                     for (const item of result.clippedControls.slice(0, 10)) {
-                        console.log(`   - control: ${item.element} -> ${item.reason}`);
+                        console.log(`   - control:   ${item.element} -> ${item.reason}`);
                     }
                     for (const item of result.clippedText.slice(0, 10)) {
-                        console.log(`   - text:    ${item.element} -> ${item.reason}`);
+                        console.log(`   - text:      ${item.element} -> ${item.reason}`);
+                    }
+                    for (const item of result.containerIssues.slice(0, 10)) {
+                        console.log(`   - container: ${item.element} -> ${item.reason}`);
                     }
                 }
             }

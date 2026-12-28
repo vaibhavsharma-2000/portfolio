@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Trophy, Ban, Gift, Sparkles, AlertTriangle, CheckCircle, ShoppingBag, Globe, Package, Plus, CreditCard, Mail, Truck, X } from 'lucide-react';
-import { toast } from 'sonner';
-import { ActionPill, IconButton } from '../ui';
+import { toast } from '../../utils/toast';
+import { ActionPill, IconButton, ScrollRegion } from '../ui';
 
 // ── Overview View: Net Profit Waterfall ──────────────────────
 function OverviewView() {
@@ -42,8 +42,8 @@ function OverviewView() {
     ];
 
     return (
-        <div className="p-6 h-full flex flex-col">
-            <div className="flex items-center justify-between mb-5">
+        <div className="p-6 flex-1 h-full flex flex-col">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <div>
                     <h4 className="text-white font-medium text-sm">Net Profit Waterfall</h4>
                     <p className="text-white/30 text-xs mt-0.5">Gross Sales → Net Payout breakdown</p>
@@ -56,7 +56,7 @@ function OverviewView() {
             </div>
 
             {/* Waterfall bars */}
-            <div className="flex-1 flex items-end gap-3 pb-6 relative">
+            <div className="flex-1 min-h-[290px] flex items-end gap-2 sm:gap-3 pb-6 relative">
                 {bars.map((bar, i) => (
                     <div key={i} className="flex-1 flex flex-col items-center gap-2 relative">
                         <span
@@ -101,7 +101,7 @@ function OverviewView() {
 
                     <AnimatePresence>
                         {showFeeInsight && (
-                            <motion.div
+                            <m.div
                                 id="overview-fee-spike-tooltip"
                                 role="tooltip"
                                 initial={{ opacity: 0, y: -4, scale: 0.96 }}
@@ -128,7 +128,7 @@ function OverviewView() {
                                 <p className="text-[11px] text-white/75 leading-relaxed">
                                     Zalando commission fees jumped <span className="text-[#FF4D4D] font-mono font-bold">+3.4%</span> this week, cutting net payout by <span className="text-white font-mono font-semibold">$4.2k</span>.
                                 </p>
-                            </motion.div>
+                            </m.div>
                         )}
                     </AnimatePresence>
                 </div>
@@ -168,13 +168,13 @@ function ReachView() {
     ];
 
     return (
-        <div className="p-5 h-full flex flex-col">
+        <div className="p-5 flex-1 h-full flex flex-col">
             <div className="flex items-center justify-between mb-4">
                 <h4 className="text-white/60 text-xs uppercase tracking-widest font-bold">Winning Ad Creatives</h4>
             </div>
-            <div className="flex-1 grid grid-cols-3 gap-3">
+            <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {creatives.map((c, i) => (
-                    <div key={i} className="relative rounded-xl overflow-hidden group border border-white/5">
+                    <div key={i} className="relative min-w-0 min-h-[220px] sm:min-h-[260px] rounded-xl overflow-hidden group border border-white/5 flex flex-col justify-end">
                         <img
                             src={c.src}
                             alt={c.alt}
@@ -182,43 +182,40 @@ function ReachView() {
                             height={500}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            style={{ minHeight: '120px' }}
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
 
                         {c.status === 'good' && (
-                            <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#F59E0B] rounded-full flex items-center gap-1 text-white text-[8px] font-bold">
+                            <div className="absolute top-2 left-2 z-10 px-2 py-0.5 bg-[#F59E0B] rounded-full flex items-center gap-1 text-white text-[8px] font-bold">
                                 <Trophy size={8} fill="white" />
                                 {c.tag}
                             </div>
                         )}
 
-                        <div className="absolute bottom-0 left-0 right-0 p-3">
-                            <div className="flex items-end justify-between">
-                                <div className="flex gap-3">
-                                    <div>
-                                        <p className="text-[8px] text-gray-400 uppercase">CTR</p>
-                                        <p className={`text-sm font-mono font-bold ${c.status === 'good' ? 'text-[#27F59F]' : c.status === 'poor' ? 'text-[#FF4D4D]' : 'text-white'}`}>{c.ctr}</p>
-                                    </div>
-                                    <div>
-                                        <p className="text-[8px] text-gray-400 uppercase">Sales</p>
-                                        <p className="text-sm font-mono font-bold text-white">{c.sales}</p>
-                                    </div>
+                        <div className="relative z-10 p-3 flex flex-col gap-2">
+                            <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+                                <div>
+                                    <p className="text-[8px] text-gray-300 uppercase">CTR</p>
+                                    <p className={`text-sm font-mono font-bold ${c.status === 'good' ? 'text-[#27F59F]' : c.status === 'poor' ? 'text-[#FF4D4D]' : 'text-white'}`}>{c.ctr}</p>
                                 </div>
-                                {c.status === 'poor' && (
-                                    <button
-                                        type="button"
-                                        onClick={() => setPaused(!paused)}
-                                        className={`min-h-11 min-w-11 px-2.5 py-2 rounded text-[9px] font-bold flex items-center justify-center gap-1 transition-all ${paused
-                                            ? 'bg-[#27F59F]/20 border border-[#27F59F] text-[#27F59F]'
-                                            : 'bg-[#FF4D4D]/20 border border-[#FF4D4D] text-[#FF4D4D]'
-                                            }`}
-                                    >
-                                        {paused ? <><CheckCircle size={8} />Paused</> : <><Ban size={8} />Pause Creative</>}
-                                    </button>
-                                )}
+                                <div>
+                                    <p className="text-[8px] text-gray-300 uppercase">Sales</p>
+                                    <p className="text-sm font-mono font-bold text-white">{c.sales}</p>
+                                </div>
                             </div>
+                            {c.status === 'poor' && (
+                                <button
+                                    type="button"
+                                    onClick={() => setPaused(!paused)}
+                                    className={`w-full min-h-11 px-2 py-2 rounded-lg text-[10px] font-bold leading-tight text-center flex items-center justify-center gap-1.5 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7B61FF] ${paused
+                                        ? 'bg-[#27F59F]/20 border border-[#27F59F] text-[#27F59F]'
+                                        : 'bg-[#FF4D4D]/20 border border-[#FF4D4D] text-[#FF4D4D]'
+                                        }`}
+                                >
+                                    {paused ? <><CheckCircle size={10} className="shrink-0" aria-hidden="true" /><span>Paused</span></> : <><Ban size={10} className="shrink-0" aria-hidden="true" /><span>Pause Creative</span></>}
+                                </button>
+                            )}
                         </div>
                     </div>
                 ))}
@@ -232,7 +229,7 @@ function CapitalView() {
     const [aiState, setAiState] = useState('active'); // active | applied | dismissed
 
     return (
-        <div className="p-6 h-full flex flex-col">
+        <div className="p-6 flex-1 h-full flex flex-col">
             <div className="flex items-center justify-between mb-5">
                 <div>
                     <h4 className="text-white font-medium text-sm">Verity AI · Margin Intelligence</h4>
@@ -351,7 +348,7 @@ function RelationsView() {
     };
 
     return (
-        <div className="p-6 h-full flex flex-col">
+        <div className="p-6 flex-1 h-full flex flex-col">
             <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
                     <div className="p-1.5 rounded-lg bg-[#7B61FF]/15">
@@ -670,9 +667,9 @@ function FulfillmentView() {
     const theme = 'dark'; // Hardcoded for Verity case study's dark aesthetic
 
     return (
-        <div className="h-full flex flex-col relative group">
+        <div className="flex-1 h-full flex flex-col relative group">
             {/* Map Container */}
-            <div className="flex-1 min-h-0 relative bg-[#050505] overflow-hidden">
+            <div className="flex-1 min-h-[338px] lg:min-h-0 relative bg-[#050505] overflow-hidden">
                 <MapContainer
                     center={[35, -10]}
                     zoom={2}
@@ -680,7 +677,7 @@ function FulfillmentView() {
                     maxZoom={6}
                     zoomControl={true}
                     attributionControl={false}
-                    style={{ height: '100%', width: '100%', background: '#0a0a0a' }}
+                    style={{ height: '100%', minHeight: '338px', width: '100%', background: '#0a0a0a' }}
                     className="z-0"
                 >
                     <TileLayer
@@ -714,7 +711,7 @@ function FulfillmentView() {
 
                 {/* AI Alert Banner (Mimicking LogisticsAIInternal component) */}
                 <div className="absolute bottom-4 left-4 z-20 pointer-events-none">
-                    <motion.div
+                    <m.div
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         className="bg-black/60 backdrop-blur-md border border-[#FF4D4D]/20 p-2.5 rounded-lg max-w-[170px]"
@@ -726,7 +723,7 @@ function FulfillmentView() {
                         <p className="text-white/40 text-[8px] leading-tight">
                             Critical damage rate detected. Switching to secondary carrier recommended.
                         </p>
-                    </motion.div>
+                    </m.div>
                 </div>
             </div>
 
@@ -795,7 +792,7 @@ function IntegrationsView() {
     };
 
     return (
-        <div className="p-6 h-full flex flex-col">
+        <div className="p-6 flex-1 h-full flex flex-col">
             <div className="flex items-center justify-between mb-4">
                 <h4 className="text-white font-medium text-sm">Active Integrations</h4>
                 <div className="px-2 py-1 rounded bg-[#27F59F]/10 border border-[#27F59F]/20 text-[#27F59F] text-[9px] font-mono">
@@ -803,7 +800,11 @@ function IntegrationsView() {
                 </div>
             </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide pr-0.5">
+            <ScrollRegion
+                orientation="vertical"
+                label="Active integrations list"
+                className="flex-1 min-h-0 scrollbar-hide pr-0.5 rounded-xl"
+            >
                 <div className="grid grid-cols-2 gap-2.5">
                     {integrations.map((app) => (
                         <div key={app.id} className="p-2.5 rounded-xl bg-white/5 border border-white/5 hover:border-white/10 transition-colors group">
@@ -824,13 +825,13 @@ function IntegrationsView() {
                         </div>
                     ))}
                 </div>
-            </div>
+            </ScrollRegion>
 
             {/* Inline Service Picker & Add New Button */}
             <div className="mt-3 pt-3 border-t border-white/5 space-y-2.5">
                 <AnimatePresence>
                     {pickerOpen && (
-                        <motion.div
+                        <m.div
                             id="verity-service-picker"
                             initial={{ opacity: 0, y: 6 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -874,7 +875,7 @@ function IntegrationsView() {
                                     All sample integrations are connected.
                                 </p>
                             )}
-                        </motion.div>
+                        </m.div>
                     )}
                 </AnimatePresence>
 
@@ -908,7 +909,7 @@ export function DashboardShowcase() {
         <section className="py-32 px-8 md:px-20 bg-[#111] relative overflow-hidden">
             <div className="max-w-7xl mx-auto">
                 {/* Label */}
-                <motion.div
+                <m.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -916,18 +917,18 @@ export function DashboardShowcase() {
                 >
                     <div className="w-8 h-[1px] bg-[#7B61FF]" />
                     <span className="text-[#7B61FF] font-bold tracking-[0.3em] uppercase text-xs">The Dashboard</span>
-                </motion.div>
+                </m.div>
 
-                <motion.h2
+                <m.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="font-serif text-4xl md:text-6xl leading-tight mb-4"
                 >
                     The System in Action.
-                </motion.h2>
+                </m.h2>
 
-                <motion.p
+                <m.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -935,12 +936,12 @@ export function DashboardShowcase() {
                     className="text-white/40 text-lg mb-20 max-w-2xl leading-relaxed"
                 >
                     Six modular views, each solving one specific Job To Be Done uncovered in research. Every metric shown was deliberately chosen because merchants told us they were drowning in gross numbers that masked whether they were actually profitable.
-                </motion.p>
+                </m.p>
 
                 {/* View cards */}
                 <div className="space-y-12">
                     {views.map((view, i) => (
-                        <motion.div
+                        <m.div
                             key={view.id}
                             initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -971,9 +972,9 @@ export function DashboardShowcase() {
 
                             {/* Dashboard Widget Card */}
                             <div className={`md:col-span-8 ${i % 2 === 1 ? 'md:order-first' : ''}`}>
-                                <div className="verity-card-dark overflow-hidden" style={{ height: '480px' }}>
+                                <div className="verity-card-dark flex flex-col min-h-[480px] h-auto lg:h-[480px] overflow-x-hidden lg:overflow-hidden">
                                     {/* Mini top bar */}
-                                    <div className="flex items-center gap-2 px-5 py-3 border-b border-white/6 bg-[#1a1a1a]">
+                                    <div className="flex items-center gap-2 px-5 py-3 border-b border-white/6 bg-[#1a1a1a] shrink-0">
                                         <div className="flex gap-1">
                                             <div className="w-2 h-2 rounded-full bg-[#FF4D4D]/60" />
                                             <div className="w-2 h-2 rounded-full bg-[#F59E0B]/60" />
@@ -983,14 +984,14 @@ export function DashboardShowcase() {
                                     </div>
 
                                     {/* Dashboard placeholder or coded widget */}
-                                    <div className="h-[calc(100%-40px)]">
+                                    <div className="flex-1 flex flex-col min-h-[438px] lg:min-h-0 lg:h-[calc(100%-40px)]">
                                         <view.component />
                                     </div>
                                 </div>
 
 
                             </div>
-                        </motion.div>
+                        </m.div>
                     ))}
                 </div>
             </div>
