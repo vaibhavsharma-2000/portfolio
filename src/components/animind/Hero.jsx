@@ -1,27 +1,29 @@
-import { motion } from "framer-motion";
+import { motion as Motion, useReducedMotion } from "framer-motion";
 import { Github, ArrowLeft } from "lucide-react";
 import { ActionPill } from "../ui";
 import CaseStudySummary, { CaseStudySubtitle } from "../CaseStudySummary";
 import imgHeroDevices from "../../assets/animind/17fbb2d3c41305a9a293ceaaec5c03a1b3a7af5f.webp";
 
 export function Hero() {
+    const prefersReducedMotion = useReducedMotion();
+
     return (
         <>
             {/* Hero Section - EXACTLY matching BrewQuest structure */}
             <section className="pt-8 pb-10 md:pt-12 md:pb-14 px-6 sm:px-8 md:px-20 xl:pr-32 2xl:pr-20 relative overflow-hidden">
                 <div className="max-w-7xl mx-auto w-full z-10">
-                    <motion.h1
+                    <Motion.h1
                         initial={{ y: 16 }}
                         animate={{ y: 0 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[0.95] mb-3.5"
                     >
                         AniMind
-                    </motion.h1>
+                    </Motion.h1>
 
                     <CaseStudySubtitle slug="animind" className="mb-6" />
 
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, duration: 0.8 }}
@@ -45,11 +47,11 @@ export function Hero() {
                         >
                             View GitHub <Github className="w-3 h-3" aria-hidden="true" />
                         </ActionPill>
-                    </motion.div>
+                    </Motion.div>
 
                     <CaseStudySummary slug="animind" className="mb-6" />
 
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3, duration: 0.8 }}
@@ -71,16 +73,20 @@ export function Hero() {
                             <h3 className="text-white mb-2">Platform</h3>
                             <p>Web App<br />Responsive</p>
                         </div>
-                    </motion.div>
+                    </Motion.div>
                 </div>
             </section>
 
             {/* Hero Mockup - SEPARATE section like BrewQuest */}
             <section className="h-[80vh] flex items-center justify-center relative overflow-hidden">
-                <motion.div
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 1 }}
+                <Motion.div
+                    initial={prefersReducedMotion ? false : { scale: 0.96, y: 12 }}
+                    animate={{ scale: 1, y: 0 }}
+                    transition={
+                        prefersReducedMotion
+                            ? { duration: 0 }
+                            : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+                    }
                     className="w-full h-full flex items-center justify-center relative z-20 px-8"
                 >
                     <img
@@ -88,11 +94,11 @@ export function Hero() {
                         alt="AniMind Devices Mockup"
                         width={1859}
                         height={1263}
-                        decoding="async"
+                        decoding="sync"
                         fetchPriority="high"
                         className="max-w-5xl w-full h-auto object-contain drop-shadow-2xl"
                     />
-                </motion.div>
+                </Motion.div>
 
                 {/* Background glow */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
