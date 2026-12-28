@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const insights = [
     {
@@ -50,7 +50,7 @@ export function ProblemSection() {
 
             <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-center text-center">
                 {/* Label */}
-                <motion.div
+                <Motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
@@ -59,19 +59,19 @@ export function ProblemSection() {
                     <div className="w-8 h-[1px] bg-[#FF4D4D]" />
                     <span className="text-[#FF4D4D] font-bold tracking-[0.3em] uppercase text-xs">Phase 01 — Discover</span>
                     <div className="w-8 h-[1px] bg-[#FF4D4D]" />
-                </motion.div>
+                </Motion.div>
 
                 {/* Heading */}
-                <motion.h2
+                <Motion.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="font-serif text-4xl md:text-6xl leading-tight mb-4 max-w-4xl"
                 >
                     Luxury merchants are data-rich but truth-poor.
-                </motion.h2>
+                </Motion.h2>
 
-                <motion.p
+                <Motion.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -79,48 +79,48 @@ export function ProblemSection() {
                     className="text-white/40 text-lg max-w-2xl mb-20 leading-relaxed mx-auto"
                 >
                     Based on real-world interviews with high-end designer clothing merchants — three critical blind spots emerged.
-                </motion.p>
+                </Motion.p>
 
                 {/* Insights Grid */}
-                <motion.div
+                <Motion.div
                     variants={containerVariants}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24"
+                    className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 items-stretch text-left"
                 >
                     {insights.map((insight, i) => (
-                        <motion.div
+                        <Motion.div
                             key={i}
                             variants={cardVariants}
-                            className="relative p-8 verity-card-dark group hover:border-white/15 transition-colors duration-500"
+                            className="relative flex flex-col p-6 lg:p-8 verity-card-dark group hover:border-white/15 transition-colors duration-500 overflow-hidden"
                             style={{ borderColor: `${insight.color}20` }}
                         >
                             {/* Accent line */}
                             <div
-                                className="absolute top-0 left-8 right-8 h-[2px] rounded-full"
+                                className="absolute top-0 left-6 right-6 lg:left-8 lg:right-8 h-[2px] rounded-full"
                                 style={{ background: `linear-gradient(90deg, ${insight.color}, transparent)` }}
                             />
 
-                            <p className="text-xs font-bold uppercase tracking-widest mb-6" style={{ color: insight.color }}>
+                            <p className="text-xs font-bold uppercase tracking-widest mb-5" style={{ color: insight.color }}>
                                 {insight.label}
                             </p>
 
                             <div className="mb-6">
-                                <span className="font-mono text-5xl font-bold" style={{ color: insight.color }}>
+                                <span className="block font-mono text-4xl md:text-3xl lg:text-5xl font-bold leading-none" style={{ color: insight.color }}>
                                     {insight.stat}
                                 </span>
-                                <p className="text-white/30 text-xs uppercase tracking-widest mt-1">{insight.statLabel}</p>
+                                <p className="text-white/40 text-xs uppercase tracking-widest mt-2">{insight.statLabel}</p>
                             </div>
 
-                            <p className="text-white/50 text-sm leading-relaxed">{insight.description}</p>
-                        </motion.div>
+                            <p className="text-white/60 text-sm leading-relaxed mt-auto">{insight.description}</p>
+                        </Motion.div>
                     ))}
-                </motion.div>
+                </Motion.div>
 
                 {/* Profit Waterfall Visualization */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-                    <motion.div
+                <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center text-left">
+                    <Motion.div
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -135,10 +135,10 @@ export function ProblemSection() {
                         <p className="text-white/30 text-sm leading-relaxed">
                             VERITY makes this visible at a glance — before a merchant ever makes their next spending decision.
                         </p>
-                    </motion.div>
+                    </Motion.div>
 
                     {/* CSS Waterfall Chart */}
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0, x: 30 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -172,7 +172,7 @@ export function ProblemSection() {
                                         </span>
                                     </div>
                                     <div className="h-2 bg-white/5 rounded-full overflow-hidden">
-                                        <motion.div
+                                        <Motion.div
                                             initial={{ width: 0 }}
                                             whileInView={{ width: `${row.pct}%` }}
                                             viewport={{ once: true }}
@@ -195,7 +195,7 @@ export function ProblemSection() {
                                 Marketplace fees spiked 5% vs. last month due to category reclassification.
                             </p>
                         </div>
-                    </motion.div>
+                    </Motion.div>
                 </div>
             </div>
         </section>
